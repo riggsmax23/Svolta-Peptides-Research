@@ -195,6 +195,16 @@
           "id": "mots-c-10mg",
           "massMg": 10,
           "priceCents": 6999
+        },
+        {
+          "id": "mots-c-20mg",
+          "massMg": 20,
+          "priceCents": 13998
+        },
+        {
+          "id": "mots-c-40mg",
+          "massMg": 40,
+          "priceCents": 27996
         }
       ]
     }
