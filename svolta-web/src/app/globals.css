@@ -4333,3 +4333,35 @@ address {
 .privacy-page a.button:not(.outline) { color: #fff; }
 .nav > a, .nav > details > summary { min-height: 24px; display: inline-flex; align-items: center; }
 .mobile-menu { min-width: 44px; min-height: 44px; }
+
+
+.vial-option {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.vial-option select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid #7892a3;
+  background: #fff;
+  color: var(--navy);
+}
+.vial-prices {
+  margin: 18px 0;
+  max-width: 360px;
+  font-size: 15px;
+}
+.vial-prices > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.vial-prices dd {
+  margin: 0;
+  font-weight: 600;
+}

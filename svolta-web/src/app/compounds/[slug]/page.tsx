@@ -3,7 +3,7 @@ import { ProductDocumentation } from "@/components/report-card";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { products, researchArticle } from "@/lib/db";
-import { money } from "@/lib/catalog";
+import { money, priceLabel, sizeLabel } from "@/lib/catalog";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductPurchase } from "@/components/cart-provider";
 import { ResearchOverview } from "@/components/references";
@@ -17,7 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const p = products().find((p) => p.id === slug);
-  return pageMetadata(`/compounds/${slug}`, p ? `${p.name} · ${p.massMg} mg` : 'Compound not found', p ? `${p.name} provisional laboratory research catalog. ${p.massMg} mg. Documentation status, scientific references and unpaid invoice requests.` : 'This compound is not in the Svolta catalog.', !p);
+  return pageMetadata(`/compounds/${slug}`, p ? p.name : 'Compound not found', p ? `${p.name} laboratory research catalog. View vial sizes, pricing, and documentation status.` : 'This compound is not in the Svolta catalog.', !p);
 }
 export default async function ProductPage({
   params,
@@ -47,23 +47,28 @@ export default async function ProductPage({
           <h1>{product.name}</h1>
           <div className="product-spec-line">
             <span>
-              {product.massMg} mg{" "}
-              <span className="muted">/ listed total mass</span>
+              {sizeLabel(product)}
+              {product.category === "Research blend" && product.variants.length > 0 && (
+                <span className="muted"> / total blend per vial</span>
+              )}
             </span>
             <span className="availability">
               <i />
               Catalog entry · Specifications pending
             </span>
           </div>
-          <p className="detail-price">
-            {money(product.priceCents)} <small>USD · Provisional price</small>
-          </p>
+          {product.variants.length > 0 ? (
+            <dl className="vial-prices" aria-label="Price by vial size">
+              {product.variants.map(option => (
+                <div key={option.id}>
+                  <dt>{option.massMg} mg</dt>
+                  <dd>{money(option.priceCents)}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : <p className="detail-price">Pricing pending</p>}
           <p className="product-description">{product.description}</p>
-          <ProductPurchase
-            key={product.id}
-            productId={product.id}
-            available={product.available}
-          />
+          <ProductPurchase key={product.id} name={product.name} options={product.variants} />
           <ResearchOverview article={article} slug={slug} />
           <div className="research-disclosure">
             FOR LABORATORY RESEARCH ONLY
@@ -112,18 +117,16 @@ export default async function ProductPage({
             <summary>
               Composition &amp; physical format <span>+</span>
             </summary>
-            <ul className="composition-list">
-              {product.composition.map((c) => (
-                <li key={c.name}>
-                  <span>{c.name}</span>
-                  <b>{c.massMg} mg</b>
-                </li>
-              ))}
-              <li>
-                <span>Total stated mass</span>
-                <b>{product.massMg} mg</b>
-              </li>
-            </ul>
+            {product.composition.length > 0 && (
+              <ul className="composition-list">
+                {product.composition.map(component => (
+                  <li key={component.name}>
+                    <span>{component.name}</span>
+                    {component.massMg !== undefined && <b>{component.massMg} mg</b>}
+                  </li>
+                ))}
+              </ul>
+            )}
             <p>
               Lyophilized powder in a sealed glass vial is the provisional
               development assumption. Actual supplier format and physical
@@ -131,9 +134,8 @@ export default async function ProductPage({
             </p>
             {product.category === "Research blend" && (
               <p>
-                Component masses are the confirmed catalog recipe, not
-                analytical results. Ingredient research does not establish
-                evidence for this exact mixture.
+                Component amounts are pending supplier confirmation. Listed vial
+                sizes refer to the total blend.
               </p>
             )}
           </details>
@@ -213,7 +215,7 @@ export default async function ProductPage({
               <div>
                 <b>{p.name}</b>
                 <span>
-                  {p.massMg} mg / {money(p.priceCents)} ↗
+                  {sizeLabel(p)} / {priceLabel(p)} ↗
                 </span>
               </div>
             </a>
