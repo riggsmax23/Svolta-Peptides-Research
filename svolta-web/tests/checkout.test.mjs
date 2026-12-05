@@ -39,16 +39,16 @@ test('catalog shows a price range, a single price, or pending pricing', () => {
 test('checkout prices each vial size separately and excludes catalog entries without priced variants', () => {
   const request = normalizeRequest(input({ items: [
     { productId: 'bpc-157', quantity: 1 },
-    { productId: 'bpc-157-30mg', quantity: 2 },
+    { productId: 'bpc-157-20mg', quantity: 2 },
     { productId: 'ghk-cu', quantity: 1 },
     { productId: 'ghk-cu-100mg', quantity: 1 },
     { productId: 'klow-stack', quantity: 1 },
   ] }), catalog);
   assert.deepEqual(request.items.map(({ massMg, unitPriceCents }) => [massMg, unitPriceCents]), [
-    [10, 4999], [30, 13999], [50, 3999], [100, 4999], [80, 11999],
+    [10, 4999], [20, 9498], [50, 3999], [100, 4999], [80, 11999],
   ]);
-  assert.equal(request.estimatedSubtotalCents, 53994);
-  for (const productId of ['ghk-cu-200mg', 'klow-stack-100mg', 'glp-2-tz', 'melanotan-1']) {
+  assert.equal(request.estimatedSubtotalCents, 44992);
+  for (const productId of ['bpc-157-30mg', 'ghk-cu-200mg', 'klow-stack-100mg', 'glp-2-tz', 'melanotan-1']) {
     assert.throws(() => normalizeRequest(input({ items: [{ productId, quantity: 1 }] }), catalog), e => e.status === 400);
   }
 });
