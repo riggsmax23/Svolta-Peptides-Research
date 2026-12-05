@@ -22,7 +22,7 @@ The FAQ's `shipping` category remains `enabled: false`. Add confirmed questions/
 
 The Compounds page's “What are you researching?” cards use `researchCategories` in `src/data/site-content.json`. Edit each category's title and product ID/label pairs there; IDs match `src/data/catalog.json`. Category selection resets the text/type filters and retains the selected sort. The homepage's featured selection does not display these controls.
 
-Each catalog product contains a `variants` list. A variant's `id` identifies a specific vial size in the cart and existing order records. Keep the same ID when changing a price, and use a new ID for a new size. An empty list displays “Pricing pending” and keeps the item out of the cart. Vial sizes are capped at 30 mg.
+Each catalog product contains a `variants` list. A variant's `id` identifies a specific vial size in the cart and existing order records. Keep the same ID when changing a price, and use a new ID for a new size. An empty list displays “Pricing pending” and keeps the item out of the cart. The catalog uses a 30 mg cap except for GHK-Cu and KLOW Stack, whose vial sizes match Aurum's listings.
 
 Prices match Aurum Peptide Labs for matching strengths, with Value Research Labs and True Research Labs used where Aurum has no matching size. The benchmark uses displayed purchase prices before shipping, taxes or free vials, checked December 4, 2026. The comparisons are catalog pricing, and supplier specifications and availability are still pending.
 

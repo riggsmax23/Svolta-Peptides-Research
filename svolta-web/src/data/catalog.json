@@ -119,7 +119,18 @@
       "available": false,
       "image": "",
       "composition": [],
-      "variants": []
+      "variants": [
+        {
+          "id": "ghk-cu",
+          "massMg": 50,
+          "priceCents": 3999
+        },
+        {
+          "id": "ghk-cu-100mg",
+          "massMg": 100,
+          "priceCents": 4999
+        }
+      ]
     },
     {
       "id": "klow-stack",
@@ -143,7 +154,13 @@
           "name": "BPC-157"
         }
       ],
-      "variants": []
+      "variants": [
+        {
+          "id": "klow-stack",
+          "massMg": 80,
+          "priceCents": 11999
+        }
+      ]
     },
     {
       "id": "cjc-ipamorelin",
@@ -454,7 +471,7 @@
         {
           "id": "documentation",
           "title": "Material-specific questions",
-          "body": "Supplier-specific vial sizes are pending review. Copper content, complex stoichiometry, peptide content and supplier-specific molecular values need authentic documentation. No purity percentage is currently available.",
+          "body": "The catalog lists provisional 50 mg and 100 mg vial options. Copper content, complex stoichiometry, peptide content and supplier-specific molecular values need authentic documentation. No purity percentage is currently available.",
           "citationIds": []
         }
       ],
@@ -667,7 +684,7 @@
         {
           "id": "formulation",
           "title": "Confirmed catalog formulation",
-          "body": "Ingredient amounts and vial size are pending supplier confirmation.",
+          "body": "The catalog lists a provisional 80 mg total blend per vial. Individual ingredient amounts are pending supplier confirmation.",
           "citationIds": []
         },
         {

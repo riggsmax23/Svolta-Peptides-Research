@@ -31,16 +31,24 @@ test('server computes cents from catalog and rejects price tampering and invalid
 test('catalog shows a price range, a single price, or pending pricing', () => {
   assert.equal(priceLabel(products.find(p => p.id === 'glp-3-rt')), '$69.99–$166.66');
   assert.equal(priceLabel(products.find(p => p.id === 'mots-c')), '$69.99');
-  assert.equal(priceLabel(products.find(p => p.id === 'ghk-cu')), 'Pricing pending');
+  const ghk = products.find(p => p.id === 'ghk-cu');
+  assert.equal(priceLabel(ghk), '$39.99–$49.99');
+  assert.equal(priceLabel(products.find(p => p.id === 'klow-stack')), '$119.99');
+  assert.equal(priceLabel({ ...ghk, variants: [] }), 'Pricing pending');
 });
 test('checkout prices each vial size separately and excludes catalog entries without priced variants', () => {
   const request = normalizeRequest(input({ items: [
     { productId: 'bpc-157', quantity: 1 },
     { productId: 'bpc-157-30mg', quantity: 2 },
+    { productId: 'ghk-cu', quantity: 1 },
+    { productId: 'ghk-cu-100mg', quantity: 1 },
+    { productId: 'klow-stack', quantity: 1 },
   ] }), catalog);
-  assert.deepEqual(request.items.map(({ massMg, unitPriceCents }) => [massMg, unitPriceCents]), [[10, 4999], [30, 13999]]);
-  assert.equal(request.estimatedSubtotalCents, 32997);
-  for (const productId of ['ghk-cu', 'klow-stack', 'glp-2-tz', 'melanotan-1']) {
+  assert.deepEqual(request.items.map(({ massMg, unitPriceCents }) => [massMg, unitPriceCents]), [
+    [10, 4999], [30, 13999], [50, 3999], [100, 4999], [80, 11999],
+  ]);
+  assert.equal(request.estimatedSubtotalCents, 53994);
+  for (const productId of ['ghk-cu-200mg', 'klow-stack-100mg', 'glp-2-tz', 'melanotan-1']) {
     assert.throws(() => normalizeRequest(input({ items: [{ productId, quantity: 1 }] }), catalog), e => e.status === 400);
   }
 });

@@ -5,7 +5,7 @@ export const assetPathSchema = z
 const catalogId = z.string().regex(/^[a-z0-9-]+$/);
 const vialOptionSchema = z.object({
   id: catalogId,
-  massMg: z.number().positive().max(30),
+  massMg: z.number().positive().max(100),
   priceCents: z.number().int().positive().max(1000000),
 });
 export const productSchema = z.object({
