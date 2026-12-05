@@ -2,12 +2,17 @@ import { z } from "zod";
 export const assetPathSchema = z
   .string()
   .regex(/^\/brand\/[a-zA-Z0-9/_-]+\.(png|jpg|webp)$/);
+const catalogId = z.string().regex(/^[a-z0-9-]+$/);
+const vialOptionSchema = z.object({
+  id: catalogId,
+  massMg: z.number().positive().max(30),
+  priceCents: z.number().int().positive().max(1000000),
+});
 export const productSchema = z.object({
-  id: z.string().regex(/^[a-z0-9-]+$/),
+  id: catalogId,
   name: z.string().min(1).max(80),
   identity: z.string().max(200),
-  massMg: z.number().positive().max(10000),
-  priceCents: z.number().int().min(0).max(1000000),
+  variants: z.array(vialOptionSchema),
   category: z
     .string()
     .min(2)
@@ -18,7 +23,7 @@ export const productSchema = z.object({
   composition: z.array(
     z.object({
       name: z.string().min(1).max(100),
-      massMg: z.number().positive(),
+      massMg: z.number().positive().optional(),
     }),
   ),
   gallery: z
@@ -31,6 +36,12 @@ export const productSchema = z.object({
     .or(z.literal("")),
 });
 export type Product = z.infer<typeof productSchema>;
+export type VialOption = z.infer<typeof vialOptionSchema>;
+type SeedProduct = Omit<Product, "variants" | "composition"> & {
+  massMg: number;
+  priceCents: number;
+  composition: { name: string; massMg: number }[];
+};
 const entries = [
   ["glp-2-tz", "GLP-2 (TZ)", "tirzepatide", 5, 4999],
   ["bpc-157", "BPC-157", "BPC-157", 10, 4999],
@@ -40,7 +51,7 @@ const entries = [
   ["wolverine-stack", "Wolverine Stack", "BPC-157 + TB-500", 20, 8999],
   ["klow-stack", "KLOW Stack", "GHK-Cu + KPV + TB-500 + BPC-157", 80, 11999],
 ] as const;
-export const seedProducts: Product[] = entries.map(
+export const seedProducts: SeedProduct[] = entries.map(
   ([id, name, identity, massMg, priceCents], i) => ({
     id,
     name,
@@ -92,6 +103,17 @@ export const money = (cents: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(
     cents / 100,
   );
+export function startingPrice(product: Product) {
+  return product.variants.length ? Math.min(...product.variants.map(option => option.priceCents)) : null;
+}
+export function priceLabel(product: Product) {
+  const price = startingPrice(product);
+  if (price === null) return "Pricing pending";
+  return product.variants.length > 1 ? "From " + money(price) : money(price);
+}
+export function sizeLabel(product: Product) {
+  return product.variants.length ? product.variants.map(option => option.massMg + " mg").join(" / ") : "Vial size pending";
+}
 export const VERIFICATION_KEY = "svolta-research-ack-v1";
 export const ACK_DURATION = 30 * 24 * 60 * 60 * 1000;
 export function validAcknowledgment(value: string | null, now = Date.now()) {
@@ -103,7 +125,12 @@ export function validAcknowledgment(value: string | null, now = Date.now()) {
 }
 
 export type CartItem = { productId: string; quantity: number };
-export type ShopProduct = { id: string; name: string; massMg: number; priceCents: number; available: boolean };
+export type ShopProduct = VialOption & { slug: string; name: string; available: boolean };
+export function shopVariants(products: Product[]): ShopProduct[] {
+  return products.flatMap(({ id: slug, name, available, variants }) =>
+    variants.map(option => ({ ...option, slug, name, available })),
+  );
+}
 export type Order = {
   id: string; createdAt: string; status: string; emailStatus: string;
   customer: { fullName: string; email: string; address1: string; address2: string; city: string; region: string; postalCode: string; country: string };

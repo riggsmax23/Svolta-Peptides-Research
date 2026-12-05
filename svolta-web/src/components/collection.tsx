@@ -2,7 +2,7 @@
 import { useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Check, Search, SlidersHorizontal } from "lucide-react";
 import type { Product } from "@/lib/catalog";
-import { money } from "@/lib/catalog";
+import { priceLabel, sizeLabel, startingPrice } from "@/lib/catalog";
 import { Vial } from "./vial";
 import { marketingContent } from "@/lib/marketing-content";
 import { ProductPurchase } from './cart-provider';
@@ -43,11 +43,19 @@ export function Collection({
     );
     const byName = (a: Product, b: Product) =>
       a.name.localeCompare(b.name, "en", { numeric: true });
+    const byPrice = (a: Product, b: Product, direction: 1 | -1) => {
+      const first = startingPrice(a);
+      const second = startingPrice(b);
+      if (first === null || second === null) {
+        return Number(first === null) - Number(second === null) || byName(a, b);
+      }
+      return (first - second) * direction || byName(a, b);
+    };
     switch (sort) {
       case "Price: low to high":
-        return list.sort((a, b) => a.priceCents - b.priceCents || byName(a, b));
+        return list.sort((a, b) => byPrice(a, b, 1));
       case "Price: high to low":
-        return list.sort((a, b) => b.priceCents - a.priceCents || byName(a, b));
+        return list.sort((a, b) => byPrice(a, b, -1));
       case "Name: A–Z":
         return list.sort(byName);
       case "Name: Z–A":
@@ -172,15 +180,15 @@ export function Collection({
             </a>
             <div className="product-meta">
               <a href={`/compounds/${p.id}/`}>{p.name}</a>
-              <span>{money(p.priceCents)}</span>
+              <span>{priceLabel(p)}</span>
             </div>
             <div className="product-sub">
               <span>
-                {p.massMg} mg <i /> {p.category}
+                {sizeLabel(p)} <i /> {p.category}
               </span>
               <span>View details ↗</span>
             </div>
-            {!featured && <div className="collection-request"><ProductPurchase productId={p.id} /></div>}
+            {!featured && p.variants.length > 0 && <div className="collection-request"><ProductPurchase name={p.name} options={p.variants} /></div>}
           </article>
         ))}
       </div>

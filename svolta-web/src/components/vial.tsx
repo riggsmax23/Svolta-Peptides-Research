@@ -22,7 +22,7 @@ export function Vial({
     <div
       className={`vial-scene ${large ? "large" : ""}`}
       role="img"
-      aria-label={`Illustrated ${product.name} vial, ${product.massMg} mg. Design placeholder, not manufactured inventory.`}
+      aria-label={`Illustrated ${product.name} vial. Design placeholder, not manufactured inventory.`}
     >
       <div className="vial-shadow" />
       <div className="vial">
@@ -36,7 +36,7 @@ export function Vial({
             <small>PEPTIDE RESEARCH</small>
             <div className="label-rule" />
             <strong>{product.name}</strong>
-            <span className="vial-mass">{product.massMg} mg</span>
+            <span className="vial-mass">{product.variants.length === 1 ? product.variants[0].massMg + " mg" : product.category}</span>
             <div className="mountains" />
             <em>LABORATORY RESEARCH ONLY</em>
           </div>

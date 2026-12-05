@@ -1,19 +1,61 @@
 {
   "products": [
     {
-      "id": "glp-2-tz",
-      "name": "GLP-2 (TZ)",
-      "identity": "tirzepatide",
-      "massMg": 5,
-      "priceCents": 4999,
+      "id": "glp-3-rt",
+      "name": "Retatrutide",
+      "identity": "Retatrutide (Reta, RT-3, GLP-3 RT)",
       "category": "Single compound",
-      "description": "Provisional laboratory research catalog entry. Supplier specifications and supporting documentation are pending review. Not for human or veterinary use.",
+      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
       "available": false,
       "image": "",
-      "composition": [
+      "composition": [],
+      "variants": [
         {
-          "name": "tirzepatide",
-          "massMg": 5
+          "id": "glp-3-rt",
+          "massMg": 10,
+          "priceCents": 6999
+        },
+        {
+          "id": "glp-3-rt-15mg",
+          "massMg": 15,
+          "priceCents": 8999
+        },
+        {
+          "id": "glp-3-rt-20mg",
+          "massMg": 20,
+          "priceCents": 10499
+        },
+        {
+          "id": "glp-3-rt-30mg",
+          "massMg": 30,
+          "priceCents": 16666
+        }
+      ]
+    },
+    {
+      "id": "glp-2-tz",
+      "name": "Tirzepatide",
+      "identity": "Tirzepatide (GLP-2 TZ)",
+      "category": "Single compound",
+      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
+      "available": false,
+      "image": "",
+      "composition": [],
+      "variants": [
+        {
+          "id": "glp-2-tz-10mg",
+          "massMg": 10,
+          "priceCents": 4999
+        },
+        {
+          "id": "glp-2-tz-20mg",
+          "massMg": 20,
+          "priceCents": 7999
+        },
+        {
+          "id": "glp-2-tz-30mg",
+          "massMg": 30,
+          "priceCents": 12777
         }
       ]
     },
@@ -21,67 +63,21 @@
       "id": "bpc-157",
       "name": "BPC-157",
       "identity": "BPC-157",
-      "massMg": 10,
-      "priceCents": 4999,
       "category": "Single compound",
-      "description": "Provisional laboratory research catalog entry. Supplier specifications and supporting documentation are pending review. Not for human or veterinary use.",
-      "available": false,
-      "composition": [
-        {
-          "name": "BPC-157",
-          "massMg": 10
-        }
-      ],
-      "image": ""
-    },
-    {
-      "id": "ghk-cu",
-      "name": "GHK-Cu",
-      "identity": "GHK-Cu",
-      "massMg": 50,
-      "priceCents": 3999,
-      "category": "Single compound",
-      "description": "Provisional laboratory research catalog entry. Supplier specifications and supporting documentation are pending review. Not for human or veterinary use.",
+      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
       "available": false,
       "image": "",
-      "composition": [
+      "composition": [],
+      "variants": [
         {
-          "name": "GHK-Cu",
-          "massMg": 50
-        }
-      ]
-    },
-    {
-      "id": "glp-3-rt",
-      "name": "GLP-3 (RT)",
-      "identity": "retatrutide",
-      "massMg": 10,
-      "priceCents": 6999,
-      "category": "Single compound",
-      "description": "Provisional laboratory research catalog entry. Supplier specifications and supporting documentation are pending review. Not for human or veterinary use.",
-      "available": false,
-      "image": "",
-      "composition": [
+          "id": "bpc-157",
+          "massMg": 10,
+          "priceCents": 4999
+        },
         {
-          "name": "retatrutide",
-          "massMg": 10
-        }
-      ]
-    },
-    {
-      "id": "melanotan-1",
-      "name": "Melanotan-1",
-      "identity": "Melanotan-1",
-      "massMg": 10,
-      "priceCents": 3999,
-      "category": "Single compound",
-      "description": "Provisional laboratory research catalog entry. Supplier specifications and supporting documentation are pending review. Not for human or veterinary use.",
-      "available": false,
-      "image": "",
-      "composition": [
-        {
-          "name": "Melanotan-1",
-          "massMg": 10
+          "id": "bpc-157-30mg",
+          "massMg": 30,
+          "priceCents": 13999
         }
       ]
     },
@@ -89,49 +85,104 @@
       "id": "wolverine-stack",
       "name": "Wolverine Stack",
       "identity": "BPC-157 + TB-500",
-      "massMg": 20,
-      "priceCents": 8999,
       "category": "Research blend",
-      "description": "Provisional laboratory research catalog entry. Supplier specifications and supporting documentation are pending review. Not for human or veterinary use.",
+      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
       "available": false,
       "image": "",
       "composition": [
         {
-          "name": "BPC-157",
-          "massMg": 10
+          "name": "BPC-157"
         },
         {
-          "name": "TB-500",
-          "massMg": 10
+          "name": "TB-500"
+        }
+      ],
+      "variants": [
+        {
+          "id": "wolverine-stack-10mg",
+          "massMg": 10,
+          "priceCents": 7999
+        },
+        {
+          "id": "wolverine-stack",
+          "massMg": 20,
+          "priceCents": 8999
         }
       ]
+    },
+    {
+      "id": "ghk-cu",
+      "name": "GHK-Cu",
+      "identity": "GHK-Cu (copper tripeptide)",
+      "category": "Single compound",
+      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
+      "available": false,
+      "image": "",
+      "composition": [],
+      "variants": []
     },
     {
       "id": "klow-stack",
       "name": "KLOW Stack",
       "identity": "GHK-Cu + KPV + TB-500 + BPC-157",
-      "massMg": 80,
-      "priceCents": 11999,
       "category": "Research blend",
-      "description": "Provisional laboratory research catalog entry. Supplier specifications and supporting documentation are pending review. Not for human or veterinary use.",
+      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
       "available": false,
       "image": "",
       "composition": [
         {
-          "name": "GHK-Cu",
-          "massMg": 50
+          "name": "GHK-Cu"
         },
         {
-          "name": "KPV",
-          "massMg": 10
+          "name": "KPV"
         },
         {
-          "name": "TB-500",
-          "massMg": 10
+          "name": "TB-500"
         },
         {
-          "name": "BPC-157",
-          "massMg": 10
+          "name": "BPC-157"
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "cjc-ipamorelin",
+      "name": "CJC-1295 + Ipamorelin",
+      "identity": "CJC-1295 (No DAC) + Ipamorelin",
+      "category": "Research blend",
+      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
+      "available": false,
+      "image": "",
+      "composition": [
+        {
+          "name": "CJC-1295 (No DAC)"
+        },
+        {
+          "name": "Ipamorelin"
+        }
+      ],
+      "variants": [
+        {
+          "id": "cjc-ipamorelin-10mg",
+          "massMg": 10,
+          "priceCents": 5999
+        }
+      ]
+    },
+    {
+      "id": "mots-c",
+      "name": "MOTS-c",
+      "identity": "MOTS-c",
+      "category": "Single compound",
+      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
+      "available": false,
+      "image": "",
+      "composition": [],
+      "variants": [
+        {
+          "id": "mots-c-10mg",
+          "massMg": 10,
+          "priceCents": 6999
         }
       ]
     }
@@ -259,7 +310,7 @@
       "title": "GLP-2 (TZ): research reference",
       "summary": "Tirzepatide research context, with a clear distinction between the commercial catalog name and the molecule described in the literature.",
       "overview": "GLP-2 (TZ) is the catalog display name for tirzepatide. Published research describes GIP and GLP-1 receptor activity. The display name does not identify native GLP-2. This provisional vial is for laboratory research only, not human or veterinary use.",
-      "identityText": "The intended scientific identity is tirzepatide, also reported as LY3298176. \u201cGLP-2 (TZ)\u201d is a Svolta catalog name; it should not be interpreted as a claim that the material is the naturally occurring GLP-2 hormone.",
+      "identityText": "The intended scientific identity is tirzepatide, also reported as LY3298176. “GLP-2 (TZ)” is a Svolta catalog name; it should not be interpreted as a claim that the material is the naturally occurring GLP-2 hormone.",
       "molecularNotes": "Supplier-specific sequence, molecular mass, salt/counterion, water content and analytical identity have not been verified. Numerical molecular values and storage or stability instructions are intentionally withheld until supported by appropriate records.",
       "evidenceLabel": "Preclinical and clinical literature",
       "status": "published",
@@ -348,7 +399,7 @@
         {
           "id": "documentation",
           "title": "Questions for supplier verification",
-          "body": "Sequence identity, counterion, content, physical format and batch evidence remain unverified for the Svolta entry. Neither the listed 10 mg mass nor a literature citation is a certificate of analysis.",
+          "body": "Sequence identity, counterion, content, physical format and batch evidence remain unverified for the Svolta entry. A catalog listing or literature citation does not verify the contents of a vial.",
           "citationIds": []
         }
       ],
@@ -403,7 +454,7 @@
         {
           "id": "documentation",
           "title": "Material-specific questions",
-          "body": "The 50 mg listing is a provisional catalog specification. Copper content, complex stoichiometry, peptide content and supplier-specific molecular values need authentic documentation. No purity percentage is currently available.",
+          "body": "Supplier-specific vial sizes are pending review. Copper content, complex stoichiometry, peptide content and supplier-specific molecular values need authentic documentation. No purity percentage is currently available.",
           "citationIds": []
         }
       ],
@@ -424,7 +475,7 @@
       "title": "GLP-3 (RT): research reference",
       "summary": "Retatrutide literature context, distinguishing triple-receptor research from the provisional GLP-3 (RT) catalog label.",
       "overview": "GLP-3 (RT) is the catalog display name for retatrutide. Published clinical research describes combined GIP, GLP-1 and glucagon receptor agonism. Findings from a clinical trial do not validate this catalog vial. Laboratory research only; not for human or veterinary use.",
-      "identityText": "The intended identity is retatrutide. \u201cGLP-3 (RT)\u201d is a commercial catalog designation, not the name of a native GLP-3 hormone and not proof of identity or regulatory eligibility.",
+      "identityText": "The intended identity is retatrutide. “GLP-3 (RT)” is a commercial catalog designation, not the name of a native GLP-3 hormone and not proof of identity or regulatory eligibility.",
       "molecularNotes": "Supplier-specific sequence, molecular mass, salt/counterion, water content and analytical identity have not been verified. Numerical molecular values and storage or stability instructions are intentionally withheld until supported by appropriate records.",
       "evidenceLabel": "Clinical literature",
       "status": "published",
@@ -458,14 +509,14 @@
         {
           "id": "documentation",
           "title": "Identity before specification",
-          "body": "The 10 mg mass and lyophilized-vial format remain provisional. Batch identity, composition, stability and documentary evidence have not been established. Current legal and provider eligibility must be reviewed separately before any transaction activation.",
+          "body": "Vial masses and physical format remain provisional. Batch identity, composition, stability and documentary evidence have not been established. Current legal and provider eligibility must be reviewed separately before any transaction activation.",
           "citationIds": []
         }
       ],
       "references": [
         {
           "id": "jastreboff-2023",
-          "title": "Triple\u2013Hormone-Receptor Agonist Retatrutide for Obesity \u2014 A Phase 2 Trial",
+          "title": "Triple–Hormone-Receptor Agonist Retatrutide for Obesity — A Phase 2 Trial",
           "authors": "Jastreboff AM et al.",
           "year": 2023,
           "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2301972",
@@ -478,11 +529,11 @@
       "productId": "melanotan-1",
       "title": "Melanotan-1: research reference",
       "summary": "A literature reference for Melanotan-I and melanocortin-related pigmentation research, distinct from Melanotan-II.",
-      "overview": "Melanotan-1 is associated in the literature with the \u03b1-MSH analogue [Nle4-D-Phe7]-\u03b1-MSH, called Melanotan-I. The cited study examined pigmentation-related endpoints in humans; it does not establish this catalog material\u2019s identity or suitability. Not for human or veterinary use.",
-      "identityText": "The intended literature identity is Melanotan-I, an \u03b1-melanocyte-stimulating hormone analogue. Melanotan-I and Melanotan-II are different compounds and must not be substituted in references or supplier specifications.",
+      "overview": "Melanotan-1 is associated in the literature with the α-MSH analogue [Nle4-D-Phe7]-α-MSH, called Melanotan-I. The cited study examined pigmentation-related endpoints in humans; it does not establish this catalog material’s identity or suitability. Not for human or veterinary use.",
+      "identityText": "The intended literature identity is Melanotan-I, an α-melanocyte-stimulating hormone analogue. Melanotan-I and Melanotan-II are different compounds and must not be substituted in references or supplier specifications.",
       "molecularNotes": "Supplier-specific sequence, molecular mass, salt/counterion, water content and analytical identity have not been verified. Numerical molecular values and storage or stability instructions are intentionally withheld until supported by appropriate records.",
       "evidenceLabel": "Clinical literature",
-      "status": "published",
+      "status": "draft",
       "reviewedAt": "2026-10-14",
       "image": null,
       "seoTitle": "Melanotan-1 research context",
@@ -491,7 +542,7 @@
         {
           "id": "background",
           "title": "Scientific identification",
-          "body": "The cited primary paper identifies [Nle4-D-Phe7]-\u03b1-MSH as Melanotan-I and investigates eumelanin-related measurements in human skin.",
+          "body": "The cited primary paper identifies [Nle4-D-Phe7]-α-MSH as Melanotan-I and investigates eumelanin-related measurements in human skin.",
           "citationIds": [
             "melanotan-2000"
           ]
@@ -532,9 +583,9 @@
     {
       "productId": "wolverine-stack",
       "title": "Wolverine Stack: research reference",
-      "summary": "An owner-confirmed BPC-157 and TB-500 research blend. Its listed composition is not evidence of combined effects.",
-      "overview": "Wolverine Stack lists BPC-157 10 mg and TB-500 10 mg, totaling 20 mg. Ingredient research does not establish the behavior of this exact blend. Laboratory research only; not for human or veterinary use.",
-      "identityText": "Wolverine Stack is an owner-defined catalog formulation. Its component masses are provisional specifications; composition, identity and compatibility have not been analytically verified.",
+      "summary": "Research context for the BPC-157 and TB-500 blend, based on literature about the individual ingredients.",
+      "overview": "Wolverine is a blend of BPC-157 and TB-500. Supplier-specific component masses are pending review. Ingredient research does not establish the behavior of this exact blend. Laboratory research only; not for human or veterinary use.",
+      "identityText": "Wolverine combines BPC-157 and TB-500. Supplier documentation is needed to confirm the composition of each listed size.",
       "molecularNotes": "Supplier-specific sequence, molecular mass, salt/counterion, water content and analytical identity have not been verified. Numerical molecular values and storage or stability instructions are intentionally withheld until supported by appropriate records.",
       "evidenceLabel": "Ingredient evidence only",
       "status": "published",
@@ -546,7 +597,7 @@
         {
           "id": "formulation",
           "title": "Confirmed catalog formulation",
-          "body": "BPC-157: 10 mg. TB-500: 10 mg. Total listed mass: 20 mg. These are owner-confirmed recipe values, not measured results.",
+          "body": "The blend contains BPC-157 and TB-500. The catalog lists total vial contents. The amount of each ingredient is pending supplier confirmation.",
           "citationIds": []
         },
         {
@@ -560,7 +611,7 @@
         {
           "id": "tb-identity",
           "title": "TB-500 identity requires care",
-          "body": "Ho and colleagues analyzed N-acetylated LKKTETQ in a preparation called TB-500. A catalog name alone does not establish that a supplier uses this same peptide species. It should not be silently equated with full-length thymosin \u03b24.",
+          "body": "Ho and colleagues analyzed N-acetylated LKKTETQ in a preparation called TB-500. A catalog name alone does not establish that a supplier uses this same peptide species. It should not be silently equated with full-length thymosin β4.",
           "citationIds": [
             "ho-2012"
           ]
@@ -568,7 +619,7 @@
         {
           "id": "limits",
           "title": "No combined-formulation claim",
-          "body": "Ingredient studies are not evidence that this exact combination has been studied, is compatible or has additive effects. No study of this exact Svolta formulation is cited here. The stated recipe is owner-confirmed catalog information, not an analytical measurement of manufactured material.",
+          "body": "Ingredient studies are not evidence that this exact combination has been studied, is compatible or has additive effects. No study of this exact Svolta formulation is cited here. Supplier documentation is pending for the exact formulation.",
           "citationIds": []
         },
         {
@@ -590,7 +641,7 @@
         },
         {
           "id": "ho-2012",
-          "title": "Doping control analysis of TB-500, a synthetic version of an active region of thymosin \u03b2\u2084, in equine urine and plasma by liquid chromatography-mass spectrometry.",
+          "title": "Doping control analysis of TB-500, a synthetic version of an active region of thymosin β₄, in equine urine and plasma by liquid chromatography-mass spectrometry.",
           "authors": "Ho ENM et al.",
           "year": 2012,
           "url": "https://pubmed.ncbi.nlm.nih.gov/23084823/",
@@ -602,9 +653,9 @@
     {
       "productId": "klow-stack",
       "title": "KLOW Stack: research reference",
-      "summary": "An owner-confirmed four-component research blend. Read ingredient literature separately from evidence for the exact combined formulation.",
-      "overview": "KLOW Stack lists GHK-Cu 50 mg, KPV 10 mg, TB-500 10 mg and BPC-157 10 mg, totaling 80 mg. References concern individual ingredients, not this exact combination. Laboratory research only; not for human or veterinary use.",
-      "identityText": "KLOW Stack is an owner-defined catalog formulation. Its component masses are provisional specifications; composition, identity and compatibility have not been analytically verified.",
+      "summary": "Research context for the four ingredients commonly listed in the KLOW blend.",
+      "overview": "KLOW lists GHK-Cu, KPV, TB-500 and BPC-157 as ingredients. References concern individual ingredients, not this exact combination. Laboratory research only; not for human or veterinary use.",
+      "identityText": "The KLOW listing identifies the ingredients. Component amounts, composition and compatibility are pending supplier documentation.",
       "molecularNotes": "Supplier-specific sequence, molecular mass, salt/counterion, water content and analytical identity have not been verified. Numerical molecular values and storage or stability instructions are intentionally withheld until supported by appropriate records.",
       "evidenceLabel": "Ingredient evidence only",
       "status": "published",
@@ -616,7 +667,7 @@
         {
           "id": "formulation",
           "title": "Confirmed catalog formulation",
-          "body": "GHK-Cu: 50 mg. KPV: 10 mg. TB-500: 10 mg. BPC-157: 10 mg. Total listed mass: 80 mg. These are owner-confirmed recipe values, not measured results.",
+          "body": "Ingredient amounts and vial size are pending supplier confirmation.",
           "citationIds": []
         },
         {
@@ -632,7 +683,7 @@
         {
           "id": "tb-identity",
           "title": "TB-500 identity requires care",
-          "body": "Ho and colleagues analyzed N-acetylated LKKTETQ in a preparation called TB-500. A catalog name alone does not establish that a supplier uses this same peptide species. It should not be silently equated with full-length thymosin \u03b24.",
+          "body": "Ho and colleagues analyzed N-acetylated LKKTETQ in a preparation called TB-500. A catalog name alone does not establish that a supplier uses this same peptide species. It should not be silently equated with full-length thymosin β4.",
           "citationIds": [
             "ho-2012"
           ]
@@ -640,7 +691,7 @@
         {
           "id": "limits",
           "title": "No combined-formulation claim",
-          "body": "Ingredient studies are not evidence that this exact combination has been studied, is compatible or has additive effects. No study of this exact Svolta formulation is cited here. The stated recipe is owner-confirmed catalog information, not an analytical measurement of manufactured material.",
+          "body": "Ingredient studies are not evidence that this exact combination has been studied, is compatible or has additive effects. No study of this exact Svolta formulation is cited here. Supplier documentation is pending for the exact formulation.",
           "citationIds": []
         },
         {
@@ -671,7 +722,7 @@
         },
         {
           "id": "ho-2012",
-          "title": "Doping control analysis of TB-500, a synthetic version of an active region of thymosin \u03b2\u2084, in equine urine and plasma by liquid chromatography-mass spectrometry.",
+          "title": "Doping control analysis of TB-500, a synthetic version of an active region of thymosin β₄, in equine urine and plasma by liquid chromatography-mass spectrometry.",
           "authors": "Ho ENM et al.",
           "year": 2012,
           "url": "https://pubmed.ncbi.nlm.nih.gov/23084823/",
