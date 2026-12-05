@@ -8,7 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { normalizeRequest, saveRequest, getOwnedOrder, ownerAuthorized, hash, requireSameOrigin, readJson, cookieToken, sessionCookie } from '../src/server/checkout.mjs';
 import { prepareInvoice, renderInvoice, sendInvoice, markManuallySent } from '../src/server/invoice.mjs';
 import { orderStore, recordAnalytics } from '../src/server/store.mjs';
-import { productSchema, shopVariants } from '../src/lib/catalog.ts';
+import { priceLabel, productSchema, shopVariants } from '../src/lib/catalog.ts';
 const products = JSON.parse(readFileSync(new URL('../src/data/catalog.json', import.meta.url))).products.map(product => productSchema.parse(product));
 const catalog = shopVariants(products);
 const settings = JSON.parse(readFileSync(new URL('../src/data/checkout.json', import.meta.url)));
@@ -27,6 +27,11 @@ test('server computes cents from catalog and rejects price tampering and invalid
   assert.equal(normalizeRequest(input(), catalog).estimatedSubtotalCents, 9998);
   for (const payload of [input({ items: [{ productId: 'bpc-157', quantity: 2, priceCents: 1 }] }), input({ ageConfirmed: false }), input({ researchConfirmed: false }), input({ invoiceConfirmed: false }), input({ website: 'spam' }), input({ items: [{ productId: 'unknown', quantity: 1 }] }), input({ items: [{ productId: 'bpc-157', quantity: 21 }] }), input({ items: [{ productId: 'bpc-157', quantity: 1.5 }] })]) assert.throws(() => normalizeRequest(payload, catalog), e => e.status === 400);
   assert.throws(() => normalizeRequest(input({ items: [{ productId: 'bpc-157', quantity: 15 }, { productId: 'bpc-157', quantity: 15 }] }), catalog), e => e.status === 400);
+});
+test('catalog shows a price range, a single price, or pending pricing', () => {
+  assert.equal(priceLabel(products.find(p => p.id === 'glp-3-rt')), '$69.99–$166.66');
+  assert.equal(priceLabel(products.find(p => p.id === 'mots-c')), '$69.99');
+  assert.equal(priceLabel(products.find(p => p.id === 'ghk-cu')), 'Pricing pending');
 });
 test('checkout prices each vial size separately and excludes catalog entries without priced variants', () => {
   const request = normalizeRequest(input({ items: [

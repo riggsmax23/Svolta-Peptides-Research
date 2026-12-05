@@ -109,7 +109,8 @@ export function startingPrice(product: Product) {
 export function priceLabel(product: Product) {
   const price = startingPrice(product);
   if (price === null) return "Pricing pending";
-  return product.variants.length > 1 ? "From " + money(price) : money(price);
+  const highest = Math.max(...product.variants.map(option => option.priceCents));
+  return highest === price ? money(price) : `${money(price)}–${money(highest)}`;
 }
 export function sizeLabel(product: Product) {
   return product.variants.length ? product.variants.map(option => option.massMg + " mg").join(" / ") : "Vial size pending";

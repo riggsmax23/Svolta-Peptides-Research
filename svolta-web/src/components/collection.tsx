@@ -2,7 +2,7 @@
 import { useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Check, Search, SlidersHorizontal } from "lucide-react";
 import type { Product } from "@/lib/catalog";
-import { priceLabel, sizeLabel, startingPrice } from "@/lib/catalog";
+import { priceLabel, startingPrice } from "@/lib/catalog";
 import { Vial } from "./vial";
 import { marketingContent } from "@/lib/marketing-content";
 import { ProductPurchase } from './cart-provider';
@@ -184,11 +184,24 @@ export function Collection({
             </div>
             <div className="product-sub">
               <span>
-                {sizeLabel(p)} <i /> {p.category}
+                {p.variants.length === 1 && <>{p.variants[0].massMg} mg <i /></>}
+                {p.category}
               </span>
-              <span>View details ↗</span>
+              <span><a href={`/compounds/${p.id}/`} aria-label={`View details for ${p.name}`}>View details ↗</a></span>
             </div>
-            {!featured && p.variants.length > 0 && <div className="collection-request"><ProductPurchase name={p.name} options={p.variants} /></div>}
+            {!featured && p.variants.length === 1 && (
+              <div className="collection-request"><ProductPurchase name={p.name} options={p.variants} /></div>
+            )}
+            {!featured && p.variants.length > 1 && (
+              <div className="collection-request">
+                <div className="purchase-preview catalog-inquiry">
+                  <a className="button full" href={`/compounds/${p.id}/`} aria-label={`Choose vial size for ${p.name}`}>
+                    <ArrowUpRight size={17} aria-hidden="true" /> Choose vial size
+                  </a>
+                  <p>Availability and specifications are pending review. Request an invoice; no payment is collected here.</p>
+                </div>
+              </div>
+            )}
           </article>
         ))}
       </div>
