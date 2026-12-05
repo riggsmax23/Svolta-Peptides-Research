@@ -1,4 +1,4 @@
-import catalog from '@/data/catalog.json';
+import { shopProducts } from '@/lib/db';
 import { cookieToken, hash, saveRequest, requireSameOrigin, readJson, privateJson, errorResponse, CheckoutError } from '@/server/checkout.mjs';
 import { orderEnvironment } from '@/server/environment.mjs';
 import { orderStore } from '@/server/store.mjs';
@@ -13,7 +13,7 @@ export async function POST(request: Request) {
     // its platform-controlled client IP header, never X-Forwarded-For input.
     const ip = env.DB?.prepare ? request.headers.get('cf-connecting-ip') : request.headers.get('x-vercel-forwarded-for');
     const rateKey = hash(`ip:${ip?.split(',')[0].trim() ?? token}`);
-    const order = await saveRequest(orderStore(env), await readJson(request), catalog.products, hash(token), rateKey);
+    const order = await saveRequest(orderStore(env), await readJson(request), shopProducts(), hash(token), rateKey);
     return privateJson({ order });
   } catch (error) { return errorResponse(error); }
 }

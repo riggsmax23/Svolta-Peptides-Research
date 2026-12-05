@@ -1,7 +1,7 @@
 'use client';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { ArrowUpRight, Check, Plus } from 'lucide-react';
-import type { CartItem, ShopProduct } from '@/lib/catalog';
+import { money, type CartItem, type ShopProduct, type VialOption } from '@/lib/catalog';
 const CART_KEY = 'svolta-request-cart-v1';
 const MAX_CART_QUANTITY = 20;
 type Cart = { items: CartItem[]; products: ShopProduct[]; ready: boolean; count: number; add: (id: string, quantity?: number) => void; setQuantity: (id: string, quantity: number) => void; clear: () => void };
@@ -38,11 +38,21 @@ export function useCart() {
   return cart;
 }
 
-export function ProductPurchase({ productId }: { productId: string; available?: boolean }) {
+export function ProductPurchase({ name, options }: { name: string; options: VialOption[] }) {
   const cart = useCart();
+  const [selectedId, setSelectedId] = useState(options[0]?.id);
+  const selected = options.find(option => option.id === selectedId) ?? options[0];
+  if (!selected) return null;
+  const productId = selected.id;
   const quantity = cart.items.find(item => item.productId === productId)?.quantity ?? 0;
   const atLimit = quantity >= MAX_CART_QUANTITY;
   return <div className="purchase-preview catalog-inquiry">
+    {options.length > 1 && <label className="vial-option">
+      Vial size
+      <select aria-label={`${name} vial size`} value={productId} onChange={event => setSelectedId(event.target.value)}>
+        {options.map(option => <option key={option.id} value={option.id}>{option.massMg} mg · {money(option.priceCents)}</option>)}
+      </select>
+    </label>}
     <button type="button" className="button full" disabled={!cart.ready || atLimit} data-cart-limit={atLimit} onClick={() => cart.add(productId)}>
       {!atLimit && <Plus size={17} aria-hidden="true" />}
       {!cart.ready ? 'Loading cart…' : atLimit ? 'Cart limit reached' : quantity ? 'Add another' : 'Add to request'}

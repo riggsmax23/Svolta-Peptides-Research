@@ -10,7 +10,7 @@ Page navigation uses standard `<a href>` links. The current Sites/Vinext product
 |---|---|
 | `src/data/checkout.json` | Sender and support email, Venmo handle/display name, email activation flag |
 | `src/data/site-content.json` | FAQ categories/answers, supplier testing/purity/service wording, Why Choose Us |
-| `src/data/catalog.json` | Catalog products, provisional prices in cents, research snapshot, page copy |
+| `src/data/catalog.json` | Catalog products, vial sizes and prices in cents, research snapshot, page copy |
 | `src/app/checkout.css` | Cart, checkout, confirmation, and owner workspace styling |
 | `src/app/globals.css` | Existing storefront style and color system |
 | `src/components/request-checkout.tsx` | Cart, checkout, post-completion next steps |
@@ -21,6 +21,10 @@ Page navigation uses standard `<a href>` links. The current Sites/Vinext product
 The FAQ's `shipping` category remains `enabled: false`. Add confirmed questions/answers and enable it when ready. Supplier-dependent claims remain provisional until supported by genuine supplier documents.
 
 The Compounds page's “What are you researching?” cards use `researchCategories` in `src/data/site-content.json`. Edit each category's title and product ID/label pairs there; IDs match `src/data/catalog.json`. Category selection resets the text/type filters and retains the selected sort. The homepage's featured selection does not display these controls.
+
+Each catalog product contains a `variants` list. A variant's `id` identifies a specific vial size in the cart and existing order records. Keep the same ID when changing a price, and use a new ID for a new size. An empty list displays “Pricing pending” and keeps the item out of the cart. The catalog uses a 30 mg cap except for GHK-Cu and KLOW Stack, whose vial sizes match Aurum's listings, and the owner's MOTS-c 40 mg option.
+
+Prices match Aurum Peptide Labs for matching strengths, with Value Research Labs and True Research Labs used where Aurum has no matching size. The benchmark uses displayed purchase prices before shipping, taxes or free vials, checked December 4, 2026. The comparisons are catalog pricing, and supplier specifications and availability are still pending. The owner subsequently replaced BPC-157 30 mg with 20 mg and set its price to $99.99. Retatrutide is listed at 10 mg, 20 mg and 30 mg; the 15 mg option was removed. MOTS-c is listed at 10 mg for $69.99 and 40 mg for $149.99. The 20 mg price is $109.99, the average of the 10 mg and 40 mg prices, as requested by the owner.
 
 ## Website policies, metadata and analytics
 

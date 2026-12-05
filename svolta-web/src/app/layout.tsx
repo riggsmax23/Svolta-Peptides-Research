@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { AgeGate, ResetAcknowledgment, CookiePreferences, SharePage } from "@/components/age-gate";
-import { products, settings } from "@/lib/db";
+import { shopProducts, settings } from "@/lib/db";
 import { CartProvider } from "@/components/cart-provider";
 import { siteDocument, pageMetadata, website } from "@/lib/site-content";
 import "./globals.css";
@@ -31,7 +31,7 @@ export default function RootLayout({
       style={{ "--navy": s.navy, "--cyan": s.cyan } as React.CSSProperties}
     >
       <body>
-        <CartProvider products={products().map(({id, name, massMg, priceCents, available}) => ({id, name, massMg, priceCents, available}))}>
+        <CartProvider products={shopProducts()}>
         <a className="skip" href="#main">
           Skip to content
         </a>

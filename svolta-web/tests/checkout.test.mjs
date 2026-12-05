@@ -8,7 +8,9 @@ import { randomUUID } from 'node:crypto';
 import { normalizeRequest, saveRequest, getOwnedOrder, ownerAuthorized, hash, requireSameOrigin, readJson, cookieToken, sessionCookie } from '../src/server/checkout.mjs';
 import { prepareInvoice, renderInvoice, sendInvoice, markManuallySent } from '../src/server/invoice.mjs';
 import { orderStore, recordAnalytics } from '../src/server/store.mjs';
-const catalog = JSON.parse(readFileSync(new URL('../src/data/catalog.json', import.meta.url))).products;
+import { priceLabel, productSchema, shopVariants } from '../src/lib/catalog.ts';
+const products = JSON.parse(readFileSync(new URL('../src/data/catalog.json', import.meta.url))).products.map(product => productSchema.parse(product));
+const catalog = shopVariants(products);
 const settings = JSON.parse(readFileSync(new URL('../src/data/checkout.json', import.meta.url)));
 const databasePath = () => join(mkdtempSync(join(tmpdir(), 'svolta-test-')), 'orders.sqlite');
 function database(path = ':memory:', initialize = true) {
@@ -25,6 +27,34 @@ test('server computes cents from catalog and rejects price tampering and invalid
   assert.equal(normalizeRequest(input(), catalog).estimatedSubtotalCents, 9998);
   for (const payload of [input({ items: [{ productId: 'bpc-157', quantity: 2, priceCents: 1 }] }), input({ ageConfirmed: false }), input({ researchConfirmed: false }), input({ invoiceConfirmed: false }), input({ website: 'spam' }), input({ items: [{ productId: 'unknown', quantity: 1 }] }), input({ items: [{ productId: 'bpc-157', quantity: 21 }] }), input({ items: [{ productId: 'bpc-157', quantity: 1.5 }] })]) assert.throws(() => normalizeRequest(payload, catalog), e => e.status === 400);
   assert.throws(() => normalizeRequest(input({ items: [{ productId: 'bpc-157', quantity: 15 }, { productId: 'bpc-157', quantity: 15 }] }), catalog), e => e.status === 400);
+});
+test('catalog shows a price range, a single price, or pending pricing', () => {
+  assert.equal(priceLabel(products.find(p => p.id === 'glp-3-rt')), '$69.99–$166.66');
+  assert.equal(priceLabel(products.find(p => p.id === 'mots-c')), '$69.99–$149.99');
+  const ghk = products.find(p => p.id === 'ghk-cu');
+  assert.equal(priceLabel(ghk), '$39.99–$49.99');
+  assert.equal(priceLabel(products.find(p => p.id === 'klow-stack')), '$119.99');
+  assert.equal(priceLabel({ ...ghk, variants: [] }), 'Pricing pending');
+});
+test('checkout prices each vial size separately and excludes catalog entries without priced variants', () => {
+  const request = normalizeRequest(input({ items: [
+    { productId: 'bpc-157', quantity: 1 },
+    { productId: 'bpc-157-20mg', quantity: 2 },
+    { productId: 'ghk-cu', quantity: 1 },
+    { productId: 'ghk-cu-100mg', quantity: 1 },
+    { productId: 'klow-stack', quantity: 1 },
+    { productId: 'mots-c-10mg', quantity: 1 },
+    { productId: 'mots-c-20mg', quantity: 1 },
+    { productId: 'mots-c-40mg', quantity: 1 },
+  ] }), catalog);
+  assert.deepEqual(request.items.map(({ massMg, unitPriceCents }) => [massMg, unitPriceCents]), [
+    [10, 4999], [20, 9999], [50, 3999], [100, 4999], [80, 11999],
+    [10, 6999], [20, 10999], [40, 14999],
+  ]);
+  assert.equal(request.estimatedSubtotalCents, 78991);
+  for (const productId of ['glp-3-rt-15mg', 'bpc-157-30mg', 'ghk-cu-200mg', 'klow-stack-100mg', 'glp-2-tz', 'melanotan-1']) {
+    assert.throws(() => normalizeRequest(input({ items: [{ productId, quantity: 1 }] }), catalog), e => e.status === 400);
+  }
 });
 test('real record survives reopening; acknowledgments are saved; another browser cannot retrieve it', async () => {
   const path = databasePath(); const first = database(path);
