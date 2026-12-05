@@ -30,7 +30,7 @@ test('server computes cents from catalog and rejects price tampering and invalid
 });
 test('catalog shows a price range, a single price, or pending pricing', () => {
   assert.equal(priceLabel(products.find(p => p.id === 'glp-3-rt')), '$69.99–$166.66');
-  assert.equal(priceLabel(products.find(p => p.id === 'mots-c')), '$69.99–$279.96');
+  assert.equal(priceLabel(products.find(p => p.id === 'mots-c')), '$69.99–$149.99');
   const ghk = products.find(p => p.id === 'ghk-cu');
   assert.equal(priceLabel(ghk), '$39.99–$49.99');
   assert.equal(priceLabel(products.find(p => p.id === 'klow-stack')), '$119.99');
@@ -49,9 +49,9 @@ test('checkout prices each vial size separately and excludes catalog entries wit
   ] }), catalog);
   assert.deepEqual(request.items.map(({ massMg, unitPriceCents }) => [massMg, unitPriceCents]), [
     [10, 4999], [20, 9999], [50, 3999], [100, 4999], [80, 11999],
-    [10, 6999], [20, 13998], [40, 27996],
+    [10, 6999], [20, 10999], [40, 14999],
   ]);
-  assert.equal(request.estimatedSubtotalCents, 94987);
+  assert.equal(request.estimatedSubtotalCents, 78991);
   for (const productId of ['glp-3-rt-15mg', 'bpc-157-30mg', 'ghk-cu-200mg', 'klow-stack-100mg', 'glp-2-tz', 'melanotan-1']) {
     assert.throws(() => normalizeRequest(input({ items: [{ productId, quantity: 1 }] }), catalog), e => e.status === 400);
   }
