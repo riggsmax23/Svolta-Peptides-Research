@@ -24,7 +24,7 @@ The Compounds page's “What are you researching?” cards use `researchCategori
 
 Each catalog product contains a `variants` list. A variant's `id` identifies a specific vial size in the cart and existing order records. Keep the same ID when changing a price, and use a new ID for a new size. An empty list displays “Pricing pending” and keeps the item out of the cart. The catalog uses a 30 mg cap except for GHK-Cu and KLOW Stack, whose vial sizes match Aurum's listings.
 
-Prices match Aurum Peptide Labs for matching strengths, with Value Research Labs and True Research Labs used where Aurum has no matching size. The benchmark uses displayed purchase prices before shipping, taxes or free vials, checked December 4, 2026. The comparisons are catalog pricing, and supplier specifications and availability are still pending. The owner subsequently replaced BPC-157 30 mg with 20 mg, priced at twice the 10 mg price less 5%, rounded to cents ($94.98 at a $49.99 base price).
+Prices match Aurum Peptide Labs for matching strengths, with Value Research Labs and True Research Labs used where Aurum has no matching size. The benchmark uses displayed purchase prices before shipping, taxes or free vials, checked December 4, 2026. The comparisons are catalog pricing, and supplier specifications and availability are still pending. The owner subsequently replaced BPC-157 30 mg with 20 mg and set its price to $99.99. Retatrutide is listed at 10 mg, 20 mg and 30 mg; the 15 mg option was removed.
 
 ## Website policies, metadata and analytics
 

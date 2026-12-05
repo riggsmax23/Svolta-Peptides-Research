@@ -45,10 +45,10 @@ test('checkout prices each vial size separately and excludes catalog entries wit
     { productId: 'klow-stack', quantity: 1 },
   ] }), catalog);
   assert.deepEqual(request.items.map(({ massMg, unitPriceCents }) => [massMg, unitPriceCents]), [
-    [10, 4999], [20, 9498], [50, 3999], [100, 4999], [80, 11999],
+    [10, 4999], [20, 9999], [50, 3999], [100, 4999], [80, 11999],
   ]);
-  assert.equal(request.estimatedSubtotalCents, 44992);
-  for (const productId of ['bpc-157-30mg', 'ghk-cu-200mg', 'klow-stack-100mg', 'glp-2-tz', 'melanotan-1']) {
+  assert.equal(request.estimatedSubtotalCents, 45994);
+  for (const productId of ['glp-3-rt-15mg', 'bpc-157-30mg', 'ghk-cu-200mg', 'klow-stack-100mg', 'glp-2-tz', 'melanotan-1']) {
     assert.throws(() => normalizeRequest(input({ items: [{ productId, quantity: 1 }] }), catalog), e => e.status === 400);
   }
 });
