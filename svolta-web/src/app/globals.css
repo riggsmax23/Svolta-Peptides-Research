@@ -4403,3 +4403,49 @@ address {
  .coa-table td:nth-child(3)::before {content:'Reported content';display:block;font-size:.75rem;color:#4c6575;}
  .coa-table td:nth-child(4)::before {content:'Reported purity';display:block;font-size:.75rem;color:#4c6575;}
 }
+
+/* Restrained Svolta color accents for the certificate directory. */
+.coa-page .library-heading {
+  position: relative;
+  overflow: hidden;
+  margin-top: 28px;
+  padding: clamp(28px, 5vw, 64px);
+  background: linear-gradient(115deg, #062640 45%, #0b465b);
+  border-top: 4px solid #00add0;
+}
+.coa-page .library-heading::after {
+  content: '';
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border: 1px solid rgba(0, 173, 208, .32);
+  border-radius: 50%;
+  right: -130px;
+  top: -100px;
+  pointer-events: none;
+}
+.coa-page .library-heading h1 { color: #fff; }
+.coa-page .library-heading .eyebrow { color: #76d9e9; }
+.coa-page .library-heading p { color: #c5e0e8; }
+.coa-page > .coa-caveat { margin-top: 24px; padding: 4px 0 4px 18px; border-left: 3px solid #00add0; }
+.coa-page .coa-filters { padding: 24px; background: #edf8fa; border: 1px solid #d5e9ee; }
+.coa-page .coa-table th { background: #062640; color: #fff; border-bottom-color: #00add0; }
+.coa-page .coa-table tbody tr:nth-child(even) { background: #f1f8fa; }
+.coa-page .coa-table tbody tr:hover { background: #e4f4f8; }
+.coa-page .coa-table td:first-child > span {
+  display: inline-block;
+  padding: 3px 8px;
+  margin: 8px 0 5px;
+  background: #dceff4;
+  color: #12465c;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.coa-page .coa-table td:first-child > a { display: block; }
+.coa-page .coa-view { background: #062640; color: #fff; border-color: #062640; }
+.coa-page .coa-view:hover { background: #0b465b; border-color: #00add0; }
+@media (max-width: 650px) {
+  .coa-page .coa-filters { padding: 18px; }
+  .coa-page .coa-table caption { display: block; width: 100%; }
+  .coa-page .coa-table tr { border-top: 3px solid #00add0; }
+}
