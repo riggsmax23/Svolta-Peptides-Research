@@ -2,7 +2,7 @@ import { pageMetadata } from '@/lib/site-content';
 import { ProductDocumentation } from "@/components/report-card";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { products, researchArticle } from "@/lib/db";
+import { products, researchArticle, reports } from "@/lib/db";
 import { money, priceLabel, sizeLabel } from "@/lib/catalog";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductPurchase } from "@/components/cart-provider";
@@ -68,7 +68,7 @@ export default async function ProductPage({
             </dl>
           ) : <p className="detail-price">Pricing pending</p>}
           <p className="product-description">{product.description}</p>
-          <ProductPurchase key={product.id} name={product.name} options={product.variants} />
+          <ProductPurchase key={product.id} name={product.name} options={product.variants} reports={reports().filter(report => report.productId === product.id)} />
           <ResearchOverview article={article} slug={slug} />
           <div className="research-disclosure">
             FOR LABORATORY RESEARCH ONLY
@@ -76,7 +76,7 @@ export default async function ProductPage({
             <span>Not for human or veterinary use.</span>
           </div>
           <a href="#documentation" className="documentation-jump">
-            Batch documentation <span>Pending ↗</span>
+            Batch documentation <span>By strength ↗</span>
           </a>
         </div>
       </div>

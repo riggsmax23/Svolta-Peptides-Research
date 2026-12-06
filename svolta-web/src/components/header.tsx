@@ -53,7 +53,7 @@ export function Header({
                 Research Library <ArrowUpRight size={14} />
               </a>
               <a
-                href="/coa-library/"
+                href="/coa/"
                 onClick={(event) => {
                   setOpen(false);
                   event.currentTarget

@@ -4365,3 +4365,41 @@ address {
   margin: 0;
   font-weight: 600;
 }
+
+/* COA directory and original-document viewer */
+.hero-actions { flex-wrap: wrap; }
+.coa-caveat { color: #4c6575; font-size: .9rem; line-height: 1.65; max-width: 80ch; }
+.coa-filters { display:flex; gap:20px; flex-wrap:wrap; margin:32px 0 20px; }
+.coa-filters label { display:grid; gap:8px; flex:1; min-width:220px; }
+.coa-filters input,.coa-filters select { width:100%; padding:14px; border:1px solid #ccd9df; background:white; color:var(--navy); font:inherit; border-radius:0; }
+.coa-table-wrap { overflow-x:auto; }
+.coa-table { width:100%; border-collapse:collapse; text-align:left; }
+.coa-table caption { text-align:left; padding:16px 0; font-size:1.2rem; }
+.coa-table th { font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; background:#edf5f7; }
+.coa-table th,.coa-table td { padding:20px 16px; border-bottom:1px solid #d7e2e7; vertical-align:top; }
+.coa-table td span,.coa-table td small { display:block; margin-top:6px; }
+.coa-table td small { color:#4c6575; max-width:30ch; }
+.coa-table td a:not(.button) { text-decoration:underline; text-underline-offset:4px; }
+.coa-view { white-space:nowrap; }
+.coa-dialog { border:1px solid #ccd9df; padding:28px; color:#062640; background:#fff; width:min(1000px,94vw); max-height:90dvh; overflow:auto; margin:auto; }
+.coa-dialog::backdrop { background:rgba(6,38,64,.75); }
+.coa-dialog-head { display:flex; justify-content:space-between; gap:16px; align-items:start; }
+.coa-dialog h2 { font-size:clamp(1.4rem,3vw,2rem); margin:10px 0 20px; }
+.coa-details { display:flex; flex-wrap:wrap; gap:20px 30px; margin:16px 0; }
+.coa-details dt { font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:#4c6575; }
+.coa-details dd { margin:6px 0 0; overflow-wrap:anywhere; }
+.coa-code,.coa-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:20px 0; }
+.coa-preview { display:block; width:100%; height:auto; border:1px solid #d7e2e7; }
+.strength-reports { border-top:1px solid #d7e2e7; margin-top:24px; padding-top:24px; }
+.strength-reports h3 { font-size:1.1rem; }
+.coa-batch { margin:16px 0; }
+@media(max-width:650px) {
+ .coa-dialog {padding:16px;}
+ .coa-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ .coa-table,.coa-table tbody {display:block;}
+ .coa-table tr {display:grid; grid-template-columns:1fr 1fr; border:1px solid #d7e2e7; margin-bottom:16px; padding:8px;}
+ .coa-table td {display:block; padding:10px; border:0; overflow-wrap:anywhere;}
+ .coa-table td:first-child,.coa-table td:last-child {grid-column:1/-1;}
+ .coa-table td:nth-child(3)::before {content:'Reported content';display:block;font-size:.75rem;color:#4c6575;}
+ .coa-table td:nth-child(4)::before {content:'Reported purity';display:block;font-size:.75rem;color:#4c6575;}
+}
