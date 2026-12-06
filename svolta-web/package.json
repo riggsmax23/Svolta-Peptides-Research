@@ -14,7 +14,7 @@
     "db:generate": "drizzle-kit generate",
     "build:vercel": "next build --webpack",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/checkout.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "prebuild:vercel": "node scripts/run-framework.mjs prepare"
   },
   "dependencies": {

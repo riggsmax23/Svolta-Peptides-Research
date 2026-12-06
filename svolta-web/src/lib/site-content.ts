@@ -15,7 +15,7 @@ export function pageMetadata(path: string, title: string, description: string, p
   };
 }
 export const publicPagePaths = [
-  '/', '/compounds', '/research', '/coa-library', '/about', '/contact', '/faq', '/privacy', '/terms', '/cookies', '/accessibility',
+  '/', '/compounds', '/research', '/coa', '/about', '/contact', '/faq', '/privacy', '/terms', '/cookies', '/accessibility',
   ...snapshot.products.map(p => `/compounds/${p.id}`),
   ...snapshot.articles.filter(a => a.status === 'published').map(a => `/research/${a.productId}`),
 ];

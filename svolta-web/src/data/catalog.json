@@ -763,7 +763,7 @@
       ]
     }
   ],
-  "reportCount": 16,
+  "reportCount": 17,
   "exportedAt": "2026-10-29T01:48:24.710Z",
   "reports": [
     {
@@ -1148,6 +1148,30 @@
         "offset": 32288571,
         "length": 179212,
         "sha256": "872605ac8a2088bba6cb6bd6c3abbe6d90591456096cd2b07186c5078daf8ff7"
+      }
+    },
+    {
+      "id": "bpc-157-20mg-batch-bc20001",
+      "productId": "bpc-157",
+      "strengthMg": 20,
+      "identity": "BPC-157",
+      "batch": "Batch-BC20001",
+      "reportNumber": "KVR-2026-388A9E",
+      "certifiedDate": "10/15/2026",
+      "purity": "99.716",
+      "netContentMg": "20.72",
+      "lab": "Kovera Labs",
+      "searchCode": "08QAZ6L",
+      "sourceFilename": "BPC-157_COA.pdf",
+      "pdf": {
+        "offset": 32467833,
+        "length": 1793654,
+        "sha256": "56dc8bfd9950aa0a3503f7478c8259d707e412d8cee83faf961e23cdeaa3f4d2"
+      },
+      "preview": {
+        "offset": 34261541,
+        "length": 177138,
+        "sha256": "e3759df91e1547b59290a59e66fa2417a3e7445bf8213906fd06864d92ea6453"
       }
     }
   ]

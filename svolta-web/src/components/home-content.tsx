@@ -40,6 +40,7 @@ export function HomeContent({ content }: { content: SiteContent }) {
             <a className="link-arrow" href="/research/">
               Our approach <ArrowRight size={17} />
             </a>
+            <a className="button" href="/coa/">View COAs <ArrowUpRight size={19}/></a>
           </div>
           <div className="hero-foot">
             <span>01 / THE RESEARCH COLLECTION</span>
@@ -132,7 +133,7 @@ export function HomeContent({ content }: { content: SiteContent }) {
               : "Documentation pending. No verified reports available yet."}
           </p>
         </div>
-        <a className="button outline" href="/coa-library/">
+        <a className="button outline" href="/coa/">
           View COA Library <ArrowUpRight size={18} />
         </a>
       </section>
