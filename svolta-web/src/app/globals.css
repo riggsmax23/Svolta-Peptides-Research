@@ -4449,3 +4449,7 @@ address {
   .coa-page .coa-table caption { display: block; width: 100%; }
   .coa-page .coa-table tr { border-top: 3px solid #00add0; }
 }
+
+/* Retain editorial paragraph breaks in compound research overviews. */
+.research-overview > p,
+.scientific-details .detail-accordions > details:first-child > p { white-space: pre-line; }
