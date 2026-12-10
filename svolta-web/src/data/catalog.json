@@ -179,7 +179,8 @@
           "massMg": 10,
           "priceCents": 5999
         }
-      ]
+      ],
+      "researchOverview": "This blend combines CJC-1295 without DAC, a 29-amino-acid GHRH analogue, with ipamorelin, a synthetic pentapeptide, in a single vial. Each 10 mg vial is labeled to contain 5 mg of CJC-1295 without DAC and 5 mg of ipamorelin.\n\nThe two components target different receptors. CJC-1295 without DAC, also known as modified GRF (1–29), acts as a GHRH-receptor agonist. Ipamorelin, Aib-His-D-2-Nal-D-Phe-Lys-NH₂, is a selective agonist at the ghrelin receptor, GHS-R1a. Pairing these receptor targets is a common approach in growth-hormone-axis research, while a pre-blended vial provides a defined formulation for studying both pathways.\n\nFor laboratory research use only. Not for human or veterinary use."
     },
     {
       "id": "mots-c",
@@ -386,7 +387,7 @@
       "productId": "bpc-157",
       "title": "BPC-157: research reference",
       "summary": "A preclinical literature starting point for BPC-157, emphasizing what animal pharmacokinetic experiments can and cannot establish.",
-      "overview": "BPC-157 is a synthetic pentadecapeptide investigated in preclinical research. The cited work examines pharmacokinetic and distribution questions in rats and dogs. Such findings do not establish human safety or efficacy. Laboratory research only; not for human or veterinary use.",
+      "overview": "BPC-157 is a synthetic 15-amino-acid peptide whose sequence corresponds to a fragment of body protection compound, a protein originally described in gastric juice.\n\nIt is supplied as a lyophilized powder in 10 mg and 20 mg vials. The supplied Certificates of Analysis report purity above 99% for the tested batches; these reports do not independently verify Svolta inventory. Store sealed and protected from light.\n\nFor laboratory research use only. Not for human or veterinary use.",
       "identityText": "BPC-157 is described as a synthetic peptide containing fifteen amino-acid residues. The provisional catalog identity and listed mass must still be checked against actual supplier documentation.",
       "molecularNotes": "Supplier-specific sequence, molecular mass, salt/counterion, water content and analytical identity have not been verified. Numerical molecular values and storage or stability instructions are intentionally withheld until supported by appropriate records.",
       "evidenceLabel": "Preclinical research",

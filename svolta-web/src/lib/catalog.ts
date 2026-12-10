@@ -19,6 +19,7 @@ export const productSchema = z.object({
     .max(60)
     .regex(/^[A-Za-z0-9][A-Za-z0-9 &()-]+$/),
   description: z.string().max(2000),
+  researchOverview: z.string().min(1).max(1000).optional(),
   available: z.boolean(),
   composition: z.array(
     z.object({

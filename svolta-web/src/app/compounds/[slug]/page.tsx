@@ -69,7 +69,7 @@ export default async function ProductPage({
           ) : <p className="detail-price">Pricing pending</p>}
           <p className="product-description">{product.description}</p>
           <ProductPurchase key={product.id} name={product.name} options={product.variants} reports={reports().filter(report => report.productId === product.id)} />
-          <ResearchOverview article={article} slug={slug} />
+          <ResearchOverview article={article} slug={slug} overview={product.researchOverview} />
           <div className="research-disclosure">
             FOR LABORATORY RESEARCH ONLY
             <br />
@@ -98,7 +98,7 @@ export default async function ProductPage({
               Scientific overview <span>+</span>
             </summary>
             <p>
-              {article?.overview ||
+              {product.researchOverview || article?.overview ||
                 "Research content is in editorial draft. No scientific overview is published."}
             </p>
             {article && (

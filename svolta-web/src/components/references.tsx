@@ -51,15 +51,17 @@ export function References({ article }: { article: ResearchArticle }) {
 export function ResearchOverview({
   article,
   slug,
+  overview,
 }: {
   article: ResearchArticle | null;
   slug: string;
+  overview?: string;
 }) {
   return (
     <div className="research-overview">
       <span className="eyebrow">RESEARCH OVERVIEW</span>
       <p>
-        {article?.overview ||
+        {overview || article?.overview ||
           "Scientific content is currently in editorial draft. Product identity, documentation and supplier specifications remain pending verification. Laboratory research only; not for human or veterinary use."}
       </p>
       {article && (
