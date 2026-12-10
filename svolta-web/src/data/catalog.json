@@ -207,7 +207,8 @@
           "massMg": 40,
           "priceCents": 14999
         }
-      ]
+      ],
+      "researchOverview": "MOTS-c is a 16-amino-acid mitochondrial-derived peptide. Its naturally occurring sequence is encoded within mitochondrial DNA rather than the nuclear genome, placing it among a small group of mitochondrial-derived peptides studied in laboratory research.\n\nThe synthetic research compound is supplied as a lyophilized powder in 10 mg, 20 mg, and 40 mg vials. Three supplied batch Certificates of Analysis are available in full, covering these strengths. Each includes an HPLC chromatogram, laboratory report number, and verification code for checking with the issuing laboratory. The reports state purity above 99% for the tested batches; they do not independently verify Svolta inventory.\n\nStore sealed and protected from light. For laboratory research use only. Not for human or veterinary use."
     }
   ],
   "settings": {
@@ -332,7 +333,7 @@
       "productId": "glp-2-tz",
       "title": "GLP-2 (TZ): research reference",
       "summary": "Tirzepatide research context, with a clear distinction between the commercial catalog name and the molecule described in the literature.",
-      "overview": "GLP-2 (TZ) is the catalog display name for tirzepatide. Published research describes GIP and GLP-1 receptor activity. The display name does not identify native GLP-2. This provisional vial is for laboratory research only, not human or veterinary use.",
+      "overview": "Tirzepatide is a synthetic 39-amino-acid peptide that activates both the GIP and GLP-1 receptors and carries a C20 fatty diacid side chain. It is supplied as a lyophilized powder in 10 mg, 20 mg, and 30 mg vials.\n\nIts dual-receptor activity distinguishes it from semaglutide, which targets the GLP-1 receptor alone, and retatrutide, which additionally activates the glucagon receptor. These differences provide distinct receptor profiles for comparative incretin research.\n\nThree supplied batch Certificates of Analysis are available in full, covering the 10 mg, 20 mg, and 30 mg fills. Each includes an HPLC chromatogram, laboratory report number, and verification code for checking with the issuing laboratory. The reports state purity above 99% for the tested batches; they do not independently verify Svolta inventory.\n\nStore sealed and protected from light. For laboratory research use only. Not for human or veterinary use.",
       "identityText": "The intended scientific identity is tirzepatide, also reported as LY3298176. “GLP-2 (TZ)” is a Svolta catalog name; it should not be interpreted as a claim that the material is the naturally occurring GLP-2 hormone.",
       "molecularNotes": "Supplier-specific sequence, molecular mass, salt/counterion, water content and analytical identity have not been verified. Numerical molecular values and storage or stability instructions are intentionally withheld until supported by appropriate records.",
       "evidenceLabel": "Preclinical and clinical literature",
@@ -607,7 +608,7 @@
       "productId": "wolverine-stack",
       "title": "Wolverine Stack: research reference",
       "summary": "Research context for the BPC-157 and TB-500 blend, based on literature about the individual ingredients.",
-      "overview": "Wolverine is a blend of BPC-157 and TB-500. Supplier-specific component masses are pending review. Ingredient research does not establish the behavior of this exact blend. Laboratory research only; not for human or veterinary use.",
+      "overview": "Wolverine Stack is a co-formulated research blend of BPC-157 and TB-500, supplied as a lyophilized powder in 10 mg and 20 mg total-peptide vials. The 20 mg option is labeled to contain 10 mg of BPC-157 and 10 mg of TB-500.\n\nThe supplied batch Certificates of Analysis report purity above 99% for the tested batches; they do not independently verify Svolta inventory.\n\nStore sealed and protected from light. For laboratory research use only. Not for human or veterinary use.",
       "identityText": "Wolverine combines BPC-157 and TB-500. Supplier documentation is needed to confirm the composition of each listed size.",
       "molecularNotes": "Supplier-specific sequence, molecular mass, salt/counterion, water content and analytical identity have not been verified. Numerical molecular values and storage or stability instructions are intentionally withheld until supported by appropriate records.",
       "evidenceLabel": "Ingredient evidence only",
@@ -677,7 +678,7 @@
       "productId": "klow-stack",
       "title": "KLOW Stack: research reference",
       "summary": "Research context for the four ingredients commonly listed in the KLOW blend.",
-      "overview": "KLOW lists GHK-Cu, KPV, TB-500 and BPC-157 as ingredients. References concern individual ingredients, not this exact combination. Laboratory research only; not for human or veterinary use.",
+      "overview": "KLOW is a multi-peptide research blend supplied as a lyophilized powder. Each vial is labeled to contain 80 mg total peptide: 50 mg GHK-Cu, 10 mg KPV, 10 mg TB-500, and 10 mg BPC-157.\n\nThe supplied batch Certificate of Analysis reports purity above 99% for the tested batch; it does not independently verify Svolta inventory. Store sealed and protected from light. For laboratory research use only. Not for human or veterinary use.",
       "identityText": "The KLOW listing identifies the ingredients. Component amounts, composition and compatibility are pending supplier documentation.",
       "molecularNotes": "Supplier-specific sequence, molecular mass, salt/counterion, water content and analytical identity have not been verified. Numerical molecular values and storage or stability instructions are intentionally withheld until supported by appropriate records.",
       "evidenceLabel": "Ingredient evidence only",
