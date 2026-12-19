@@ -42,7 +42,15 @@ Edit sender and Venmo settings before creating new invoices. Prepared invoices s
 
 ## Owner workflow
 
-Open `/manage/orders`. Sites authorizes the configured `ORDER_OWNER_USER_ID` or `ORDER_OWNER_EMAIL` using its trusted sign-in headers; signing in alone does not authorize other visitors. Set the owner allowlist in Sites runtime environment settings before deployment. Vercel never trusts Sites identity headers. On Vercel or local preview, configure `ORDER_ADMIN_KEY` as a random secret of at least 32 characters. The workspace accepts it in memory and never stores it in browser storage. No default key exists.
+Open `/manage` (also linked as "Owner sign in" in the footer) and sign in with the owner account. On Vercel, owner access comes from Supabase: an account whose `app_metadata.svolta_role` is `owner`, set with `supabase/make-owner.sql` in the Supabase SQL editor. Customers cannot set app_metadata, so a customer account never opens the dashboard. `/manage/customers` lists every customer with their orders, copy-email buttons, private notes and CSV downloads. `ORDER_ADMIN_KEY` (32+ random characters) remains an optional fallback under "Use a management key instead"; it is held only in the tab's memory. On Sites, the configured `ORDER_OWNER_USER_ID` or `ORDER_OWNER_EMAIL` is authorized from trusted Sites sign-in headers, which Vercel never trusts.
+
+## Customer accounts
+
+Checkout requires an account when `src/data/checkout.json` → `accounts.requireAccountToCheckout` is true (browsing, cart and totals do not). Accounts are created only through `/api/account/signup`, which requires name, email (the username), phone and password, records terms acceptance (`accounts.termsVersion`) and the marketing choice with timestamps. The marketing box starts checked (`accounts.marketingDefaultChecked`); customers change it on `/account`. Each order updates the customer's latest name, phone and address, and stores its own address snapshot. Keep Supabase's public "Allow new users to sign up" off.
+
+Deferred until automatic email exists: `accounts.emailConfirmation` (confirm a new account's email) and `accounts.passwordResetEmails` (customer reset emails; until then customers are told to email support). The owner's "Forgot your password?" uses Supabase's built-in email, which only reaches members of the Supabase project.
+
+Shipping shown in the cart comes from `shipping.flatRateCents` and optional `shipping.freeOverCents` (cents). With no flat rate, shipping stays "On your invoice". The saved estimate pre-fills the invoice's shipping field.
 
 Review the customer's details and requested items, confirm availability and delivery eligibility, and enter final shipping and tax. Prepare an invoice preview. Copy the email, send it manually from the business mailbox, then record the manual send. The request remains unpaid. Actual payment verification and subsequent communication are manual; checkout cannot verify Venmo payment.
 
@@ -64,12 +72,12 @@ Local preview records are separate from hosted customer orders. Preserve applied
 ## Vercel portability
 
 1. Put the full source in your own repository; keep dependencies, generated builds, credentials, customer data, and the original Sites project identity out of a public repository. This GitHub export includes only the database-binding template in `.openai/hosting.json`.
-2. Create a persistent Turso/libSQL database in your account. Apply the committed SQL migrations in order with its supported SQL console/CLI before activating checkout. The same SQLite schema is used by both providers. This task does not create a paid account or database.
-3. Import the repository into Vercel. `vercel.json` selects Next.js and `npm run build:vercel`, output `.next`, Node 24+. Add `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, and a random `ORDER_ADMIN_KEY` through Vercel's environment settings. A new database starts with no customer records; migrating existing orders is a separate deliberate task.
-4. Configure access protection before releasing the site. Sites owner-private access does not transfer. Vercel/database resources are not connected by this source-only preparation.
-5. Ask Codex for changes in this source, run `npm run typecheck`, `npm test`, and the intended hosting build. Push the reviewed source to the branch Vercel watches. Preview branches can be used to review updates first.
+2. Database and sign-in: in the Vercel project's Storage tab, create a Supabase database and connect it. The integration adds `POSTGRES_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` and related variables; the site reads them at runtime. Use a separate Supabase project for Preview so test orders never mix with real ones. In each Supabase project run `supabase/setup.sql` in the SQL editor (safe to re-run; it enables row-level security with no public policies), turn off public sign-ups, create the owner user and run `supabase/make-owner.sql`. Set Authentication → URL Configuration → Site URL to the live domain so reset links return to the site. For Sites, the SQLite migrations in `drizzle/` keep the same schema.
+3. Import the repository into Vercel. `vercel.json` selects Next.js and `npm run build:vercel`, output `.next`, Node 24+. Never commit database keys; they live only in Vercel's environment settings. A new database starts with no customer records.
+4. Configure access protection before releasing the site. Sites owner-private access does not transfer.
+5. Run `npm run typecheck`, `npm test` (SQLite and an in-memory Postgres loaded with `supabase/setup.sql`), and the intended hosting build. Push the reviewed source to a preview branch first, then the branch Vercel deploys to production.
 
-The Turso adapter uses the documented SQL over HTTP endpoint with bound parameters. It never stores data on a Vercel instance's temporary disk. An absent database fails closed with a checkout error; it never fabricates a saved order.
+Order storage is chosen in order: Sites D1 binding, `POSTGRES_URL` (Supabase, TLS required, pooled connection), then Turso. Queries are parameterized. An absent database fails closed with a checkout error; it never fabricates a saved order. Free Supabase projects have no restorable backups: download customers and orders from `/manage/customers` regularly, or use Supabase Pro for daily backups.
 
 ## GitHub upload
 

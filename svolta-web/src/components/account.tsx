@@ -65,7 +65,7 @@ export function AuthPanel({ initial = 'signin', owner = false, onDone, intro }: 
     : <form className="commerce-form auth-form" onSubmit={submitSignUp}><fieldset disabled={busy}>
       <label>Full name<input name="fullName" autoComplete="name" maxLength={120} required /></label>
       <label>Email<small>This is your username.</small><input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
-      <label>Phone number<input name="phone" type="tel" autoComplete="tel" maxLength={40} required placeholder="(801) 555-0100" pattern="[+\d\s().\-]{10,40}" title="A phone number with area code" /></label>
+      <label>Phone number<input name="phone" type="tel" autoComplete="tel" maxLength={40} required placeholder="(801) 555-0100" /></label>
       <label>Password<small>At least 8 characters.</small><input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={72} required /></label>
       <label>Confirm password<input name="confirm" type="password" autoComplete="new-password" minLength={8} maxLength={72} required /></label>
       <label className="check"><input type="checkbox" name="terms" required /><span>I am 21 or older and I agree to the <a href="/terms/" target="_blank">Terms of use</a> and <a href="/privacy/" target="_blank">Privacy policy</a>.</span></label>

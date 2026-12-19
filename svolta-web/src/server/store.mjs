@@ -35,7 +35,8 @@ export function postgresOptions(url) {
     host: parsed.hostname, port: Number(parsed.port || 5432),
     database: decodeURIComponent(parsed.pathname.slice(1) || 'postgres'),
     username: decodeURIComponent(parsed.username), password: decodeURIComponent(parsed.password),
-    ssl: 'require', prepare: false, max: 1, idle_timeout: 20, connect_timeout: 12,
+    // Local development databases on this machine do not use TLS.
+    ssl: ['localhost', '127.0.0.1'].includes(parsed.hostname) ? false : 'require', prepare: false, max: 1, idle_timeout: 20, connect_timeout: 12,
   };
 }
 let postgresClient;

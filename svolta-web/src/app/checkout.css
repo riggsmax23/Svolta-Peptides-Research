@@ -60,3 +60,4 @@
 .request-page .button.small{min-height:38px;padding:8px 13px;font-size:.74rem;display:inline-flex;gap:7px;align-items:center}
 .crm-table tr.selected td{background:#eef6f8}.crm-table .text-button{font-weight:500;text-align:left}.crm-detail{margin-top:20px}.crm-detail h3{font-size:.92rem;font-weight:600;margin:18px 0 10px}.crm-detail .account-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.crm-notes{display:grid;gap:10px;max-width:none}.crm-notes textarea{width:100%;padding:12px;border:1px solid #c5d7df;font:inherit;font-size:.84rem}
 @media(max-width:800px){.account-layout{grid-template-columns:1fr;gap:30px}}
+.crm-notes .button{justify-self:start}
