@@ -21,7 +21,7 @@ export async function POST(request: Request) {
     const limit = await store.query('INSERT INTO checkout_limits (key, bucket, count) VALUES (?, ?, 1) ON CONFLICT(key) DO UPDATE SET count = CASE WHEN checkout_limits.bucket = excluded.bucket THEN checkout_limits.count + 1 ELSE 1 END, bucket = excluded.bucket RETURNING count', [hash(`signup:${ip?.split(',')[0].trim() ?? 'unknown'}`), bucket]);
     if (Number(limit[0]?.count) > 10) throw new CheckoutError(429, 'Too many accounts created from this connection. Please try again later.');
     const { email, password, fullName, phone, marketingOptIn } = parsed.data;
-    const user = await supabaseDeps.createUser(env, { email, password, metadata: { full_name: fullName, phone } });
+    const user = await supabaseDeps.createUser(env, { email, password, metadata: { full_name: fullName, phone, marketing_opt_in: marketingOptIn, terms_version: settings.accounts.termsVersion } });
     await saveAccountCustomer(store, user, { fullName, phone, marketingOptIn }, settings.accounts.termsVersion);
     return privateJson({ created: true });
   } catch (error) { return errorResponse(error); }

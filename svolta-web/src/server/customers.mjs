@@ -59,8 +59,12 @@ export async function customerForUser(store, user, now = new Date()) {
   if (row) return row;
   const at = now.toISOString(); const email = user.email.toLowerCase();
   const meta = user.user_metadata ?? {};
-  await store.query(`INSERT INTO customers (id, email, auth_user_id, full_name, phone, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(email) DO NOTHING`,
-    [newCustomerId(), email, user.id, typeof meta.full_name === 'string' ? meta.full_name.slice(0, 120) : '', typeof meta.phone === 'string' ? meta.phone.slice(0, 40) : '', at, at]);
+  // Signup saves the marketing choice and terms version on the account too, so
+  // they survive even if the customer row could not be written at signup.
+  const marketing = meta.marketing_opt_in === true ? 1 : 0;
+  const terms = typeof meta.terms_version === 'string' ? meta.terms_version.slice(0, 40) : null;
+  await store.query(`INSERT INTO customers (id, email, auth_user_id, full_name, phone, marketing_opt_in, marketing_updated_at, terms_accepted_at, terms_version, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(email) DO NOTHING`,
+    [newCustomerId(), email, user.id, typeof meta.full_name === 'string' ? meta.full_name.slice(0, 120) : '', typeof meta.phone === 'string' ? meta.phone.slice(0, 40) : '', marketing, at, terms ? (user.created_at ?? at) : null, terms, at, at]);
   const linked = await store.query('UPDATE customers SET auth_user_id = ? WHERE email = ? RETURNING *', [user.id, email]);
   if (!linked[0]) throw new Error('Customer record unavailable');
   return linked[0];

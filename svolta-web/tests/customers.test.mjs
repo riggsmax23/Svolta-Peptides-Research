@@ -101,6 +101,8 @@ for (const [name, open] of Object.entries(engines)) {
     const row = await customerForUser(store, user('u-hand', 'Hand@Example.com', { user_metadata: { full_name: 'Hand Made', phone: '8015550111' } }));
     assert.equal(row.email, 'hand@example.com'); assert.equal(row.full_name, 'Hand Made');
     assert.equal((await customerForUser(store, user('u-hand', 'hand@example.com'))).id, row.id);
+    const late = await customerForUser(store, user('u-late', 'late@example.com', { created_at: '2026-12-19T09:00:00.000Z', user_metadata: { full_name: 'Late Row', phone: '8015550112', marketing_opt_in: true, terms_version: 'v1' } }));
+    assert.equal(Number(late.marketing_opt_in), 1); assert.equal(late.terms_version, 'v1'); assert.equal(late.terms_accepted_at, '2026-12-19T09:00:00.000Z');
     close();
   });
 
