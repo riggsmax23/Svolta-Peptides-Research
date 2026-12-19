@@ -42,7 +42,7 @@ Edit sender and Venmo settings before creating new invoices. Prepared invoices s
 
 ## Owner workflow
 
-Open `/manage` (also linked as "Owner sign in" in the footer) and sign in with the owner account. On Vercel, owner access comes from Supabase: an account whose `app_metadata.svolta_role` is `owner`, set with `supabase/make-owner.sql` in the Supabase SQL editor. Customers cannot set app_metadata, so a customer account never opens the dashboard. `/manage/customers` lists every customer with their orders, copy-email buttons, private notes and CSV downloads. `ORDER_ADMIN_KEY` (32+ random characters) remains an optional fallback under "Use a management key instead"; it is held only in the tab's memory. On Sites, the configured `ORDER_OWNER_USER_ID` or `ORDER_OWNER_EMAIL` is authorized from trusted Sites sign-in headers, which Vercel never trusts.
+Open `/manage` by typing the address (it is not linked anywhere on the public site, is kept out of the sitemap and robots.txt, and every page under it is marked noindex) and sign in with the owner account. On Vercel, owner access comes from Supabase: an account whose `app_metadata.svolta_role` is `owner`, set with `supabase/make-owner.sql` in the Supabase SQL editor. Customers cannot set app_metadata, so a customer account never opens the dashboard. `/manage/customers` lists every customer with their orders, copy-email buttons, private notes and CSV downloads. `ORDER_ADMIN_KEY` (32+ random characters) remains an optional fallback under "Use a management key instead"; it is held only in the tab's memory. On Sites, the configured `ORDER_OWNER_USER_ID` or `ORDER_OWNER_EMAIL` is authorized from trusted Sites sign-in headers, which Vercel never trusts.
 
 ## Customer accounts
 
