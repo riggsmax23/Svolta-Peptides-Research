@@ -15,6 +15,13 @@
       "when": 1793591212446,
       "tag": "0001_nifty_human_fly",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797695444772,
+      "tag": "0002_customers",
+      "breakpoints": true
     }
   ]
 }

@@ -15,7 +15,33 @@ export const orderRequests = sqliteTable('order_requests', {
   emailStatus: text('email_status').notNull().default('not_prepared'),
   emailProviderId: text('email_provider_id'),
   emailClaimedAt: text('email_claimed_at'),
-}, table => [uniqueIndex('orders_owner_request').on(table.ownerHash, table.idempotencyKey), index('orders_created').on(table.createdAt)]);
+  customerId: text('customer_id'),
+  authUserId: text('auth_user_id'),
+  estimatedShippingCents: integer('estimated_shipping_cents'),
+}, table => [uniqueIndex('orders_owner_request').on(table.ownerHash, table.idempotencyKey), index('orders_created').on(table.createdAt), index('orders_customer').on(table.customerId)]);
+
+// One row per customer, matched by lowercased email. Each order keeps its own
+// address snapshot in customer_json; these columns hold the latest details.
+export const customers = sqliteTable('customers', {
+  id: text('id').primaryKey(),
+  email: text('email').notNull(),
+  authUserId: text('auth_user_id'),
+  fullName: text('full_name').notNull(),
+  phone: text('phone').notNull().default(''),
+  address1: text('address1').notNull().default(''),
+  address2: text('address2').notNull().default(''),
+  city: text('city').notNull().default(''),
+  region: text('region').notNull().default(''),
+  postalCode: text('postal_code').notNull().default(''),
+  country: text('country').notNull().default(''),
+  marketingOptIn: integer('marketing_opt_in').notNull().default(0),
+  marketingUpdatedAt: text('marketing_updated_at'),
+  termsAcceptedAt: text('terms_accepted_at'),
+  termsVersion: text('terms_version'),
+  notes: text('notes').notNull().default(''),
+  createdAt: text('created_at').notNull(),
+  updatedAt: text('updated_at').notNull(),
+}, table => [uniqueIndex('customers_email').on(table.email), uniqueIndex('customers_auth_user').on(table.authUserId)]);
 
 export const checkoutLimits = sqliteTable('checkout_limits', {
   key: text('key').primaryKey(),

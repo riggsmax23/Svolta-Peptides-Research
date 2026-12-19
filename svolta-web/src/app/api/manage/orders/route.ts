@@ -1,11 +1,12 @@
-import { requireOwner, publicOrder, privateJson, errorResponse } from '@/server/checkout.mjs';
+import { publicOrder, privateJson, errorResponse } from '@/server/checkout.mjs';
+import { requireOwner } from '@/server/auth.mjs';
 import { orderEnvironment } from '@/server/environment.mjs';
 import { orderStore } from '@/server/store.mjs';
 import settings from '@/data/checkout.json';
 export const dynamic = 'force-dynamic';
 export async function GET(request: Request) {
   try {
-    const env = orderEnvironment(); requireOwner(request, env);
+    const env = orderEnvironment(); await requireOwner(request, env);
     const store = orderStore(env);
     const cutoff = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
     const analytics = await store.query('SELECT path, event, SUM(count) AS total FROM analytics_daily WHERE day >= ? GROUP BY path, event ORDER BY total DESC LIMIT 100', [cutoff]);

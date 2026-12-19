@@ -31,8 +31,8 @@ export async function prepareInvoice(store, id, input, settings, now = Date.now(
     senderEmail: settings.senderEmail, supportEmail: settings.supportEmail,
   };
   const updated = await store.query(`UPDATE order_requests SET invoice_json = ?, email_status = 'prepared', email_provider_id = NULL, email_claimed_at = NULL
-    WHERE id = ? AND email_status NOT IN ('sending', 'accepted', 'unknown', 'manual_sent') AND (invoice_json = ? OR (invoice_json IS NULL AND ? IS NULL)) RETURNING *`,
-    [JSON.stringify(invoice), id, row.invoice_json, row.invoice_json]);
+    WHERE id = ? AND email_status NOT IN ('sending', 'accepted', 'unknown', 'manual_sent') AND COALESCE(invoice_json, '') = COALESCE(?, '') RETURNING *`,
+    [JSON.stringify(invoice), id, row.invoice_json]);
   if (!updated.length) throw new CheckoutError(409, 'This invoice changed in another window. Reload it before continuing.');
   return publicOrder(updated[0]);
 }
