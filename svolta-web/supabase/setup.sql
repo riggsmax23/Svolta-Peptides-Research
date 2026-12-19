@@ -70,8 +70,22 @@ create table if not exists customers (
 create unique index if not exists customers_email on customers (email);
 create unique index if not exists customers_auth_user on customers (auth_user_id);
 
+-- Owner two-step sign-in: the latest emailed code (hashed), wrong tries and lockout.
+create table if not exists owner_two_step (
+  user_id text primary key,
+  code_hash text,
+  expires_at text,
+  text_verified integer not null default 0,
+  wrong_tries integer not null default 0,
+  locked_until text,
+  send_count integer not null default 0,
+  send_window_start text,
+  updated_at text not null
+);
+
 alter table checkout_limits enable row level security;
 alter table order_requests enable row level security;
 alter table analytics_daily enable row level security;
 alter table customers enable row level security;
-revoke all on checkout_limits, order_requests, analytics_daily, customers from anon, authenticated;
+alter table owner_two_step enable row level security;
+revoke all on checkout_limits, order_requests, analytics_daily, customers, owner_two_step from anon, authenticated;

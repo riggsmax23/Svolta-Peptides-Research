@@ -5,6 +5,7 @@
 // claims about itself.
 import { createClient } from '@supabase/supabase-js';
 import { CheckoutError, ownerAuthorized } from './checkout.mjs';
+import { passValid, twoStepRequired } from './owner-two-step.mjs';
 
 export function supabaseSettings(env) {
   return {
@@ -60,11 +61,18 @@ export async function signedInUser(request, env, deps = supabaseDeps) {
 // themselves, even with an unconfirmed email address.
 export const isOwnerUser = user => user?.app_metadata?.svolta_role === 'owner';
 
-export async function requireOwner(request, env, deps = supabaseDeps) {
-  if (ownerAuthorized(request, env)) return { method: 'key' };
+// On Vercel the owner needs the password AND the two-step codes (see
+// owner-two-step.mjs); the management key is refused there. `beforeTwoStep`
+// is only for the routes that send and check those codes.
+export async function requireOwner(request, env, deps = supabaseDeps, { beforeTwoStep = false, now = Date.now() } = {}) {
+  const twoStep = twoStepRequired(env);
+  if (!twoStep && ownerAuthorized(request, env)) return { method: 'key' };
   const user = await signedInUser(request, env, deps);
-  if (user && isOwnerUser(user)) return { method: 'account', user };
-  throw new CheckoutError(403, 'Owner access required. Sign in with the owner account.');
+  if (!user || !isOwnerUser(user)) throw new CheckoutError(403, 'Owner access required. Sign in with the owner account.');
+  if (twoStep && !beforeTwoStep && !passValid(request, env, user, bearerToken(request), now)) {
+    throw new CheckoutError(403, 'Enter your email and text codes to open the dashboard.', 'two_step_required');
+  }
+  return { method: 'account', user, token: bearerToken(request) };
 }
 export async function requireCustomer(request, env, deps = supabaseDeps) {
   const user = await signedInUser(request, env, deps);

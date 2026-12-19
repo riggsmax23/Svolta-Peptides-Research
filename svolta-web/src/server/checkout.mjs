@@ -4,7 +4,7 @@ import { shippingEstimate } from '../lib/shipping.mjs';
 import { formatPhone } from '../lib/phone.mjs';
 
 export class CheckoutError extends Error {
-  constructor(status, message) { super(message); this.status = status; }
+  constructor(status, message, code) { super(message); this.status = status; if (code) this.code = code; }
 }
 const text = (max) => z.string().trim().min(1).max(max).refine(s => !/[\u0000-\u001f\u007f]/.test(s), 'Invalid text');
 const optionalText = z.string().trim().max(160).refine(s => !/[\u0000-\u001f\u007f]/.test(s), 'Invalid text').default('');
@@ -135,6 +135,6 @@ export function ownerAuthorized(request, env) {
 export function errorResponse(error) {
   const known = error instanceof CheckoutError;
   // Never leak SQL, customer details, credentials, or provider error payloads.
-  return Response.json({ error: known ? error.message : 'Order services are temporarily unavailable. Your request has not been confirmed. Please try again or email Svolta.' }, { status: known ? error.status : 503, headers: { 'Cache-Control': 'no-store' } });
+  return Response.json({ error: known ? error.message : 'Order services are temporarily unavailable. Your request has not been confirmed. Please try again or email Svolta.', ...(known && error.code ? { code: error.code } : {}) }, { status: known ? error.status : 503, headers: { 'Cache-Control': 'no-store' } });
 }
 export const privateJson = data => Response.json(data, { headers: { 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' } });

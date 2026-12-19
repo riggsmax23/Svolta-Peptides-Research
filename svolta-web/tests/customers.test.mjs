@@ -139,9 +139,9 @@ for (const [name, open] of Object.entries(engines)) {
 
 test('postgres setup locks every table against the public Supabase roles', async () => {
   const { db, close } = await postgres();
-  const { rows } = await db.query("SELECT relname, relrowsecurity FROM pg_class WHERE relname IN ('customers','order_requests','checkout_limits','analytics_daily') ORDER BY relname");
-  assert.deepEqual(rows.map(r => [r.relname, r.relrowsecurity]), [['analytics_daily', true], ['checkout_limits', true], ['customers', true], ['order_requests', true]]);
-  const grants = await db.query("SELECT count(*)::int AS n FROM information_schema.role_table_grants WHERE grantee IN ('anon','authenticated') AND table_name IN ('customers','order_requests','checkout_limits','analytics_daily')");
+  const { rows } = await db.query("SELECT relname, relrowsecurity FROM pg_class WHERE relname IN ('customers','order_requests','checkout_limits','analytics_daily','owner_two_step') ORDER BY relname");
+  assert.deepEqual(rows.map(r => [r.relname, r.relrowsecurity]), [['analytics_daily', true], ['checkout_limits', true], ['customers', true], ['order_requests', true], ['owner_two_step', true]]);
+  const grants = await db.query("SELECT count(*)::int AS n FROM information_schema.role_table_grants WHERE grantee IN ('anon','authenticated') AND table_name IN ('customers','order_requests','checkout_limits','analytics_daily','owner_two_step')");
   assert.equal(grants.rows[0].n, 0);
   close();
 });
@@ -163,15 +163,18 @@ test('owner access needs the owner role from Supabase; customers and forged toke
   const jwt = 'aaa.bbb.ccc';
   const request = token => new Request('https://svolta.example/api/manage/orders', { headers: token ? { Authorization: `Bearer ${token}` } : {} });
   const deps = role => ({ getUser: async (_env, token) => token === jwt ? user('u1', 'max@example.com', { app_metadata: role ? { svolta_role: role } : {} }) : null });
-  assert.equal((await requireOwner(request(jwt), {}, deps('owner'))).method, 'account');
-  await assert.rejects(requireOwner(request(jwt), {}, deps(null)), e => e.status === 403);
+  // Before the two-step codes, a correct owner password only reaches the code step.
+  await assert.rejects(requireOwner(request(jwt), {}, deps('owner')), e => e.status === 403 && e.code === 'two_step_required');
+  assert.equal((await requireOwner(request(jwt), {}, deps('owner'), { beforeTwoStep: true })).method, 'account');
+  await assert.rejects(requireOwner(request(jwt), {}, deps(null)), e => e.status === 403 && !e.code);
   await assert.rejects(requireOwner(request(jwt), {}, deps('customer')), e => e.status === 403);
   await assert.rejects(requireOwner(request('xxx.yyy.zzz'), {}, deps('owner')), e => e.status === 403);
   await assert.rejects(requireOwner(request(''), {}, deps('owner')), e => e.status === 403);
   // user_metadata is editable by the user, so it must never grant owner access.
   assert.equal(isOwnerUser(user('u', 'e@x.com', { user_metadata: { svolta_role: 'owner' } })), false);
   const key = 'a-secure-management-key-with-32-plus-characters';
-  assert.equal((await requireOwner(request(key), { ORDER_ADMIN_KEY: key }, deps(null))).method, 'key');
+  // The management key is refused on Vercel, where two-step sign-in is required.
+  await assert.rejects(requireOwner(request(key), { ORDER_ADMIN_KEY: key }, deps(null)), e => e.status === 403);
   await assert.rejects(requireCustomer(request(''), {}, deps(null)), e => e.status === 401);
   assert.equal((await signedInUser(request(jwt), {}, deps(null))).id, 'u1');
 });

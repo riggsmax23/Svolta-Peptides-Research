@@ -49,7 +49,7 @@ function Orders({ auth, onDenied }: { auth: OwnerAuth; onDenied: (message: strin
     setBusy(true); setError('');
     try {
       const response = await fetch(`/api/manage/orders${before ? `?before=${encodeURIComponent(before)}` : ''}`, { headers: auth, cache: 'no-store' });
-      const body = await response.json() as { error?: string; orders: Order[]; nextCursor: string | null; analytics?: { path: string; event: string; total: number }[] }; if (response.status === 403) { onDenied('This account is not the owner account.'); return; } if (!response.ok) throw new Error(body.error);
+      const body = await response.json() as { error?: string; orders: Order[]; nextCursor: string | null; analytics?: { path: string; event: string; total: number }[] }; if (response.status === 403) { onDenied(body.error || 'This account is not the owner account.'); return; } if (!response.ok) throw new Error(body.error);
       setAnalytics(body.analytics ?? []);
       setOrders(previous => before ? [...previous, ...body.orders] : body.orders); setCursor(body.nextCursor); setAuthorized(true);
     } catch (error) { setError(error instanceof Error ? error.message : 'Unable to load requests.'); }

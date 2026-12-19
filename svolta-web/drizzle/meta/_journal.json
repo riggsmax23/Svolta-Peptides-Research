@@ -22,6 +22,13 @@
       "when": 1797695444772,
       "tag": "0002_customers",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797703666037,
+      "tag": "0003_owner_two_step",
+      "breakpoints": true
     }
   ]
 }

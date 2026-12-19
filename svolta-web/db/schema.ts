@@ -55,3 +55,17 @@ export const analyticsDaily = sqliteTable('analytics_daily', {
   event: text('event').notNull(),
   count: integer('count').notNull().default(0),
 }, table => [uniqueIndex('analytics_day_path_event').on(table.day, table.path, table.event)]);
+
+// Owner two-step sign-in: the current emailed code (hashed), wrong tries and
+// lockout. One row per owner account; see src/server/owner-two-step.mjs.
+export const ownerTwoStep = sqliteTable('owner_two_step', {
+  userId: text('user_id').primaryKey(),
+  codeHash: text('code_hash'),
+  expiresAt: text('expires_at'),
+  textVerified: integer('text_verified').notNull().default(0),
+  wrongTries: integer('wrong_tries').notNull().default(0),
+  lockedUntil: text('locked_until'),
+  sendCount: integer('send_count').notNull().default(0),
+  sendWindowStart: text('send_window_start'),
+  updatedAt: text('updated_at').notNull(),
+});

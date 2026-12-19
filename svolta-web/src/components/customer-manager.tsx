@@ -30,7 +30,7 @@ function Customers({ auth, onDenied }: { auth: OwnerAuth; onDenied: (message: st
     try {
       const response = await fetch('/api/manage/customers', { headers: auth, cache: 'no-store' });
       const body = await response.json() as { error?: string; customers: Customer[] };
-      if (response.status === 403) { onDenied('This account is not the owner account.'); return; }
+      if (response.status === 403) { onDenied(body.error || 'This account is not the owner account.'); return; }
       if (!response.ok) throw new Error(body.error); setCustomers(body.customers);
     } catch (e) { setError(e instanceof Error ? e.message : 'Unable to load customers.'); } finally { setBusy(false); }
   }
