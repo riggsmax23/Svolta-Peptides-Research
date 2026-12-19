@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     const order = await saveRequest(store, await readJson(request), shopProducts(), ownerHash, rateKey, Date.now(), {
       account: user && customer ? { userId: user.id, email: user.email!, customerId: customer.id } : null,
       shipping: settings.shipping, termsVersion: settings.accounts.termsVersion,
-      onSaved: customer ? (data: { customer: Parameters<typeof updateCustomerFromOrder>[2] }) => updateCustomerFromOrder(store, customer.id, data.customer) : null,
+      onSaved: customer ? (data: { customer: { fullName: string; phone: string; address1: string; address2: string; city: string; region: string; postalCode: string; country: string } }) => updateCustomerFromOrder(store, customer.id, data.customer) : null,
     });
     return privateJson({ order });
   } catch (error) { return errorResponse(error); }

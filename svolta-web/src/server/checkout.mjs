@@ -78,6 +78,10 @@ export function publicOrder(row) {
 }
 // `account` links the order to a signed-in customer: their account email
 // replaces whatever email the form sent, and the customer record is updated.
+/**
+ * @param {any} store @param {any} input @param {any[]} catalog @param {string} ownerHash @param {string} rateKey @param {number} [now]
+ * @param {{ account?: { userId: string, email: string, customerId: string } | null, shipping?: { flatRateCents: number | null, freeOverCents: number | null } | null, termsVersion?: string | null, onSaved?: ((data: any) => Promise<void>) | null }} [options]
+ */
 export async function saveRequest(store, input, catalog, ownerHash, rateKey, now = Date.now(), { account = null, shipping = null, termsVersion = null, onSaved = null } = {}) {
   const data = normalizeRequest(input, catalog, shipping);
   if (account) data.customer = { ...data.customer, email: account.email.toLowerCase() };

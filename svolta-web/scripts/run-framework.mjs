@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const [command, ...args] = process.argv.slice(2);
 if (!["dev", "build", "prepare"].includes(command)) throw new Error("Expected dev, build or prepare.");
 const { website } = JSON.parse(readFileSync(new URL('../src/data/site-content.json', import.meta.url), 'utf8'));
-writeFileSync(new URL('../public/robots.txt', import.meta.url), `User-agent: *\n${website.indexingEnabled ? 'Allow: /\nDisallow: /api/\nDisallow: /manage/\nDisallow: /cart/\nDisallow: /checkout/' : 'Disallow: /'}\nSitemap: ${website.origin}/sitemap.xml\n`);
+writeFileSync(new URL('../public/robots.txt', import.meta.url), `User-agent: *\n${website.indexingEnabled ? 'Allow: /\nDisallow: /api/\nDisallow: /account/\nDisallow: /manage/\nDisallow: /cart/\nDisallow: /checkout/' : 'Disallow: /'}\nSitemap: ${website.origin}/sitemap.xml\n`);
 const headersUrl = new URL('../public/_headers', import.meta.url);
 let headerLines = readFileSync(headersUrl, 'utf8').split('\n').filter(line => !/X-Robots-Tag:/i.test(line));
 if (!website.indexingEnabled) headerLines.splice(1, 0, '  X-Robots-Tag: noindex, nofollow, noarchive');
