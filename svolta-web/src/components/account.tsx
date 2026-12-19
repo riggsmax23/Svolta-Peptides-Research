@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, LogOut, ShieldCheck } from 'lucide-react';
 import { money, type Order } from '@/lib/catalog';
 import settings from '@/data/checkout.json';
+import { formatPhone, formatPhoneWhileTyping } from '@/lib/phone.mjs';
 import { authHeaders, sendPasswordReset, setNewPassword, signIn, signOut, useSession } from '@/lib/supabase-browser';
 
 export type Profile = { id: string; email: string; fullName: string; phone: string; marketingOptIn: boolean; address: { address1: string; address2: string; city: string; region: string; postalCode: string; country: string } };
@@ -65,7 +66,7 @@ export function AuthPanel({ initial = 'signin', owner = false, onDone, intro }: 
     : <form className="commerce-form auth-form" onSubmit={submitSignUp}><fieldset disabled={busy}>
       <label>Full name<input name="fullName" autoComplete="name" maxLength={120} required /></label>
       <label>Email<small>This is your username.</small><input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
-      <label>Phone number<input name="phone" type="tel" autoComplete="tel" maxLength={40} required placeholder="(801) 555-0100" /></label>
+      <label>Phone number<input name="phone" type="tel" autoComplete="tel" maxLength={40} required placeholder="(801)-555-0100" onChange={event => { event.currentTarget.value = formatPhoneWhileTyping(event.currentTarget.value); }} onBlur={event => { event.currentTarget.value = formatPhone(event.currentTarget.value); }} /></label>
       <label>Password<small>At least 8 characters.</small><input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={72} required /></label>
       <label>Confirm password<input name="confirm" type="password" autoComplete="new-password" minLength={8} maxLength={72} required /></label>
       <label className="check"><input type="checkbox" name="terms" required /><span>I am 21 or older and I agree to the <a href="/terms/" target="_blank">Terms of use</a> and <a href="/privacy/" target="_blank">Privacy policy</a>.</span></label>
@@ -107,7 +108,7 @@ export function AccountPage() {
         {data.profile && <form className="commerce-form" onSubmit={event => { event.preventDefault(); const form = new FormData(event.currentTarget); void save({ fullName: String(form.get('fullName')), phone: String(form.get('phone')) }, 'Details saved.'); }}><fieldset disabled={saving}>
           <label>Email<input value={data.email} readOnly /></label>
           <label>Full name<input name="fullName" defaultValue={data.profile.fullName} maxLength={120} required /></label>
-          <label>Phone number<input name="phone" type="tel" defaultValue={data.profile.phone} maxLength={40} required /></label>
+          <label>Phone number<input name="phone" type="tel" defaultValue={data.profile.phone} maxLength={40} required onChange={event => { event.currentTarget.value = formatPhoneWhileTyping(event.currentTarget.value); }} onBlur={event => { event.currentTarget.value = formatPhone(event.currentTarget.value); }} /></label>
           <button className="button outline">Save details</button>
         </fieldset></form>}
         {data.profile && <label className="check account-marketing"><input type="checkbox" checked={data.profile.marketingOptIn} disabled={saving} onChange={event => void save({ marketingOptIn: event.target.checked }, event.target.checked ? 'You’re subscribed to Svolta emails.' : 'You’re unsubscribed from Svolta marketing emails.')} /><span>Email me about new compounds, restocks and offers.</span></label>}

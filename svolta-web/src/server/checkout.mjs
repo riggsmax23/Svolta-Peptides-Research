@@ -1,6 +1,7 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
 import { shippingEstimate } from '../lib/shipping.mjs';
+import { formatPhone } from '../lib/phone.mjs';
 
 export class CheckoutError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -9,7 +10,8 @@ const text = (max) => z.string().trim().min(1).max(max).refine(s => !/[\u0000-\u
 const optionalText = z.string().trim().max(160).refine(s => !/[\u0000-\u001f\u007f]/.test(s), 'Invalid text').default('');
 export const phoneSchema = z.string().trim().max(40)
   .refine(s => !/[\u0000-\u001f\u007f]/.test(s) && /^\+?[\d\s().-]+$/.test(s), 'Invalid phone')
-  .refine(s => { const digits = s.replace(/\D/g, '').length; return digits >= 10 && digits <= 15; }, 'Invalid phone');
+  .refine(s => { const digits = s.replace(/\D/g, '').length; return digits >= 10 && digits <= 15; }, 'Invalid phone')
+  .transform(formatPhone);
 export const requestSchema = z.object({
   idempotencyKey: z.string().uuid(),
   customer: z.object({
@@ -68,7 +70,7 @@ export function normalizeRequest(input, catalog, shipping = null) {
 export function publicOrder(row) {
   return {
     id: row.id, createdAt: row.created_at, status: row.status,
-    customer: JSON.parse(row.customer_json), items: JSON.parse(row.items_json),
+    customer: (customer => customer.phone === undefined ? customer : { ...customer, phone: formatPhone(customer.phone) })(JSON.parse(row.customer_json)), items: JSON.parse(row.items_json),
     estimatedSubtotalCents: row.subtotal_cents,
     estimatedShippingCents: row.estimated_shipping_cents ?? null,
     customerId: row.customer_id ?? null,

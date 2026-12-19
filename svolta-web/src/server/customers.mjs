@@ -3,6 +3,7 @@
 import { randomBytes } from 'node:crypto';
 import { z } from 'zod';
 import { CheckoutError, phoneSchema, publicOrder } from './checkout.mjs';
+import { formatPhone } from '../lib/phone.mjs';
 
 const clean = s => !/[\u0000-\u001f\u007f]/.test(s);
 export const nameSchema = z.string().trim().min(1).max(120).refine(clean, 'Invalid text');
@@ -29,7 +30,7 @@ const boolean = value => value === true || value === 1 || value === '1' || value
 export function publicCustomer(row) {
   return {
     id: row.id, email: row.email, hasAccount: Boolean(row.auth_user_id),
-    fullName: row.full_name, phone: row.phone,
+    fullName: row.full_name, phone: formatPhone(row.phone),
     address: { address1: row.address1, address2: row.address2, city: row.city, region: row.region, postalCode: row.postal_code, country: row.country },
     marketingOptIn: boolean(row.marketing_opt_in), marketingUpdatedAt: row.marketing_updated_at,
     termsAcceptedAt: row.terms_accepted_at, termsVersion: row.terms_version,
@@ -64,7 +65,7 @@ export async function customerForUser(store, user, now = new Date()) {
   const marketing = meta.marketing_opt_in === true ? 1 : 0;
   const terms = typeof meta.terms_version === 'string' ? meta.terms_version.slice(0, 40) : null;
   await store.query(`INSERT INTO customers (id, email, auth_user_id, full_name, phone, marketing_opt_in, marketing_updated_at, terms_accepted_at, terms_version, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(email) DO NOTHING`,
-    [newCustomerId(), email, user.id, typeof meta.full_name === 'string' ? meta.full_name.slice(0, 120) : '', typeof meta.phone === 'string' ? meta.phone.slice(0, 40) : '', marketing, at, terms ? (user.created_at ?? at) : null, terms, at, at]);
+    [newCustomerId(), email, user.id, typeof meta.full_name === 'string' ? meta.full_name.slice(0, 120) : '', typeof meta.phone === 'string' ? formatPhone(meta.phone.slice(0, 40)) : '', marketing, at, terms ? (user.created_at ?? at) : null, terms, at, at]);
   const linked = await store.query('UPDATE customers SET auth_user_id = ? WHERE email = ? RETURNING *', [user.id, email]);
   if (!linked[0]) throw new Error('Customer record unavailable');
   return linked[0];

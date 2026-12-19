@@ -7,6 +7,7 @@ import { money } from '@/lib/catalog';
 import settings from '@/data/checkout.json';
 import type { Order } from '@/lib/catalog';
 import { shippingEstimate } from '@/lib/shipping.mjs';
+import { formatPhone, formatPhoneWhileTyping } from '@/lib/phone.mjs';
 import { authHeaders, useSession } from '@/lib/supabase-browser';
 import { AuthPanel, loadAccount, type Profile } from './account';
 
@@ -78,7 +79,7 @@ export function CheckoutPage() {
         <fieldset disabled={saving}><legend><span>01</span> Contact information</legend><div className="request-field-grid">
           <label className="span-two">Full name<input name="fullName" autoComplete="name" maxLength={120} required defaultValue={profile?.fullName} /></label>
           <label className="span-two">Email address<input name="email" type="email" autoComplete="email" maxLength={254} required readOnly={Boolean(accountEmail)} defaultValue={accountEmail || undefined} /><small>{accountEmail ? <>Your account email. Your invoice and order updates will go here. <a href="/account/">Manage account</a></> : 'Your invoice and order updates will go here.'}</small></label>
-          <label className="span-two">Phone number<input name="phone" type="tel" autoComplete="tel" maxLength={40} required defaultValue={profile?.phone} placeholder="(801) 555-0100" /></label>
+          <label className="span-two">Phone number<input name="phone" type="tel" autoComplete="tel" maxLength={40} required defaultValue={profile?.phone} placeholder="(801)-555-0100" onChange={event => { event.currentTarget.value = formatPhoneWhileTyping(event.currentTarget.value); }} onBlur={event => { event.currentTarget.value = formatPhone(event.currentTarget.value); }} /></label>
         </div></fieldset>
         <fieldset disabled={saving}><legend><span>02</span> Shipping address</legend><div className="request-field-grid">
           <label className="span-two">Street address<input name="address1" defaultValue={profile?.address.address1} autoComplete="address-line1" maxLength={160} required /></label>

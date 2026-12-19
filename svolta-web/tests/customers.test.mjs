@@ -10,6 +10,7 @@ import { orderStore, postgresStore, postgresOptions, toPostgres, recordAnalytics
 import { requireOwner, requireCustomer, isOwnerUser, signedInUser } from '../src/server/auth.mjs';
 import { signupSchema, saveAccountCustomer, customerForUser, updateCustomerFromOrder, updateProfile, listCustomers, customerWithOrders, saveNotes, customersCsv, ordersCsv, toCsv } from '../src/server/customers.mjs';
 import { shippingEstimate } from '../src/lib/shipping.mjs';
+import { formatPhone, formatPhoneWhileTyping } from '../src/lib/phone.mjs';
 import { productSchema, shopVariants } from '../src/lib/catalog.ts';
 
 const products = JSON.parse(readFileSync(new URL('../src/data/catalog.json', import.meta.url))).products.map(p => productSchema.parse(p));
@@ -64,7 +65,7 @@ for (const [name, open] of Object.entries(engines)) {
     const second = await place(store, ada, order({ customer: { ...order().customer, phone: '+1 385 555 0199', address1: '2 Second Ave', city: 'Orem' }, items: [{ productId: 'bpc-157', quantity: 2 }] }));
     const [summary] = await listCustomers(store);
     assert.equal(summary.orderCount, 2); assert.equal(summary.totalRequestedCents, 4999 * 3);
-    assert.equal(summary.phone, '+1 385 555 0199'); assert.equal(summary.address.address1, '2 Second Ave'); assert.equal(summary.address.city, 'Orem');
+    assert.equal(summary.phone, '(385)-555-0199'); assert.equal(summary.address.address1, '2 Second Ave'); assert.equal(summary.address.city, 'Orem');
     const detail = await customerWithOrders(store, summary.id);
     assert.deepEqual(detail.orders.map(o => o.id).sort(), [first.id, second.id].sort());
     assert.equal(detail.orders.find(o => o.id === first.id).customer.address1, '1 First St');
@@ -184,4 +185,29 @@ test('shipping estimate uses the flat rate, a free-shipping threshold, or the in
 
 test('csv escapes quotes, commas and line breaks', () => {
   assert.equal(toCsv(['a', 'b'], [['x,y', 'say "hi"\nnow']]), 'a,b\r\n"x,y","say ""hi""\nnow"\r\n');
+});
+
+test('US phone numbers are formatted as (703)-966-1422; others are kept as typed', () => {
+  for (const input of ['7039661422', '703-966-1422', '(703) 966-1422', '703.966.1422', '+1 703 966 1422', '17039661422', ' (703)-966-1422 ']) assert.equal(formatPhone(input), '(703)-966-1422');
+  assert.equal(formatPhone('+44 20 7946 0958'), '+44 20 7946 0958');
+  assert.equal(formatPhone('27039661422'), '27039661422');
+  assert.equal(formatPhoneWhileTyping('703966'), '703966');
+  assert.equal(formatPhoneWhileTyping('7039661422'), '(703)-966-1422');
+  assert.equal(signupSchema.parse({ email: 'a@b.co', password: 'longenough', fullName: 'A', phone: '7039661422', termsAccepted: true, marketingOptIn: false }).phone, '(703)-966-1422');
+});
+
+test('phone numbers are formatted when saved and when shown, including older rows', async () => {
+  const { store, close } = sqlite();
+  const ada = user('u-ada', 'ada@example.com');
+  const row = await saveAccountCustomer(store, ada, { fullName: 'Ada', phone: '6664206969', marketingOptIn: false }, 'v1');
+  // Older rows saved before formatting still show and export formatted.
+  assert.equal((await listCustomers(store))[0].phone, '(666)-420-6969');
+  const saved = await place(store, ada, order({ customer: { ...order().customer, phone: '+1 703 966 1422' } }));
+  assert.equal(saved.customer.phone, '(703)-966-1422');
+  const stored = await store.query('SELECT phone FROM customers WHERE id = ?', [row.id]);
+  assert.equal(stored[0].phone, '(703)-966-1422');
+  assert.match(await customersCsv(store), /\(703\)-966-1422/);
+  assert.match(await ordersCsv(store), /\(703\)-966-1422/);
+  assert.equal((await updateProfile(store, row.id, { phone: '801 555 0100' })).phone, '(801)-555-0100');
+  close();
 });
