@@ -16,18 +16,17 @@ export async function loadAccount(): Promise<AccountData> {
   return body;
 }
 
-function ForgotPassword({ owner }: { owner?: boolean }) {
+// Its own form, outside the sign-in form: a nested form would submit both.
+function ForgotPassword() {
   const { config } = useSession();
   const [open, setOpen] = useState(false); const [sent, setSent] = useState(false); const [error, setError] = useState(''); const [busy, setBusy] = useState(false);
-  // Customer reset emails wait for the automatic email system
-  // (checkout.json → accounts.passwordResetEmails). The owner's reset email
-  // comes from Supabase directly.
-  if (!owner && !config?.passwordResetEmails) return <p className="request-fineprint">Forgot your password? Email <a href={`mailto:${settings.supportEmail}?subject=${encodeURIComponent('Password help')}`}>{settings.supportEmail}</a> and we’ll help you back in.</p>;
+  // Reset emails are sent by Brevo (checkout.json → accounts.passwordResetEmails).
+  if (!config?.passwordResetEmails) return <p className="request-fineprint">Forgot your password? Email <a href={`mailto:${settings.supportEmail}?subject=${encodeURIComponent('Password help')}`}>{settings.supportEmail}</a> and we’ll help you back in.</p>;
   if (!open) return <button type="button" className="text-button" onClick={() => setOpen(true)}>Forgot your password?</button>;
   return <form className="commerce-form auth-reset" onSubmit={async event => {
     event.preventDefault(); setBusy(true); setError('');
     try { await sendPasswordReset(String(new FormData(event.currentTarget).get('email'))); setSent(true); } catch (e) { setError(e instanceof Error ? e.message : 'Unable to send a reset email.'); } finally { setBusy(false); }
-  }}><label>Email for the reset link<input name="email" type="email" autoComplete="email" required /></label><button className="button outline" disabled={busy || sent}>{sent ? 'Reset email sent' : 'Send reset link'}</button>{sent && <p className="request-fineprint">Check your inbox for a link to choose a new password.</p>}{error && <p className="request-error" role="alert">{error}</p>}</form>;
+  }}><label>Email for the reset link<input name="email" type="email" autoComplete="email" required /></label><button className="button outline" disabled={busy || sent}>{sent ? 'Reset email sent' : 'Send reset link'}</button>{sent && <p className="request-fineprint">If that email has an account, a reset link is on its way. Check spam if you don’t see it.</p>}{error && <p className="request-error" role="alert">{error}</p>}</form>;
 }
 
 export function AuthPanel({ initial = 'signin', owner = false, onDone, intro }: { initial?: 'signin' | 'signup'; owner?: boolean; onDone?: () => void; intro?: React.ReactNode }) {
@@ -58,11 +57,11 @@ export function AuthPanel({ initial = 'signin', owner = false, onDone, intro }: 
   return <div className="auth-panel">
     {intro}
     {!owner && <div className="auth-tabs" role="tablist"><button type="button" role="tab" aria-selected={mode === 'signin'} className={mode === 'signin' ? 'active' : ''} onClick={() => { setMode('signin'); setError(''); }}>Sign in</button><button type="button" role="tab" aria-selected={mode === 'signup'} className={mode === 'signup' ? 'active' : ''} onClick={() => { setMode('signup'); setError(''); }}>Create account</button></div>}
-    {mode === 'signin' ? <form className="commerce-form auth-form" onSubmit={submitSignIn}><fieldset disabled={busy}>
+    {mode === 'signin' ? <><form className="commerce-form auth-form" onSubmit={submitSignIn}><fieldset disabled={busy}>
       <label>Email<input name="email" type="email" autoComplete="username" required /></label>
       <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>
       <button className="button full">{busy ? 'Signing in…' : owner ? 'Open dashboard' : 'Sign in'}<ArrowRight size={17} /></button>
-    </fieldset><ForgotPassword owner={owner} /></form>
+    </fieldset></form><ForgotPassword /></>
     : <form className="commerce-form auth-form" onSubmit={submitSignUp}><fieldset disabled={busy}>
       <label>Full name<input name="fullName" autoComplete="name" maxLength={120} required /></label>
       <label>Email<small>This is your username.</small><input name="email" type="email" autoComplete="email" maxLength={254} required /></label>

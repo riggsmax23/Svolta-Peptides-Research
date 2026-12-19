@@ -51,9 +51,11 @@ export async function signIn(email: string, password: string) {
   if (error) throw new Error(/invalid/i.test(error.message) ? 'That email and password do not match.' : 'Unable to sign in right now. Please try again.');
 }
 export async function signOut() { await (await supabase()).auth.signOut(); }
+// Brevo sends the reset email (see /api/account/password-reset).
 export async function sendPasswordReset(email: string) {
-  const { error } = await (await supabase()).auth.resetPasswordForEmail(email.trim().toLowerCase(), { redirectTo: `${window.location.origin}/account/reset-password/` });
-  if (error) throw new Error('Unable to send a reset email right now. Please try again later.');
+  const response = await fetch('/api/account/password-reset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email.trim().toLowerCase() }) });
+  const body = await response.json().catch(() => ({})) as { error?: string };
+  if (!response.ok) throw new Error(body.error || 'Unable to send a reset email right now. Please try again later.');
 }
 export async function setNewPassword(password: string) {
   const { error } = await (await supabase()).auth.updateUser({ password });

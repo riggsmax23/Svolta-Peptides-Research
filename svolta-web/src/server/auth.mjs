@@ -41,6 +41,14 @@ export const supabaseDeps = {
     }
     return data.user;
   },
+  // A one-time password-reset link, emailed by Brevo instead of Supabase.
+  // Returns null for an unknown email so callers answer the same either way.
+  async recoveryLink(env, email, redirectTo) {
+    const s = supabaseSettings(env);
+    if (!s.url || !s.secretKey) throw new Error('Accounts are not configured');
+    const { data, error } = await createClient(s.url, s.secretKey, serverOptions).auth.admin.generateLink({ type: 'recovery', email, options: { redirectTo } });
+    return error ? null : data.properties?.action_link ?? null;
+  },
 };
 
 export function bearerToken(request) {

@@ -1,12 +1,13 @@
 import { privateJson, errorResponse, readJson, requireSameOrigin, CheckoutError } from '@/server/checkout.mjs';
 import { requireOwner } from '@/server/auth.mjs';
-import { twoStepRequired, twoStepStatus, sendTwoStepCodes, verifyTwoStepCodes, passValid, passCookie } from '@/server/owner-two-step.mjs';
+import { twoStepRequired, twoStepStatus, sendTwoStepCode, verifyTwoStepCode, passValid, passCookie } from '@/server/owner-two-step.mjs';
+import settings from '@/data/checkout.json';
 import { orderEnvironment } from '@/server/environment.mjs';
 import { orderStore } from '@/server/store.mjs';
 export const dynamic = 'force-dynamic';
 
 // The owner's second sign-in step. Every call needs the owner's Supabase
-// sign-in first; the codes then unlock the rest of /api/manage.
+// sign-in first; the emailed code then unlocks the rest of /api/manage.
 async function owner(request: Request) {
   const env = orderEnvironment();
   const access = await requireOwner(request, env, undefined, { beforeTwoStep: true });
@@ -25,10 +26,10 @@ export async function POST(request: Request) {
     requireSameOrigin(request);
     const { env, access, store } = await owner(request);
     if (access.method !== 'account' || !access.user) throw new CheckoutError(400, 'Two-step sign-in is only for the owner account.');
-    const body = await readJson(request) as { action?: unknown; emailCode?: unknown; phoneCode?: unknown };
-    if (body.action === 'send') return privateJson(await sendTwoStepCodes(store, env, access.user, access.token));
+    const body = await readJson(request) as { action?: unknown; code?: unknown };
+    if (body.action === 'send') return privateJson(await sendTwoStepCode(store, env, settings, access.user, access.token));
     if (body.action === 'verify') {
-      const pass = await verifyTwoStepCodes(store, env, access.user, access.token, { emailCode: body.emailCode, phoneCode: body.phoneCode });
+      const pass = await verifyTwoStepCode(store, env, settings, access.user, access.token, body.code);
       const response = privateJson({ passed: true });
       response.headers.append('Set-Cookie', passCookie(pass));
       return response;

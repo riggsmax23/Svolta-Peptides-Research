@@ -75,7 +75,6 @@ create table if not exists owner_two_step (
   user_id text primary key,
   code_hash text,
   expires_at text,
-  text_verified integer not null default 0,
   wrong_tries integer not null default 0,
   locked_until text,
   send_count integer not null default 0,

@@ -3,6 +3,7 @@ import { supabaseDeps } from '@/server/auth.mjs';
 import { signupSchema, saveAccountCustomer } from '@/server/customers.mjs';
 import { orderEnvironment } from '@/server/environment.mjs';
 import { orderStore } from '@/server/store.mjs';
+import { brevoConfigured, brevoDeps, quietly } from '@/server/brevo.mjs';
 import settings from '@/data/checkout.json';
 export const dynamic = 'force-dynamic';
 // Accounts are created only here, so the server enforces a phone number and
@@ -23,6 +24,7 @@ export async function POST(request: Request) {
     const { email, password, fullName, phone, marketingOptIn } = parsed.data;
     const user = await supabaseDeps.createUser(env, { email, password, metadata: { full_name: fullName, phone, marketing_opt_in: marketingOptIn, terms_version: settings.accounts.termsVersion } });
     await saveAccountCustomer(store, user, { fullName, phone, marketingOptIn }, settings.accounts.termsVersion);
+    if (settings.emailEnabled && brevoConfigured(env)) await quietly('signup contact', () => brevoDeps.syncContact(env, settings, { email, fullName, marketingOptIn }));
     return privateJson({ created: true });
   } catch (error) { return errorResponse(error); }
 }

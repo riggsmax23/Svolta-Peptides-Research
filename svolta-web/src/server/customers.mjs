@@ -124,3 +124,9 @@ export async function ordersCsv(store) {
   return toCsv(['Order ID', 'Created', 'Status', 'Customer ID', 'Name', 'Email', 'Phone', 'Ship to', 'Items', 'Subtotal (USD)', 'Estimated shipping (USD)', 'Invoice total (USD)', 'Invoice email'],
     rows.map(row => { const order = publicOrder(row); const c = order.customer; return [order.id, order.createdAt, order.status, row.crm_id, c.fullName, c.email, c.phone ?? '', [c.address1, c.address2, c.city, c.region, c.postalCode, c.country].filter(Boolean).join(', '), order.items.map(i => `${i.name} ${i.massMg}mg x${i.quantity}`).join('; '), dollars(order.estimatedSubtotalCents), order.estimatedShippingCents === null ? '' : dollars(order.estimatedShippingCents), order.invoice ? dollars(order.invoice.totalCents) : '', order.emailStatus]; }));
 }
+// A contact unsubscribed in Brevo (for example from a campaign's link).
+export async function marketingOptOutByEmail(store, email, now = new Date()) {
+  const at = now.toISOString();
+  const rows = await store.query('UPDATE customers SET marketing_opt_in = 0, marketing_updated_at = ?, updated_at = ? WHERE email = ? AND marketing_opt_in <> 0 RETURNING id', [at, at, String(email).trim().toLowerCase()]);
+  return rows.length;
+}

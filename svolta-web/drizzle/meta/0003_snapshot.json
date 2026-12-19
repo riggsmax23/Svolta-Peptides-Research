@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "7ada4958-b4cf-467d-af78-1a452f4b19e4",
+  "id": "f6f772c1-15b9-4961-a54b-8e2d4364daf9",
   "prevId": "93863706-6050-4cce-b98d-6d889a26c978",
   "tables": {
     "analytics_daily": {
@@ -422,14 +422,6 @@
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
-        },
-        "text_verified": {
-          "name": "text_verified",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": 0
         },
         "wrong_tries": {
           "name": "wrong_tries",

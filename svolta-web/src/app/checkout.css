@@ -61,3 +61,5 @@
 .crm-table tr.selected td{background:#eef6f8}.crm-table .text-button{font-weight:500;text-align:left}.crm-detail{margin-top:20px}.crm-detail h3{font-size:.92rem;font-weight:600;margin:18px 0 10px}.crm-detail .account-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.crm-notes{display:grid;gap:10px;max-width:none}.crm-notes textarea{width:100%;padding:12px;border:1px solid #c5d7df;font:inherit;font-size:.84rem}
 @media(max-width:800px){.account-layout{grid-template-columns:1fr;gap:30px}}
 .crm-notes .button{justify-self:start}
+.brevo-panel{border:1px solid #cfdee5;padding:14px 18px;margin:0 0 22px;font-size:.84rem;line-height:1.8;color:#3c5a6c}.brevo-panel summary{cursor:pointer;font-weight:600;color:var(--navy)}.brevo-panel ul{margin:10px 0;padding-left:18px}.brevo-panel p{margin:0 0 10px}
+.auth-panel>.text-button{justify-self:start}.auth-panel>.auth-reset{margin-top:0}

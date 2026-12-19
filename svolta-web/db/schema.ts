@@ -62,7 +62,6 @@ export const ownerTwoStep = sqliteTable('owner_two_step', {
   userId: text('user_id').primaryKey(),
   codeHash: text('code_hash'),
   expiresAt: text('expires_at'),
-  textVerified: integer('text_verified').notNull().default(0),
   wrongTries: integer('wrong_tries').notNull().default(0),
   lockedUntil: text('locked_until'),
   sendCount: integer('send_count').notNull().default(0),
