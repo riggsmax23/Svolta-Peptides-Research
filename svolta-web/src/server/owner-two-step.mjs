@@ -33,6 +33,8 @@ export function sessionIdOf(token) {
 const sign = (key, value) => createHmac('sha256', key).update(value).digest('base64url');
 const sameText = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && timingSafeEqual(x, y); };
 const codeHash = (key, userId, sid, code) => sign(key, `code:${userId}:${sid}:${code}`);
+// Where the code goes: checkout.json → ownerCodeEmail, else the owner account's email.
+const codeEmail = (settings, user) => (typeof settings?.ownerCodeEmail === 'string' && settings.ownerCodeEmail.includes('@') ? settings.ownerCodeEmail : user.email);
 const maskEmail = email => { const [name, domain] = email.split('@'); return `${name.slice(0, 2)}${'•'.repeat(Math.max(1, name.length - 2))}@${domain}`; };
 
 export function createPass(env, user, token, now = Date.now(), policy = twoStepPolicy) {
@@ -95,8 +97,8 @@ export async function sendTwoStepCode(store, env, settings, user, token, now = D
   const code = String(randomInt(0, 1000000)).padStart(6, '0');
   await store.query('UPDATE owner_two_step SET code_hash = ?, expires_at = ? WHERE user_id = ?',
     [codeHash(secret(env), user.id, sid, code), iso(now + minutes(policy.codeMinutes)), user.id]);
-  await deps.sendEmail(env, settings, { to: user.email, subject: `Svolta owner sign-in code: ${code}`, text: `Your Svolta owner dashboard sign-in code is ${code}.\n\nIt expires in ${policy.codeMinutes} minutes.\n\nIf you did not just sign in, someone has your password: change it right away.` });
-  return { email: maskEmail(user.email), expiresInMinutes: policy.codeMinutes };
+  await deps.sendEmail(env, settings, { to: codeEmail(settings, user), subject: `Svolta owner sign-in code: ${code}`, text: `Your Svolta owner dashboard sign-in code is ${code}.\n\nIt expires in ${policy.codeMinutes} minutes.\n\nIf you did not just sign in, someone has your password: change it right away.` });
+  return { email: maskEmail(codeEmail(settings, user)), expiresInMinutes: policy.codeMinutes };
 }
 
 export async function verifyTwoStepCode(store, env, settings, user, token, code, now = Date.now(), deps = twoStepDeps, policy = twoStepPolicy) {
@@ -114,7 +116,7 @@ export async function verifyTwoStepCode(store, env, settings, user, token, code,
   const tries = Number((await store.query('UPDATE owner_two_step SET wrong_tries = wrong_tries + 1, updated_at = ? WHERE user_id = ? RETURNING wrong_tries', [iso(now), user.id]))[0]?.wrong_tries);
   if (tries >= policy.maxWrongTries) {
     await store.query('UPDATE owner_two_step SET locked_until = ?, wrong_tries = 0, code_hash = NULL, expires_at = NULL WHERE user_id = ?', [iso(now + minutes(policy.lockMinutes)), user.id]);
-    await deps.sendEmail(env, settings, { to: user.email, subject: 'Svolta owner sign-in locked', text: `Someone entered ${policy.maxWrongTries} wrong sign-in codes for the Svolta owner dashboard, so owner sign-in is locked for ${policy.lockMinutes} minutes.\n\nIf this was not you, someone has your password: change it right away.` }).catch(() => {});
+    await deps.sendEmail(env, settings, { to: codeEmail(settings, user), subject: 'Svolta owner sign-in locked', text: `Someone entered ${policy.maxWrongTries} wrong sign-in codes for the Svolta owner dashboard, so owner sign-in is locked for ${policy.lockMinutes} minutes.\n\nIf this was not you, someone has your password: change it right away.` }).catch(() => {});
     throw new CheckoutError(423, `Too many wrong codes. Owner sign-in is locked for ${policy.lockMinutes} minutes, and we emailed you about it.`);
   }
   const left = policy.maxWrongTries - tries;

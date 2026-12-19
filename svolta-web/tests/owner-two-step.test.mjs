@@ -23,7 +23,8 @@ async function postgres() {
 const engines = { sqlite: async () => sqlite(), postgres };
 
 const env = { BREVO_API_KEY: 'xkeysib-test', SUPABASE_SECRET_KEY: 'sb_secret_'.padEnd(48, 'x') };
-const settings = JSON.parse(readFileSync(new URL('../src/data/checkout.json', import.meta.url)));
+const site = JSON.parse(readFileSync(new URL('../src/data/checkout.json', import.meta.url)));
+const settings = { ...site, ownerCodeEmail: '' }; // codes go to the owner account's email
 const owner = { id: 'owner-1', email: 'max@example.com', app_metadata: { svolta_role: 'owner' }, user_metadata: {} };
 const jwt = sid => `h.${Buffer.from(JSON.stringify({ session_id: sid })).toString('base64url')}.s`;
 const T0 = Date.parse('2026-12-19T18:00:00Z');
@@ -50,6 +51,8 @@ for (const [name, open] of Object.entries(engines)) {
     assert.equal(passValid(forged, env, owner, token, T0), false);
     await assert.rejects(verifyTwoStepCode(store, env, settings, owner, token, f.code(), T0, f.deps), /expired/, 'a used code cannot be replayed');
     assert.equal((await requireOwner(withPass(token), env, { getUser: async () => owner }, { now: T0 + 1000 })).method, 'account');
+    const g = fakes(); await sendTwoStepCode(store, env, { ...site, ownerCodeEmail: 'codes@example.org' }, owner, jwt('sess-z'), T0, g.deps);
+    assert.equal(g.emails[0].to, 'codes@example.org', 'checkout.json ownerCodeEmail overrides the destination');
     close();
   });
 
