@@ -5,7 +5,6 @@ import type { Product } from "@/lib/catalog";
 import { priceLabel, startingPrice } from "@/lib/catalog";
 import { Vial } from "./vial";
 import { marketingContent } from "@/lib/marketing-content";
-import { ProductPurchase } from './cart-provider';
 export function Collection({
   products,
   featured = false,
@@ -167,41 +166,33 @@ export function Collection({
               href={`/compounds/${p.id}/`}
               aria-label={`View ${p.name}`}
             >
-              <span className="product-index">
-                SV / {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="type-tag">
-                {p.category === "Research blend" ? "BLEND" : "COMPOUND"}
-              </span>
               <Vial product={p} />
               <span className="art-action">
                 <ArrowUpRight size={19} />
               </span>
             </a>
-            <div className="product-meta">
-              <a href={`/compounds/${p.id}/`}>{p.name}</a>
-              <span>{priceLabel(p)}</span>
-            </div>
-            <div className="product-sub">
-              <span>
-                {p.variants.length === 1 && <>{p.variants[0].massMg} mg <i /></>}
-                {p.category}
-              </span>
-              <span><a href={`/compounds/${p.id}/`} aria-label={`View details for ${p.name}`}>View details ↗</a></span>
-            </div>
-            {!featured && p.variants.length === 1 && (
-              <div className="collection-request"><ProductPurchase name={p.name} options={p.variants} /></div>
-            )}
-            {!featured && p.variants.length > 1 && (
-              <div className="collection-request">
-                <div className="purchase-preview catalog-inquiry">
-                  <a className="button full" href={`/compounds/${p.id}/`} aria-label={`Choose vial size for ${p.name}`}>
-                    <ArrowUpRight size={17} aria-hidden="true" /> Choose vial size
-                  </a>
-                  <p>Availability and specifications are pending review. Request an invoice; no payment is collected here.</p>
+            <div className="card-info">
+              <div className="card-info-top">
+                <div className="card-id">
+                  <a className="card-name" href={`/compounds/${p.id}/`}>{p.name}</a>
+                  <span className="card-type">{p.category}</span>
+                  <span className="card-chip">{p.variants.map((v) => `${v.massMg} mg`).join(" / ")}</span>
                 </div>
+                <a className="card-price" href={`/compounds/${p.id}/`} aria-label={`${p.name} pricing ${priceLabel(p)}`}>
+                  <small>{p.variants.length > 1 ? "Price range" : "Price"}</small>
+                  <strong>{priceLabel(p).replace(/[–-]/g, " – ")}</strong>
+                  <small>USD</small>
+                </a>
               </div>
-            )}
+              <div className="card-buttons">
+                <a className="card-btn solid" href={`/compounds/${p.id}/`} aria-label={`View details for ${p.name}`}>
+                  View details <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+                <a className="card-btn outline" href={`/compounds/${p.id}/`} aria-label={`Select options for ${p.name}`}>
+                  Select options
+                </a>
+              </div>
+            </div>
           </article>
         ))}
       </div>
