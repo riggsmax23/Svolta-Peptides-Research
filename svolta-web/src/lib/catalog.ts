@@ -35,6 +35,11 @@ export const productSchema = z.object({
     .string()
     .regex(/^\/brand\/[a-zA-Z0-9/_-]+\.(png|jpg|webp)$/)
     .or(z.literal("")),
+  cardImage: z
+    .string()
+    .regex(/^\/brand\/[a-zA-Z0-9/_-]+\.(png|jpg|webp)$/)
+    .or(z.literal(""))
+    .default(""),
   imageFit: z.enum(["photo", "cutout"]).default("photo"),
 });
 export type Product = z.infer<typeof productSchema>;
@@ -65,6 +70,7 @@ export const seedProducts: SeedProduct[] = entries.map(
       "Provisional laboratory research catalog entry. Supplier specifications and supporting documentation are pending review. Not for human or veterinary use.",
     available: false,
     image: "",
+    cardImage: "",
     imageFit: "photo" as const,
     gallery: [],
     composition:

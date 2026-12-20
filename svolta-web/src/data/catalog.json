@@ -8,6 +8,7 @@
       "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
       "available": false,
       "image": "/brand/retatrutide-10mg.webp",
+      "cardImage": "/brand/retatrutide-10mg-float.webp",
       "composition": [],
       "variants": [
         {
