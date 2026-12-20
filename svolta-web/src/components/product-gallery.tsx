@@ -32,11 +32,11 @@ export function ProductGallery({ product }: { product: Product }) {
         <Vial product={product} strength={strength} large />
       ) : (
         <img
-          className="detail-photo"
+          className={`detail-photo${product.imageFit === "cutout" && images[view]?.src === product.image ? " cutout" : ""}`}
           src={images[view]?.src || images[0].src}
           alt={images[view]?.alt || images[0].alt}
-          width={600}
-          height={800}
+          width={1200}
+          height={1200}
           decoding="async"
         />
       )}
@@ -44,7 +44,7 @@ export function ProductGallery({ product }: { product: Product }) {
   );
   return (
     <div className="product-gallery">
-      <div className="gallery-stage">
+      <div className={`gallery-stage${product.imageFit === "cutout" && product.image ? " cutout-stage" : ""}`}>
         <span className="stage-id">SV / {product.id.toUpperCase()}</span>
         {scene}
         <button

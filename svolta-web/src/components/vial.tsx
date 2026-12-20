@@ -9,16 +9,18 @@ export function Vial({
   strength?: number;
 }) {
   const mass = strength === undefined ? undefined : `${strength} mg${product.category === "Research blend" ? " total" : ""}`;
-  if (product.image)
+  const photo = product.cardImage || product.image;
+  const cutout = Boolean(product.cardImage) || product.imageFit === "cutout";
+  if (photo)
     return (
       <img
-        className="product-photo"
-        src={product.image}
+        className={`product-photo${cutout ? " cutout" : ""}`}
+        src={photo}
         alt={`${product.name} supplied catalog image`}
         loading={large ? 'eager' : 'lazy'}
         decoding="async"
-        width={600}
-        height={800}
+        width={1200}
+        height={1200}
       />
     );
   return (
