@@ -42,8 +42,13 @@ export function useCart() {
 
 const VialSelection = createContext<{ id: string | undefined; select: (id: string) => void } | null>(null);
 
-export function VialSelectionProvider({ initialId, children }: { initialId?: string; children: React.ReactNode }) {
+export function VialSelectionProvider({ initialId, options, children }: { initialId?: string; options?: { id: string; massMg: number }[]; children: React.ReactNode }) {
   const [id, select] = useState(initialId);
+  useEffect(() => {
+    const mg = Number(new URLSearchParams(window.location.search).get('mg'));
+    const match = Number.isFinite(mg) && mg > 0 ? options?.find(option => option.massMg === mg) : undefined;
+    if (match) select(match.id);
+  }, [options]);
   return <VialSelection.Provider value={{ id, select }}>{children}</VialSelection.Provider>;
 }
 

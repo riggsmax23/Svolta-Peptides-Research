@@ -38,7 +38,7 @@ export default async function ProductPage({
         <a href="/">HOME</a> / <a href="/compounds/">COMPOUNDS</a> /{" "}
         {product.name.toUpperCase()}
       </div>
-      <VialSelectionProvider key={product.id} initialId={product.variants[0]?.id}>
+      <VialSelectionProvider key={product.id} initialId={product.variants[0]?.id} options={product.variants}>
       <div className="product-detail">
         <ProductGallery key={product.id} product={product} />
         <div className="product-information">

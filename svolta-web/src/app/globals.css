@@ -4522,3 +4522,6 @@ address {
 .card-buttons { margin-top: auto; }
 .card-btn { font-size: 11px; letter-spacing: 0.04em; white-space: nowrap; gap: 6px; }
 @media (max-width: 640px) { .card-buttons { grid-template-columns: 1fr; } .card-btn { font-size: 13px; } .card-price { align-items: flex-start; } }
+.card-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+a.card-chip { text-decoration: none; font-weight: 600; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+a.card-chip:hover, a.card-chip:focus-visible { background: var(--navy); color: #70dceb; border-color: var(--navy); }

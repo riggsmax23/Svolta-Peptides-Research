@@ -2,7 +2,7 @@
 import { useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Check, Search, SlidersHorizontal } from "lucide-react";
 import type { Product } from "@/lib/catalog";
-import { priceLabel, startingPrice } from "@/lib/catalog";
+import { money, priceLabel, startingPrice } from "@/lib/catalog";
 import { Vial } from "./vial";
 import { marketingContent } from "@/lib/marketing-content";
 export function Collection({
@@ -176,7 +176,18 @@ export function Collection({
                 <div className="card-id">
                   <a className="card-name" href={`/compounds/${p.id}/`}>{p.name}</a>
                   <span className="card-type">{p.category}</span>
-                  <span className="card-chip">{p.variants.map((v) => `${v.massMg} mg`).join(" / ")}</span>
+                  <span className="card-chips">
+                    {p.variants.map((v) => (
+                      <a
+                        className="card-chip"
+                        key={v.id}
+                        href={`/compounds/${p.id}/?mg=${v.massMg}`}
+                        aria-label={`${p.name} ${v.massMg} mg, ${money(v.priceCents)}`}
+                      >
+                        {v.massMg} mg
+                      </a>
+                    ))}
+                  </span>
                 </div>
                 <a className="card-price" href={`/compounds/${p.id}/`} aria-label={`${p.name} pricing ${priceLabel(p)}`}>
                   <small>{p.variants.length > 1 ? "Price range" : "Price"}</small>
