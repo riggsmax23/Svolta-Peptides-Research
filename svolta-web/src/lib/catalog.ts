@@ -135,8 +135,10 @@ export function shopVariants(products: Product[]): ShopProduct[] {
 }
 export type Order = {
   id: string; createdAt: string; status: string; emailStatus: string;
-  customer: { fullName: string; email: string; address1: string; address2: string; city: string; region: string; postalCode: string; country: string };
+  customer: { fullName: string; email: string; phone?: string; address1: string; address2: string; city: string; region: string; postalCode: string; country: string };
   items: { productId: string; name: string; massMg: number; quantity: number; unitPriceCents: number; availabilityConfirmed: boolean }[];
   estimatedSubtotalCents: number;
+  estimatedShippingCents: number | null;
+  customerId: string | null;
   invoice: null | { number: string; shippingCents: number; taxCents: number; totalCents: number; payment: { handle: string; recipientName: string }; senderEmail: string; supportEmail: string };
 };

@@ -63,6 +63,7 @@ export default function RootLayout({
               <a href="/terms/">Terms</a>
               <a href="/cookies/">Cookies</a>
               <a href="/accessibility/">Accessibility</a>
+              <a href="/account/">Your account</a>
             </div>
             <div className="footer-disclaimer">
               <span className="eyebrow">FOR LABORATORY RESEARCH ONLY</span>

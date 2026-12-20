@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Menu, X, ArrowUpRight, ShoppingBag } from "lucide-react";
+import { Menu, X, ArrowUpRight, ShoppingBag, UserRound } from "lucide-react";
 import { useCart } from './cart-provider';
 export function Header({
   announcement,
@@ -67,6 +67,7 @@ export function Header({
           </details>
         </nav>
         <div className="nav-tools">
+          <a href="/account/" className="header-account" aria-label="Your account"><UserRound size={19} /></a>
           <a href="/cart/" className="header-cart" aria-label={`Cart, ${count} items`}><ShoppingBag size={19} /><span className="cart-count">{count}</span></a>
           <a href="/contact/" className="header-contact">Get in touch <ArrowUpRight size={16} /></a>
           <button
