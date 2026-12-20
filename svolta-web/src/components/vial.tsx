@@ -17,8 +17,8 @@ export function Vial({
         alt={`${product.name} supplied catalog image`}
         loading={large ? 'eager' : 'lazy'}
         decoding="async"
-        width={600}
-        height={800}
+        width={1200}
+        height={1200}
       />
     );
   return (

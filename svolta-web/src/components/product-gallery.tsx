@@ -35,8 +35,8 @@ export function ProductGallery({ product }: { product: Product }) {
           className="detail-photo"
           src={images[view]?.src || images[0].src}
           alt={images[view]?.alt || images[0].alt}
-          width={600}
-          height={800}
+          width={1200}
+          height={1200}
           decoding="async"
         />
       )}
