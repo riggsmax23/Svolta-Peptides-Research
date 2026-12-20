@@ -1811,6 +1811,10 @@ footer {
   height: 100%;
   object-fit: cover;
 }
+.product-photo.cutout,
+.detail-photo.cutout {
+  object-fit: contain;
+}
 .product-page {
   padding: 30px 5% 0;
 }

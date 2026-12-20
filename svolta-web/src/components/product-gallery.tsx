@@ -32,7 +32,7 @@ export function ProductGallery({ product }: { product: Product }) {
         <Vial product={product} strength={strength} large />
       ) : (
         <img
-          className="detail-photo"
+          className={`detail-photo${product.imageFit === "cutout" && images[view]?.src === product.image ? " cutout" : ""}`}
           src={images[view]?.src || images[0].src}
           alt={images[view]?.alt || images[0].alt}
           width={1200}

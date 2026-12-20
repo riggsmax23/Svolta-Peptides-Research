@@ -61,7 +61,8 @@
       "category": "Single compound",
       "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
       "available": false,
-      "image": "",
+      "image": "/brand/bpc-157-10mg.webp",
+      "imageFit": "cutout",
       "composition": [],
       "variants": [
         {

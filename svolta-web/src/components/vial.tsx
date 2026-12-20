@@ -12,7 +12,7 @@ export function Vial({
   if (product.image)
     return (
       <img
-        className="product-photo"
+        className={`product-photo${product.imageFit === "cutout" ? " cutout" : ""}`}
         src={product.image}
         alt={`${product.name} supplied catalog image`}
         loading={large ? 'eager' : 'lazy'}
