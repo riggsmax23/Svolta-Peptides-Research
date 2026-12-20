@@ -44,7 +44,7 @@ export function ProductGallery({ product }: { product: Product }) {
   );
   return (
     <div className="product-gallery">
-      <div className="gallery-stage">
+      <div className={`gallery-stage${product.imageFit === "cutout" && product.image ? " cutout-stage" : ""}`}>
         <span className="stage-id">SV / {product.id.toUpperCase()}</span>
         {scene}
         <button

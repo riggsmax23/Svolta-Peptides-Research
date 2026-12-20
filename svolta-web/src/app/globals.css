@@ -1811,6 +1811,11 @@ footer {
   height: 100%;
   object-fit: cover;
 }
+.product-art.cutout-art,
+.product-art.cutout-art:hover,
+.gallery-stage.cutout-stage {
+  background: #fff;
+}
 .product-photo.cutout,
 .detail-photo.cutout {
   object-fit: contain;

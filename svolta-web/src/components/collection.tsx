@@ -163,7 +163,7 @@ export function Collection({
         {(featured ? filtered.slice(0, 4) : filtered).map((p, i) => (
           <article className="product-card" key={p.id}>
             <a
-              className="product-art"
+              className={`product-art${p.imageFit === "cutout" && p.image ? " cutout-art" : ""}`}
               href={`/compounds/${p.id}/`}
               aria-label={`View ${p.name}`}
             >
