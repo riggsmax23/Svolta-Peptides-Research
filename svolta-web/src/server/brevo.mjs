@@ -29,6 +29,18 @@ export function siteSecret(env, purpose) {
 const escapeHtml = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const textToHtml = text => `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#0b2540">${text.split(/\n{2,}/).map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
 
+const redact = text => text.replace(/[^\s@<>"']+@[^\s@<>"']+/g, '[email]').slice(0, 200);
+// Turns Brevo's answer into something the owner can act on.
+export function explainBrevoError(status, code, message, sender) {
+  if (/\bip\b|ip address/i.test(message) && /authori[sz]|unrecogni[sz]|unknown/i.test(message)) return 'Brevo blocked the request because it came from an unrecognised IP address. In Brevo → Security → Authorised IPs, deactivate IP blocking (Vercel’s addresses change), then try again.';
+  if (status === 401) return 'Brevo refused the API key. Check BREVO_API_KEY in Vercel.';
+  if (/sender/i.test(message) || /sender/i.test(code)) return `Brevo refused the sender address${sender ? ` (${sender})` : ''}. Verify it in Brevo → Senders, Domains & Dedicated IPs, then try again.`;
+  if (/activat|suspend|block|not allowed|restricted/i.test(message)) return `Brevo won’t send from this account yet: ${message || code}. Check your Brevo notifications or contact Brevo support.`;
+  if (status === 403 || code === 'permission_denied') return `The Brevo API key isn’t allowed to do this${message ? ` (${message})` : ''}. Check the key’s permissions in Brevo.`;
+  if (status === 429) return 'Brevo’s sending limit was reached. Try again later.';
+  return `Brevo did not accept the request${message ? `: ${message}` : ''}.`;
+}
+
 async function call(env, path, body, { method = 'POST', fetcher = fetch } = {}) {
   if (!env.BREVO_API_KEY) throw new CheckoutError(503, 'Email is not connected yet. Add BREVO_API_KEY in Vercel.');
   let response;
@@ -39,8 +51,12 @@ async function call(env, path, body, { method = 'POST', fetcher = fetch } = {}) 
     });
   } catch { const error = new CheckoutError(502, 'Brevo could not be reached.'); error.uncertain = true; throw error; }
   if (!response.ok) {
-    const error = new CheckoutError(502, response.status === 401 ? 'Brevo refused the API key. Check BREVO_API_KEY in Vercel.' : 'Brevo did not accept the request.');
-    error.providerStatus = response.status;
+    const detail = await response.json().catch(() => null);
+    const code = String(detail?.code ?? ''), message = redact(String(detail?.message ?? ''));
+    // Logged without customer details so the reason shows in Vercel's logs.
+    console.error('brevo api error', path, response.status, code, message);
+    const error = new CheckoutError(502, explainBrevoError(response.status, code, message, body?.sender?.email));
+    error.providerStatus = response.status; error.providerCode = code;
     throw error;
   }
   return response.status === 204 ? null : response.json().catch(() => null);
