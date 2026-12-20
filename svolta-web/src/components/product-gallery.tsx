@@ -2,8 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Maximize2, X } from "lucide-react";
 import { Vial } from "./vial";
+import { useVialSelection } from "./cart-provider";
 import type { Product } from "@/lib/catalog";
 export function ProductGallery({ product }: { product: Product }) {
+  const selection = useVialSelection();
+  const strength = product.variants.find(option => option.id === selection?.id)?.massMg;
   const [view, setView] = useState(0);
   const [zoom, setZoom] = useState(false);
   const modal = useRef<HTMLDialogElement>(null);
@@ -26,7 +29,7 @@ export function ProductGallery({ product }: { product: Product }) {
       className={`detail-scene ${illustrated && view === 1 ? "label-view" : ""}`}
     >
       {illustrated ? (
-        <Vial product={product} large />
+        <Vial product={product} strength={strength} large />
       ) : (
         <img
           className="detail-photo"

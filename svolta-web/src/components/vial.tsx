@@ -2,10 +2,13 @@ import type { Product } from "@/lib/catalog";
 export function Vial({
   product,
   large = false,
+  strength = product.variants[0]?.massMg,
 }: {
   product: Product;
   large?: boolean;
+  strength?: number;
 }) {
+  const mass = strength === undefined ? undefined : `${strength} mg${product.category === "Research blend" ? " total" : ""}`;
   if (product.image)
     return (
       <img
@@ -22,7 +25,7 @@ export function Vial({
     <div
       className={`vial-scene ${large ? "large" : ""}`}
       role="img"
-      aria-label={`Illustrated ${product.name} vial. Design placeholder, not manufactured inventory.`}
+      aria-label={`Illustrated ${product.name}${mass ? `, ${mass}` : ""} vial. Design placeholder, not manufactured inventory.`}
     >
       <div className="vial-shadow" />
       <div className="vial">
@@ -30,15 +33,13 @@ export function Vial({
         <div className="neck" />
         <div className="glass">
           <div className="vial-label">
-            <b className="mini-brand">
-              SVOLT<span>Λ</span>
-            </b>
-            <small>PEPTIDE RESEARCH</small>
-            <div className="label-rule" />
+            <span className="brand-lockup" aria-hidden="true">
+              <img src="/brand/wordmark.png" alt="" width={468} height={210} decoding="async" />
+            </span>
             <strong>{product.name}</strong>
-            <span className="vial-mass">{product.variants.length === 1 ? product.variants[0].massMg + " mg" : product.category}</span>
-            <div className="mountains" />
-            <em>LABORATORY RESEARCH ONLY</em>
+            {mass && <span className="vial-mass">{mass}</span>}
+            <div className="mountains" aria-hidden="true" />
+            <em>RESEARCH USE ONLY</em>
           </div>
         </div>
       </div>

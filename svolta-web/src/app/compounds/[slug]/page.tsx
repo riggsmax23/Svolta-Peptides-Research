@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { products, researchArticle, reports } from "@/lib/db";
 import { money, priceLabel, sizeLabel } from "@/lib/catalog";
 import { ProductGallery } from "@/components/product-gallery";
-import { ProductPurchase } from "@/components/cart-provider";
+import { ProductPurchase, VialSelectionProvider } from "@/components/cart-provider";
 import { ResearchOverview } from "@/components/references";
 import { Vial } from "@/components/vial";
 export const dynamicParams = false;
@@ -38,6 +38,7 @@ export default async function ProductPage({
         <a href="/">HOME</a> / <a href="/compounds/">COMPOUNDS</a> /{" "}
         {product.name.toUpperCase()}
       </div>
+      <VialSelectionProvider key={product.id} initialId={product.variants[0]?.id}>
       <div className="product-detail">
         <ProductGallery key={product.id} product={product} />
         <div className="product-information">
@@ -80,6 +81,7 @@ export default async function ProductPage({
           </a>
         </div>
       </div>
+      </VialSelectionProvider>
       <section className="scientific-details">
         <div>
           <span className="eyebrow">COMPOUND PROFILE / 01</span>

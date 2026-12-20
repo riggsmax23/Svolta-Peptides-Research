@@ -24,7 +24,7 @@ export function Header({
           aria-label="Svolta Peptides Research home"
           className="brand"
         >
-          <img src="/brand/wordmark.png" alt="Svolta Peptide Research" width={468} height={210} fetchPriority="high" decoding="async" />
+          <span className="brand-lockup"><img src="/brand/wordmark.png" alt="Svolta Peptide Research" width={468} height={210} fetchPriority="high" decoding="async" /></span>
         </a>
         <nav id="primary-navigation" className={open ? "nav expanded" : "nav"} aria-label="Primary">
           {navigation.map((n) => (
