@@ -53,7 +53,7 @@ export function AuthPanel({ initial = 'signin', owner = false, onDone, intro }: 
       await signIn(email, password); onDone?.();
     } catch (e) { setError(e instanceof Error ? e.message : 'Unable to create your account.'); } finally { setBusy(false); }
   }
-  if (config && !config.configured) return <div className="request-error" role="alert"><p>Accounts are not available yet. Please try again later.</p><a href={`mailto:${settings.supportEmail}`}>Contact Svolta ↗</a></div>;
+  if (config && !config.configured) return <div className="request-error" role="alert"><p>{owner ? 'Owner sign-in is not set up on this site yet.' : 'Online ordering and accounts are not open yet. To place an order or ask a question, email us.'}</p><a href={`mailto:${settings.supportEmail}`}>Contact Svolta ↗</a></div>;
   return <div className="auth-panel">
     {intro}
     {!owner && <div className="auth-tabs" role="tablist"><button type="button" role="tab" aria-selected={mode === 'signin'} className={mode === 'signin' ? 'active' : ''} onClick={() => { setMode('signin'); setError(''); }}>Sign in</button><button type="button" role="tab" aria-selected={mode === 'signup'} className={mode === 'signup' ? 'active' : ''} onClick={() => { setMode('signup'); setError(''); }}>Create account</button></div>}
