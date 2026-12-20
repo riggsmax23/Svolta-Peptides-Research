@@ -15,7 +15,7 @@ const pages: Record<
   contact: {
     label: "CONTACT / SUPPORT",
     title: "Start a conversation.",
-    text: "Business contact: herbert@svoltapeptideresearch.com. This email address has been supplied by the owner; delivery has not been verified. No external email is sent from this preview. Please do not submit sensitive information through this preview.",
+    text: "Business contact: maxwell@svoltapeptideresearch.com. Please do not send sensitive information by email.",
   },
   terms: {
     label: "POLICIES / TERMS", title: "Terms of use.",

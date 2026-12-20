@@ -58,9 +58,9 @@ Shipping shown in the cart comes from `shipping.flatRateCents` and optional `shi
 
 Review the customer's details and requested items, confirm availability and delivery eligibility, and enter final shipping and tax. Prepare an invoice preview. Copy the email, send it manually from the business mailbox, then record the manual send. The request remains unpaid. Actual payment verification and subsequent communication are manual; checkout cannot verify Venmo payment.
 
-## Email — deferred
+## Email addresses
 
-No sending provider has been connected. Keep `emailEnabled: false`. Sender: herbert@svoltapeptideresearch.com; Venmo: @Riggsmax23 / Max Riggs. A disabled optional Resend adapter is present for future work. To resume, verify the sending domain in the provider, store `RESEND_API_KEY` in hosting secrets, review the sender, and explicitly enable the setting. Never paste keys into chat or commit them. Local tests do not send email. Provider acceptance is not proof of delivery.
+All email is sent through Brevo (see Email above). Addresses live in `src/data/checkout.json`: `senderEmail` (the "from" address, must be verified in Brevo), `ownerCodeEmail` (where the owner sign-in code goes) and `supportEmail` (customer replies and the address shown in emails). The public contact address on the Contact page, footer and policies comes from the contact paragraph in `src/data/catalog.json`. Venmo: @Riggsmax23 / Max Riggs. Never paste keys into chat or commit them. Local tests do not send email. Brevo accepting an email is not proof of delivery.
 
 ## Local D1 preview
 
