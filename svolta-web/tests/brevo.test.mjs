@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync, readdirSync } from 'node:fs';
 import { orderStore } from '../src/server/store.mjs';
-import { brevoDeps, brevoSettings, textToHtml, orderConfirmationEmail, passwordResetEmail, siteSecret } from '../src/server/brevo.mjs';
+import { brevoDeps, brevoSettings, explainBrevoError, textToHtml, orderConfirmationEmail, passwordResetEmail, siteSecret } from '../src/server/brevo.mjs';
 import { requireBrevoWebhook, handleBrevoEvents, webhookUrl } from '../src/server/brevo-webhook.mjs';
 import { saveRequest, hash, getOwnedOrder } from '../src/server/checkout.mjs';
 import { prepareInvoice, sendInvoice } from '../src/server/invoice.mjs';
@@ -106,6 +106,15 @@ test('Brevo opt-outs flow back only with the right webhook password', async () =
   assert.equal(await handleBrevoEvents(store, withList, [{ event: 'unsubscribe', email: 'ADA@example.com', list_id: [7, 3] }]), 1);
   assert.equal(db.prepare('SELECT marketing_opt_in FROM customers').get().marketing_opt_in, 0);
   db.close();
+});
+
+test('Brevo errors are explained so the owner can act', () => {
+  assert.match(explainBrevoError(400, 'invalid_parameter', 'sender is invalid / inactive', 'max@example.com'), /refused the sender address \(max@example\.com\)/);
+  assert.match(explainBrevoError(401, 'unauthorized', 'We have detected you are using an unrecognised IP address [ip]. If you performed this action make sure to add the new IP address', null), /unrecognised IP/);
+  assert.match(explainBrevoError(401, 'unauthorized', 'Key not found', null), /refused the API key/);
+  assert.match(explainBrevoError(403, 'permission_denied', 'Unable to send email. Your SMTP account is not yet activated', null), /won’t send from this account yet/);
+  assert.match(explainBrevoError(403, 'permission_denied', 'Contact Brevo', null), /isn’t allowed/);
+  assert.match(explainBrevoError(400, 'invalid_parameter', 'something odd', null), /did not accept the request: something odd/);
 });
 
 test('settings, secrets and email text', () => {
