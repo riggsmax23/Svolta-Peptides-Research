@@ -44,18 +44,22 @@
       "title": "Weight & Metabolic",
       "products": [
         {
+          "id": "glp-3-rt",
+          "label": "Retatrutide"
+        },
+        {
           "id": "glp-2-tz",
           "label": "Tirzepatide"
         },
         {
-          "id": "glp-3-rt",
-          "label": "Retatrutide"
+          "id": "mots-c",
+          "label": "MOTS-c"
         }
       ]
     },
     {
       "id": "recovery-repair",
-      "title": "Recovery & repair",
+      "title": "Recovery & Repair",
       "products": [
         {
           "id": "bpc-157",
@@ -76,12 +80,18 @@
           "label": "GHK-Cu"
         },
         {
-          "id": "melanotan-1",
-          "label": "Melanotan-1"
-        },
-        {
           "id": "klow-stack",
           "label": "KLOW Stack"
+        }
+      ]
+    },
+    {
+      "id": "growth-research",
+      "title": "Growth Research",
+      "products": [
+        {
+          "id": "cjc-ipamorelin",
+          "label": "CJC-1295 + Ipamorelin"
         }
       ]
     }

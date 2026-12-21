@@ -1,5 +1,5 @@
 import type { ResearchArticle } from "@/lib/research";
-import type { Product } from "@/lib/catalog";
+import { sizeLabel, type Product } from "@/lib/catalog";
 import { CitationLinks, References } from "./references";
 export function ResearchArticleView({
   article,
@@ -51,7 +51,7 @@ export function ResearchArticleView({
           <div className="sidebar-product">
             <span className="eyebrow">CATALOG ENTRY</span>
             <b>{product.name}</b>
-            <p>{product.massMg} mg · Provisional</p>
+            <p>{sizeLabel(product)}</p>
             <a href={`/compounds/${product.id}/`}>View compound ↗</a>
           </div>
         </aside>

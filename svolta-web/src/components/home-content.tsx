@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { products, settings } from "@/lib/db";
 import { Collection } from "@/components/collection";
-import { Vial } from "@/components/vial";
 import { Fragment } from "react";
 import { WhyChoose } from "./why-choose";
 const promiseIcons: Record<string, typeof FileText> = {
@@ -40,6 +39,7 @@ export function HomeContent({ content }: { content: SiteContent }) {
             <a className="link-arrow" href="/research/">
               Our approach <ArrowRight size={17} />
             </a>
+            <a className="button" href="/coa/">View COAs <ArrowUpRight size={19}/></a>
           </div>
           <div className="hero-foot">
             <span>01 / THE RESEARCH COLLECTION</span>
@@ -47,23 +47,15 @@ export function HomeContent({ content }: { content: SiteContent }) {
           </div>
         </div>
         <div className="hero-art">
-          <div className="orbital orbital-one" />
-          <div className="orbital orbital-two" />
-          <span className="hero-art-label">CONSIDERED. FOCUSED. SVOLTA.</span>
-          <div className="hero-vial back">
-            <Vial product={p[2]} large />
-          </div>
-          <div className="hero-vial front">
-            <Vial product={p[1]} large />
-          </div>
-          <div className="specimen-note">
-            <i /> THE SVOLTA COLLECTION
-            <span>
-              Original design illustrations
-              <br />
-              Final product photography pending
-            </span>
-          </div>
+          <img
+            className="hero-photo"
+            src="/brand/home-hero.webp"
+            alt="Svolta BPC-157 and Retatrutide 10 mg research vials"
+            width={1320}
+            height={1200}
+            fetchPriority="high"
+            decoding="async"
+          />
         </div>
       </section>
     ),
@@ -132,7 +124,7 @@ export function HomeContent({ content }: { content: SiteContent }) {
               : "Documentation pending. No verified reports available yet."}
           </p>
         </div>
-        <a className="button outline" href="/coa-library/">
+        <a className="button outline" href="/coa/">
           View COA Library <ArrowUpRight size={18} />
         </a>
       </section>

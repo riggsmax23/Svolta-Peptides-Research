@@ -1,7 +1,9 @@
 'use client';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { ArrowUpRight, Check, Plus } from 'lucide-react';
-import type { CartItem, ShopProduct } from '@/lib/catalog';
+import { money, type CartItem, type ShopProduct, type VialOption } from '@/lib/catalog';
+import { StrengthReports } from './coa-directory';
+import type { CoaReport } from '@/lib/coa';
 const CART_KEY = 'svolta-request-cart-v1';
 const MAX_CART_QUANTITY = 20;
 type Cart = { items: CartItem[]; products: ShopProduct[]; ready: boolean; count: number; add: (id: string, quantity?: number) => void; setQuantity: (id: string, quantity: number) => void; clear: () => void };
@@ -38,11 +40,38 @@ export function useCart() {
   return cart;
 }
 
-export function ProductPurchase({ productId }: { productId: string; available?: boolean }) {
+const VialSelection = createContext<{ id: string | undefined; select: (id: string) => void } | null>(null);
+
+export function VialSelectionProvider({ initialId, options, children }: { initialId?: string; options?: { id: string; massMg: number }[]; children: React.ReactNode }) {
+  const [id, select] = useState(initialId);
+  useEffect(() => {
+    const mg = Number(new URLSearchParams(window.location.search).get('mg'));
+    const match = Number.isFinite(mg) && mg > 0 ? options?.find(option => option.massMg === mg) : undefined;
+    if (match) select(match.id);
+  }, [options]);
+  return <VialSelection.Provider value={{ id, select }}>{children}</VialSelection.Provider>;
+}
+
+export function useVialSelection() {
+  return useContext(VialSelection);
+}
+
+export function ProductPurchase({ name, options, reports }: { name: string; options: VialOption[]; reports?: CoaReport[] }) {
   const cart = useCart();
+  const [selectedId, setSelectedId] = useState(options[0]?.id);
+  const selection = useVialSelection();
+  const selected = options.find(option => option.id === (selection?.id ?? selectedId)) ?? options[0];
+  if (!selected) return null;
+  const productId = selected.id;
   const quantity = cart.items.find(item => item.productId === productId)?.quantity ?? 0;
   const atLimit = quantity >= MAX_CART_QUANTITY;
   return <div className="purchase-preview catalog-inquiry">
+    {options.length > 1 && <label className="vial-option">
+      Vial size
+      <select aria-label={`${name} vial size`} value={productId} onChange={event => (selection?.select ?? setSelectedId)(event.target.value)}>
+        {options.map(option => <option key={option.id} value={option.id}>{option.massMg} mg · {money(option.priceCents)}</option>)}
+      </select>
+    </label>}
     <button type="button" className="button full" disabled={!cart.ready || atLimit} data-cart-limit={atLimit} onClick={() => cart.add(productId)}>
       {!atLimit && <Plus size={17} aria-hidden="true" />}
       {!cart.ready ? 'Loading cart…' : atLimit ? 'Cart limit reached' : quantity ? 'Add another' : 'Add to request'}
@@ -52,5 +81,6 @@ export function ProductPurchase({ productId }: { productId: string; available?: 
       {quantity > 0 && <a href="/cart/">View cart <ArrowUpRight size={14} aria-hidden="true" /></a>}
     </div>
     <p>Availability and specifications are pending review. Request an invoice; no payment is collected here.</p>
+    {reports && <StrengthReports reports={reports} name={name} strength={selected.massMg}/> }
   </div>;
 }

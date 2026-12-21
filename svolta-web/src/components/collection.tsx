@@ -2,10 +2,9 @@
 import { useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Check, Search, SlidersHorizontal } from "lucide-react";
 import type { Product } from "@/lib/catalog";
-import { money } from "@/lib/catalog";
+import { money, priceLabel, startingPrice } from "@/lib/catalog";
 import { Vial } from "./vial";
 import { marketingContent } from "@/lib/marketing-content";
-import { ProductPurchase } from './cart-provider';
 export function Collection({
   products,
   featured = false,
@@ -43,11 +42,19 @@ export function Collection({
     );
     const byName = (a: Product, b: Product) =>
       a.name.localeCompare(b.name, "en", { numeric: true });
+    const byPrice = (a: Product, b: Product, direction: 1 | -1) => {
+      const first = startingPrice(a);
+      const second = startingPrice(b);
+      if (first === null || second === null) {
+        return Number(first === null) - Number(second === null) || byName(a, b);
+      }
+      return (first - second) * direction || byName(a, b);
+    };
     switch (sort) {
       case "Price: low to high":
-        return list.sort((a, b) => a.priceCents - b.priceCents || byName(a, b));
+        return list.sort((a, b) => byPrice(a, b, 1));
       case "Price: high to low":
-        return list.sort((a, b) => b.priceCents - a.priceCents || byName(a, b));
+        return list.sort((a, b) => byPrice(a, b, -1));
       case "Name: A–Z":
         return list.sort(byName);
       case "Name: Z–A":
@@ -155,32 +162,48 @@ export function Collection({
         {(featured ? filtered.slice(0, 4) : filtered).map((p, i) => (
           <article className="product-card" key={p.id}>
             <a
-              className="product-art"
+              className={`product-art${(p.cardImage || (p.imageFit === "cutout" && p.image)) ? " cutout-art" : ""}`}
               href={`/compounds/${p.id}/`}
               aria-label={`View ${p.name}`}
             >
-              <span className="product-index">
-                SV / {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="type-tag">
-                {p.category === "Research blend" ? "BLEND" : "COMPOUND"}
-              </span>
               <Vial product={p} />
               <span className="art-action">
                 <ArrowUpRight size={19} />
               </span>
             </a>
-            <div className="product-meta">
-              <a href={`/compounds/${p.id}/`}>{p.name}</a>
-              <span>{money(p.priceCents)}</span>
+            <div className="card-info">
+              <div className="card-info-top">
+                <div className="card-id">
+                  <a className="card-name" href={`/compounds/${p.id}/`}>{p.name}</a>
+                  <span className="card-type">{p.category}</span>
+                  <span className="card-chips">
+                    {p.variants.map((v) => (
+                      <a
+                        className="card-chip"
+                        key={v.id}
+                        href={`/compounds/${p.id}/?mg=${v.massMg}`}
+                        aria-label={`${p.name} ${v.massMg} mg, ${money(v.priceCents)}`}
+                      >
+                        {v.massMg} mg
+                      </a>
+                    ))}
+                  </span>
+                </div>
+                <a className="card-price" href={`/compounds/${p.id}/`} aria-label={`${p.name} pricing ${priceLabel(p)}`}>
+                  <small>{p.variants.length > 1 ? "Price range" : "Price"}</small>
+                  <strong>{priceLabel(p).replace(/[–-]/g, " – ")}</strong>
+                  <small>USD</small>
+                </a>
+              </div>
+              <div className="card-buttons">
+                <a className="card-btn solid" href={`/compounds/${p.id}/`} aria-label={`View details for ${p.name}`}>
+                  View details <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+                <a className="card-btn outline" href={`/compounds/${p.id}/`} aria-label={`Select options for ${p.name}`}>
+                  Select options
+                </a>
+              </div>
             </div>
-            <div className="product-sub">
-              <span>
-                {p.massMg} mg <i /> {p.category}
-              </span>
-              <span>View details ↗</span>
-            </div>
-            {!featured && <div className="collection-request"><ProductPurchase productId={p.id} /></div>}
           </article>
         ))}
       </div>

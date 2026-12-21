@@ -10,7 +10,7 @@ Page navigation uses standard `<a href>` links. The current Sites/Vinext product
 |---|---|
 | `src/data/checkout.json` | Sender and support email, Venmo handle/display name, email activation flag |
 | `src/data/site-content.json` | FAQ categories/answers, supplier testing/purity/service wording, Why Choose Us |
-| `src/data/catalog.json` | Catalog products, provisional prices in cents, research snapshot, page copy |
+| `src/data/catalog.json` | Catalog products, vial sizes and prices in cents, research snapshot, page copy |
 | `src/app/checkout.css` | Cart, checkout, confirmation, and owner workspace styling |
 | `src/app/globals.css` | Existing storefront style and color system |
 | `src/components/request-checkout.tsx` | Cart, checkout, post-completion next steps |
@@ -21,6 +21,10 @@ Page navigation uses standard `<a href>` links. The current Sites/Vinext product
 The FAQ's `shipping` category remains `enabled: false`. Add confirmed questions/answers and enable it when ready. Supplier-dependent claims remain provisional until supported by genuine supplier documents.
 
 The Compounds page's “What are you researching?” cards use `researchCategories` in `src/data/site-content.json`. Edit each category's title and product ID/label pairs there; IDs match `src/data/catalog.json`. Category selection resets the text/type filters and retains the selected sort. The homepage's featured selection does not display these controls.
+
+Each catalog product contains a `variants` list. A variant's `id` identifies a specific vial size in the cart and existing order records. Keep the same ID when changing a price, and use a new ID for a new size. An empty list displays “Pricing pending” and keeps the item out of the cart. The catalog uses a 30 mg cap except for GHK-Cu and KLOW Stack, whose vial sizes match Aurum's listings, and the owner's MOTS-c 40 mg option.
+
+Prices match Aurum Peptide Labs for matching strengths, with Value Research Labs and True Research Labs used where Aurum has no matching size. The benchmark uses displayed purchase prices before shipping, taxes or free vials, checked December 4, 2026. The comparisons are catalog pricing, and supplier specifications and availability are still pending. The owner subsequently replaced BPC-157 30 mg with 20 mg and set its price to $99.99. Retatrutide is listed at 10 mg, 20 mg and 30 mg; the 15 mg option was removed. MOTS-c is listed at 10 mg for $69.99 and 40 mg for $149.99. The 20 mg price is $109.99, the average of the 10 mg and 40 mg prices, as requested by the owner.
 
 ## Website policies, metadata and analytics
 
@@ -38,13 +42,25 @@ Edit sender and Venmo settings before creating new invoices. Prepared invoices s
 
 ## Owner workflow
 
-Open `/manage/orders`. Sites authorizes the configured `ORDER_OWNER_USER_ID` or `ORDER_OWNER_EMAIL` using its trusted sign-in headers; signing in alone does not authorize other visitors. Set the owner allowlist in Sites runtime environment settings before deployment. Vercel never trusts Sites identity headers. On Vercel or local preview, configure `ORDER_ADMIN_KEY` as a random secret of at least 32 characters. The workspace accepts it in memory and never stores it in browser storage. No default key exists.
+Open `/manage` by typing the address (it is not linked anywhere on the public site, is kept out of the sitemap and robots.txt, and every page under it is marked noindex) and sign in with the owner account. On Vercel, owner access comes from Supabase: an account whose `app_metadata.svolta_role` is `owner`, set with `supabase/make-owner.sql` in the Supabase SQL editor. Customers cannot set app_metadata, so a customer account never opens the dashboard. `/manage/customers` lists every customer with their orders, copy-email buttons, private notes and CSV downloads. `ORDER_ADMIN_KEY` is refused on Vercel. On Sites, the configured `ORDER_OWNER_USER_ID` or `ORDER_OWNER_EMAIL` is authorized from trusted Sites sign-in headers, which Vercel never trusts.
+
+Owner two-step sign-in (Vercel): after the password, `/manage` asks for a 6-digit code emailed through Brevo to `checkout.json → ownerCodeEmail` (or, if that is empty, the owner account's address). Five wrong tries lock owner sign-in for 60 minutes and email the owner; codes expire after 10 minutes and can be sent 3 times per 15 minutes. A correct code sets an httpOnly cookie tied to that Supabase sign-in for 12 hours (until "Sign out"). The rules are in `twoStepPolicy` in `src/server/owner-two-step.mjs`. Without `BREVO_API_KEY` the dashboard stays locked. The pass is signed with a key derived from `SUPABASE_SECRET_KEY` (or `OWNER_SESSION_SECRET` if set). Run `supabase/setup.sql` again after updating so the `owner_two_step` table exists.
+
+Email (Brevo, free plan): every Svolta email goes through Brevo with one Vercel setting, `BREVO_API_KEY`. Sent: order-request confirmations, invoices (Orders → Send invoice), password-reset links (made by Supabase, emailed by Brevo) and the owner sign-in code. Sender name/address and reply-to come from `src/data/checkout.json` (`senderName`, `senderEmail`, `supportEmail`); the sender must be verified in Brevo. Contacts: each signup, profile change and new order creates/updates the Brevo contact (first/last name); customers who opted in are added to `brevo.marketingListId`, and removed when they opt out. Orders go to Brevo eCommerce (`/v3/orders/status`; turn on the eCommerce app in Brevo). Unsubscribes in Brevo flow back through the webhook shown on Customers → Brevo email. Turn parts off with `emailEnabled`, `brevo.syncContacts`, `brevo.syncOrders`. A Brevo failure never blocks or undoes an order. No SMS.
+
+## Customer accounts
+
+Checkout requires an account when `src/data/checkout.json` → `accounts.requireAccountToCheckout` is true (browsing, cart and totals do not). Accounts are created only through `/api/account/signup`, which requires name, email (the username), phone and password, records terms acceptance (`accounts.termsVersion`) and the marketing choice with timestamps. The marketing box starts checked (`accounts.marketingDefaultChecked`); customers change it on `/account`. Each order updates the customer's latest name, phone and address, and stores its own address snapshot. Keep Supabase's public "Allow new users to sign up" off.
+
+Deferred until automatic email exists: `accounts.emailConfirmation` (confirm a new account's email) and `accounts.passwordResetEmails` (customer reset emails; until then customers are told to email support). The owner's "Forgot your password?" uses Supabase's built-in email, which only reaches members of the Supabase project.
+
+Shipping shown in the cart comes from `shipping.flatRateCents` and optional `shipping.freeOverCents` (cents). With no flat rate, shipping stays "On your invoice". The saved estimate pre-fills the invoice's shipping field.
 
 Review the customer's details and requested items, confirm availability and delivery eligibility, and enter final shipping and tax. Prepare an invoice preview. Copy the email, send it manually from the business mailbox, then record the manual send. The request remains unpaid. Actual payment verification and subsequent communication are manual; checkout cannot verify Venmo payment.
 
-## Email — deferred
+## Email addresses
 
-No sending provider has been connected. Keep `emailEnabled: false`. Sender: herbert@svoltapeptideresearch.com; Venmo: @Riggsmax23 / Max Riggs. A disabled optional Resend adapter is present for future work. To resume, verify the sending domain in the provider, store `RESEND_API_KEY` in hosting secrets, review the sender, and explicitly enable the setting. Never paste keys into chat or commit them. Local tests do not send email. Provider acceptance is not proof of delivery.
+All email is sent through Brevo (see Email above). Addresses live in `src/data/checkout.json`: `senderEmail` (the "from" address, must be verified in Brevo), `ownerCodeEmail` (where the owner sign-in code goes) and `supportEmail` (customer replies and the address shown in emails). The public contact address on the Contact page, footer and policies comes from the contact paragraph in `src/data/catalog.json`. Venmo: @Riggsmax23 / Max Riggs. Never paste keys into chat or commit them. Local tests do not send email. Brevo accepting an email is not proof of delivery.
 
 ## Local D1 preview
 
@@ -60,12 +76,12 @@ Local preview records are separate from hosted customer orders. Preserve applied
 ## Vercel portability
 
 1. Put the full source in your own repository; keep dependencies, generated builds, credentials, customer data, and the original Sites project identity out of a public repository. This GitHub export includes only the database-binding template in `.openai/hosting.json`.
-2. Create a persistent Turso/libSQL database in your account. Apply the committed SQL migrations in order with its supported SQL console/CLI before activating checkout. The same SQLite schema is used by both providers. This task does not create a paid account or database.
-3. Import the repository into Vercel. `vercel.json` selects Next.js and `npm run build:vercel`, output `.next`, Node 24+. Add `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, and a random `ORDER_ADMIN_KEY` through Vercel's environment settings. A new database starts with no customer records; migrating existing orders is a separate deliberate task.
-4. Configure access protection before releasing the site. Sites owner-private access does not transfer. Vercel/database resources are not connected by this source-only preparation.
-5. Ask Codex for changes in this source, run `npm run typecheck`, `npm test`, and the intended hosting build. Push the reviewed source to the branch Vercel watches. Preview branches can be used to review updates first.
+2. Database and sign-in: in the Vercel project's Storage tab, create a Supabase database and connect it. The integration adds `POSTGRES_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` and related variables; the site reads them at runtime. Use a separate Supabase project for Preview so test orders never mix with real ones. In each Supabase project run `supabase/setup.sql` in the SQL editor (safe to re-run; it enables row-level security with no public policies), turn off public sign-ups, create the owner user and run `supabase/make-owner.sql`. Set Authentication → URL Configuration → Site URL to the live domain so reset links return to the site. For Sites, the SQLite migrations in `drizzle/` keep the same schema.
+3. Import the repository into Vercel. `vercel.json` selects Next.js and `npm run build:vercel`, output `.next`, Node 24+. Never commit database keys; they live only in Vercel's environment settings. A new database starts with no customer records.
+4. Configure access protection before releasing the site. Sites owner-private access does not transfer.
+5. Run `npm run typecheck`, `npm test` (SQLite and an in-memory Postgres loaded with `supabase/setup.sql`), and the intended hosting build. Push the reviewed source to a preview branch first, then the branch Vercel deploys to production.
 
-The Turso adapter uses the documented SQL over HTTP endpoint with bound parameters. It never stores data on a Vercel instance's temporary disk. An absent database fails closed with a checkout error; it never fabricates a saved order.
+Order storage is chosen in order: Sites D1 binding, `POSTGRES_URL` (Supabase, TLS required, pooled connection), then Turso. Queries are parameterized. An absent database fails closed with a checkout error; it never fabricates a saved order. Free Supabase projects have no restorable backups: download customers and orders from `/manage/customers` regularly, or use Supabase Pro for daily backups.
 
 ## GitHub upload
 

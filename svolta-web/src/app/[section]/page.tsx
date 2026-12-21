@@ -15,7 +15,7 @@ const pages: Record<
   contact: {
     label: "CONTACT / SUPPORT",
     title: "Start a conversation.",
-    text: "Business contact: herbert@svoltapeptideresearch.com. This email address has been supplied by the owner; delivery has not been verified. No external email is sent from this preview. Please do not submit sensitive information through this preview.",
+    text: "Business contact: maxwell@svoltapeptideresearch.com. Please do not send sensitive information by email.",
   },
   terms: {
     label: "POLICIES / TERMS", title: "Terms of use.",
@@ -27,6 +27,7 @@ const pages: Record<
       {title:"Unpaid requests and invoices",body:"Completing checkout saves an unpaid request. It does not reserve stock, collect payment or confirm acceptance. Svolta reviews availability, delivery eligibility and final charges before preparing an itemized invoice. Review that invoice and ask about discrepancies before paying."},
       {title:"Separate payment",body:"Wait for the reviewed invoice. Payment is arranged separately through the business Venmo profile specified in that invoice. Verify the recipient and references. This website does not collect card or Venmo login details, and a request is not marked paid merely because it was submitted."},
       {title:"Shipping, changes and returns",body:"The Svolta Promise on the homepage describes what’s included with orders and the free replacement offer for late delivery. Confirm delivery eligibility and applicable return terms before paying an invoice. For a delivery issue, correction, or cancellation question, contact Svolta with your order reference."},
+      {title:"Accounts",body:"An account is required to submit an order request. Use your own email address and phone number, keep your password private, and contact Svolta if you think someone else has used your account. Svolta may close an account that is used to misuse the site."},
       {title:"Website use",body:"Provide accurate details for your own request. Do not misuse the site, submit automated spam, attempt unauthorized access or copy customer information. Contact Svolta if a page, price or record appears incorrect."},
       {title:"Privacy and policy updates",body:"The Privacy and Cookie policies explain the current data practices. Future supplier, service or purchasing changes must be reflected in the applicable information before relying on them. This page does not identify a governing jurisdiction or claim to replace applicable legal rights."},
     ],
@@ -36,6 +37,7 @@ const pages: Record<
     text:"Essential storage supports functions you request. Optional aggregate analytics remains off unless you allow it. You can change that choice using Cookie preferences in the footer.",
     sections:[
       {title:"Saved requests",body:"svolta_order_session is an HttpOnly, SameSite=Lax cookie, Secure on HTTPS, with a 30-day maximum age. It lets the same browser retrieve its own saved request. It is not a payment credential."},
+      {title:"Account sign-in",body:"svolta-auth is stored in local storage when you sign in. It holds your sign-in session so you stay signed in on this device, and is removed when you sign out."},
       {title:"Cart and research acknowledgment",body:"svolta-request-cart-v1 stores cart contents in local storage until you clear or complete the request, or clear browser storage. svolta-research-ack-v1 remembers the age/research acknowledgment for up to 30 days. These values do not verify identity or supplier eligibility."},
       {title:"Privacy choice and checkout retries",body:"svolta-privacy-choice-v1 stores your optional analytics choice for 180 days. svolta-pending-request-key is session storage used to prevent duplicate order requests; it is removed after a successful submission. Clearing browser storage removes these local values."},
       {title:"Optional measurement",body:"Choosing Allow analytics enables first-party aggregate counts. The feature sets no analytics cookies and assigns no visitor ID. Essential only prevents those requests. No form values, receipt references or customer records are included in measurement. A supported Global Privacy Control signal keeps it off."},
