@@ -4533,29 +4533,12 @@ a.card-chip:hover, a.card-chip:focus-visible { background: var(--navy); color: #
   .product-photo, .card-btn { transition: none; }
   .product-art:hover .product-photo { transform: none; }
 }
-.hero-art { container-type: size; }
-.hero-stage {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: max(100cqw, 110cqh);
-  aspect-ratio: 1320 / 1200;
-  transform: translate(-50%, -50%);
-}
-.hero-stage img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hero-vial-link {
-  position: absolute;
-  inset: 0;
-  display: block;
-  transition: translate 0.25s ease, scale 0.25s ease;
-  will-change: transform;
-}
-.hero-vial-link img { pointer-events: none; }
-.hero-bpc { animation: hero-bob 5s ease-in-out infinite; }
-.hero-reta { animation: hero-bob 6.2s ease-in-out infinite -2.4s; }
-.hero-vial-link:hover, .hero-vial-link:focus-visible { translate: 0 -1.4%; scale: 1.035; }
 @keyframes hero-bob {
-  0%, 100% { transform: translateY(0.5%); }
-  50% { transform: translateY(-1.1%); }
+  0%, 100% { transform: translateY(6px) scale(1.06); }
+  50% { transform: translateY(-8px) scale(1.06); }
 }
-@media (prefers-reduced-motion: reduce) { .hero-vial-link { animation: none; } .hero-vial-link:hover, .hero-vial-link:focus-visible { translate: none; scale: none; } }
+.hero-photo { animation: hero-bob 7s ease-in-out infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .hero-photo { animation: none; } }
+.hero-link { position: absolute; inset: 0; display: block; transition: translate .25s ease, scale .25s ease; }
+.hero-link:hover, .hero-link:focus-visible { translate: 0 -1.2%; scale: 1.035; }
+@media (prefers-reduced-motion: reduce) { .hero-link:hover, .hero-link:focus-visible { translate: none; scale: none; } }

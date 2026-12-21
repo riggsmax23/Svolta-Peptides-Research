@@ -47,15 +47,17 @@ export function HomeContent({ content }: { content: SiteContent }) {
           </div>
         </div>
         <div className="hero-art">
-          <div className="hero-stage">
-            <img className="hero-bg" src="/brand/hero-bg.webp" alt="" width={1320} height={1200} fetchPriority="high" decoding="async" />
-            <a className="hero-vial-link hero-bpc" href="/compounds/bpc-157/" aria-label="BPC-157, 10 mg research vial" style={{ clipPath: "polygon(32.7% 20.7%, 24.8% 21.4%, 16.1% 23.5%, 10.8% 25.2%, 10.0% 26.4%, 10.4% 30.0%, 11.9% 32.2%, 12.7% 36.1%, 13.3% 36.7%, 15.1% 37.2%, 15.8% 38.3%, 15.9% 41.2%, 14.0% 43.3%, 13.0% 45.5%, 13.3% 51.0%, 19.6% 84.4%, 20.1% 85.7%, 20.8% 86.5%, 22.6% 87.0%, 25.0% 87.0%, 30.4% 86.2%, 40.5% 83.4%, 41.1% 82.4%, 43.3% 71.5%, 43.5% 69.5%, 39.8% 49.1%, 37.1% 44.8%, 34.3% 38.7%, 33.3% 35.3%, 34.0% 24.1%, 33.9% 21.8%)" }}>
-              <img src="/brand/hero-bpc.webp" alt="Svolta BPC-157 10 mg research vial" width={1320} height={1200} decoding="async" />
-            </a>
-            <a className="hero-vial-link hero-reta" href="/compounds/glp-3-rt/" aria-label="Retatrutide, 10 mg research vial" style={{ clipPath: "polygon(57.2% 9.5%, 56.4% 9.8%, 55.4% 10.9%, 54.5% 14.8%, 54.5% 15.8%, 55.3% 17.2%, 55.2% 19.6%, 56.7% 22.0%, 56.7% 25.2%, 55.1% 27.3%, 50.8% 30.8%, 49.3% 35.1%, 43.7% 68.3%, 43.0% 70.1%, 40.7% 82.3%, 41.4% 83.3%, 44.5% 85.4%, 50.5% 87.5%, 61.7% 90.1%, 65.8% 90.7%, 69.6% 90.7%, 71.3% 90.1%, 72.0% 89.2%, 72.8% 87.4%, 80.5% 47.2%, 81.1% 40.3%, 79.8% 37.4%, 77.4% 34.8%, 77.3% 33.1%, 77.6% 31.5%, 78.6% 29.8%, 80.8% 29.2%, 81.5% 28.6%, 82.6% 23.6%, 84.4% 21.4%, 85.0% 16.4%, 84.5% 15.6%, 83.2% 14.9%, 74.7% 12.2%, 63.6% 10.1%)" }}>
-              <img src="/brand/hero-reta.webp" alt="Svolta Retatrutide 10 mg research vial" width={1320} height={1200} decoding="async" />
-            </a>
-          </div>
+          <a className="hero-link" href="/compounds/" aria-label="Explore the compound catalog">
+            <img
+              className="hero-photo"
+              src="/brand/home-hero.webp"
+              alt="Svolta BPC-157 and Retatrutide 10 mg research vials"
+              width={1320}
+              height={1200}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </a>
         </div>
       </section>
     ),
