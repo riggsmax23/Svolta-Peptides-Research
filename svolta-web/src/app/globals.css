@@ -4533,3 +4533,9 @@ a.card-chip:hover, a.card-chip:focus-visible { background: var(--navy); color: #
   .product-photo, .card-btn { transition: none; }
   .product-art:hover .product-photo { transform: none; }
 }
+@keyframes hero-bob {
+  0%, 100% { transform: translateY(6px) scale(1.06); }
+  50% { transform: translateY(-8px) scale(1.06); }
+}
+.hero-photo { animation: hero-bob 7s ease-in-out infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .hero-photo { animation: none; } }
