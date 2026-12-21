@@ -35,7 +35,8 @@
       "category": "Single compound",
       "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
       "available": false,
-      "image": "",
+      "image": "/brand/tirzepatide-lab.webp",
+      "cardImage": "/brand/tirzepatide-float.webp",
       "composition": [],
       "variants": [
         {
@@ -62,8 +63,8 @@
       "category": "Single compound",
       "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
       "available": false,
-      "image": "/brand/bpc-157-10mg.webp",
-      "imageFit": "cutout",
+      "image": "/brand/bpc-157-lab.webp",
+      "cardImage": "/brand/bpc-157-10mg.webp",
       "composition": [],
       "variants": [
         {
@@ -85,7 +86,8 @@
       "category": "Research blend",
       "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
       "available": false,
-      "image": "",
+      "image": "/brand/wolverine-lab.webp",
+      "cardImage": "/brand/wolverine-float.webp",
       "composition": [
         {
           "name": "BPC-157"
@@ -114,7 +116,8 @@
       "category": "Single compound",
       "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
       "available": false,
-      "image": "",
+      "image": "/brand/ghk-cu-lab.webp",
+      "cardImage": "/brand/ghk-cu-float.webp",
       "composition": [],
       "variants": [
         {
@@ -136,7 +139,8 @@
       "category": "Research blend",
       "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
       "available": false,
-      "image": "",
+      "image": "/brand/klow-lab.webp",
+      "cardImage": "/brand/klow-float.webp",
       "composition": [
         {
           "name": "GHK-Cu"
@@ -166,7 +170,8 @@
       "category": "Research blend",
       "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
       "available": false,
-      "image": "",
+      "image": "/brand/cjc-ipamorelin-lab.webp",
+      "cardImage": "/brand/cjc-ipamorelin-float.webp",
       "composition": [
         {
           "name": "CJC-1295 (No DAC)"
@@ -191,7 +196,8 @@
       "category": "Single compound",
       "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
       "available": false,
-      "image": "",
+      "image": "/brand/mots-c-lab.webp",
+      "cardImage": "/brand/mots-c-float.webp",
       "composition": [],
       "variants": [
         {

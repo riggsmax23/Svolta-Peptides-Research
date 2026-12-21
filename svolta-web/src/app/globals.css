@@ -4525,3 +4525,11 @@ address {
 .card-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 a.card-chip { text-decoration: none; font-weight: 600; transition: background 0.15s, color 0.15s, border-color 0.15s; }
 a.card-chip:hover, a.card-chip:focus-visible { background: var(--navy); color: #70dceb; border-color: var(--navy); }
+.product-photo { transition: transform 0.25s ease; }
+.product-art:hover .product-photo,
+.product-art:focus-visible .product-photo { transform: translateY(-8px) scale(1.03); }
+.product-art:focus-visible { outline: 3px solid #67cadb; outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) {
+  .product-photo, .card-btn { transition: none; }
+  .product-art:hover .product-photo { transform: none; }
+}
