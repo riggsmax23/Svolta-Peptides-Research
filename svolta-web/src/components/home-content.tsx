@@ -49,10 +49,10 @@ export function HomeContent({ content }: { content: SiteContent }) {
         <div className="hero-art">
           <div className="hero-stage">
             <img className="hero-bg" src="/brand/hero-bg.webp" alt="" width={1320} height={1200} fetchPriority="high" decoding="async" />
-            <a className="hero-vial-link hero-bpc" href="/compounds/bpc-157/" aria-label="BPC-157, 10 mg research vial" style={{ clipPath: "polygon(32.8% 20.8%, 21.9% 22.2%, 11.1% 25.4%, 10.2% 26.2%, 10.7% 30.4%, 12.0% 31.2%, 12.8% 35.8%, 13.8% 36.6%, 15.7% 36.8%, 16.3% 41.1%, 13.6% 44.7%, 13.2% 48.0%, 19.5% 82.8%, 20.4% 85.7%, 21.9% 86.7%, 26.0% 86.7%, 31.4% 85.8%, 41.6% 82.8%, 43.3% 75.5%, 42.5% 75.2%, 43.3% 69.8%, 39.6% 49.2%, 37.0% 45.2%, 33.0% 35.5%, 33.7% 22.1%)" }}>
+            <a className="hero-vial-link hero-bpc" href="/compounds/bpc-157/" aria-label="BPC-157, 10 mg research vial" style={{ clipPath: "polygon(10.7% 25.3%, 10.0% 26.2%, 10.0% 28.1%, 13.3% 51.2%, 18.3% 78.3%, 20.0% 85.6%, 21.6% 86.8%, 25.3% 87.0%, 32.6% 85.8%, 41.6% 83.1%, 43.3% 84.8%, 47.0% 86.2%, 48.3% 80.6%, 48.3% 77.5%, 48.9% 77.1%, 51.1% 64.8%, 51.1% 53.5%, 46.1% 53.6%, 43.5% 69.4%, 39.8% 48.8%, 33.6% 21.2%, 33.1% 20.7%, 30.0% 20.7%, 25.1% 21.3%, 14.8% 23.8%)" }}>
               <img src="/brand/hero-bpc.webp" alt="Svolta BPC-157 10 mg research vial" width={1320} height={1200} decoding="async" />
             </a>
-            <a className="hero-vial-link hero-reta" href="/compounds/glp-3-rt/" aria-label="Retatrutide, 10 mg research vial" style={{ clipPath: "polygon(57.0% 9.8%, 55.5% 11.2%, 54.7% 15.7%, 55.8% 16.3%, 55.3% 19.3%, 56.9% 21.6%, 56.9% 25.8%, 50.9% 30.8%, 49.5% 35.3%, 43.6% 69.8%, 44.5% 75.1%, 42.4% 75.2%, 40.7% 83.1%, 41.7% 82.8%, 44.6% 85.2%, 53.5% 88.1%, 64.7% 90.3%, 69.7% 90.4%, 71.1% 89.9%, 72.0% 88.9%, 72.8% 86.4%, 80.4% 46.8%, 80.8% 39.9%, 79.7% 37.7%, 77.2% 34.9%, 77.5% 30.5%, 77.9% 29.2%, 79.8% 29.2%, 81.3% 28.5%, 82.5% 22.5%, 84.2% 21.5%, 84.9% 16.8%, 84.2% 15.8%, 75.1% 12.6%, 64.8% 10.5%)" }}>
+            <a className="hero-vial-link hero-reta" href="/compounds/glp-3-rt/" aria-label="Retatrutide, 10 mg research vial" style={{ clipPath: "polygon(57.0% 9.5%, 55.2% 11.3%, 49.2% 35.2%, 40.5% 83.3%, 46.5% 86.2%, 55.4% 88.8%, 64.8% 90.6%, 69.9% 90.7%, 71.2% 90.2%, 72.1% 89.2%, 74.2% 81.3%, 80.5% 47.4%, 85.1% 16.4%, 84.4% 15.5%, 75.9% 12.5%, 64.4% 10.2%)" }}>
               <img src="/brand/hero-reta.webp" alt="Svolta Retatrutide 10 mg research vial" width={1320} height={1200} decoding="async" />
             </a>
           </div>
