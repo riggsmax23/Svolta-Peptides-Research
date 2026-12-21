@@ -217,6 +217,24 @@
         }
       ],
       "researchOverview": "MOTS-c is a 16-amino-acid mitochondrial-derived peptide. Its naturally occurring sequence is encoded within mitochondrial DNA rather than the nuclear genome, placing it among a small group of mitochondrial-derived peptides studied in laboratory research.\n\nThe synthetic research compound is supplied as a lyophilized powder in 10 mg, 20 mg, and 40 mg vials. Three supplied batch Certificates of Analysis are available in full, covering these strengths. Each includes an HPLC chromatogram, laboratory report number, and verification code for checking with the issuing laboratory. The reports state purity above 99% for the tested batches; they do not independently verify Svolta inventory.\n\nStore sealed and protected from light. For laboratory research use only. Not for human or veterinary use."
+    },
+    {
+      "id": "nad-plus",
+      "name": "NAD+",
+      "identity": "NAD+",
+      "category": "Single compound",
+      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
+      "available": false,
+      "image": "/brand/nad-plus-lab.webp",
+      "cardImage": "/brand/nad-plus-float.webp",
+      "composition": [],
+      "variants": [
+        {
+          "id": "nad-plus-500mg",
+          "massMg": 500,
+          "priceCents": 5999
+        }
+      ]
     }
   ],
   "settings": {
