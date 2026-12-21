@@ -47,15 +47,17 @@ export function HomeContent({ content }: { content: SiteContent }) {
           </div>
         </div>
         <div className="hero-art">
-          <img
-            className="hero-photo"
-            src="/brand/home-hero.webp"
-            alt="Svolta BPC-157 and Retatrutide 10 mg research vials"
-            width={1320}
-            height={1200}
-            fetchPriority="high"
-            decoding="async"
-          />
+          <a className="hero-link" href="/compounds/" aria-label="Explore the compound catalog">
+            <img
+              className="hero-photo"
+              src="/brand/home-hero.webp"
+              alt="Svolta BPC-157 and Retatrutide 10 mg research vials"
+              width={1320}
+              height={1200}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </a>
         </div>
       </section>
     ),

@@ -4539,3 +4539,6 @@ a.card-chip:hover, a.card-chip:focus-visible { background: var(--navy); color: #
 }
 .hero-photo { animation: hero-bob 7s ease-in-out infinite; will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .hero-photo { animation: none; } }
+.hero-link { position: absolute; inset: 0; display: block; transition: translate .25s ease, scale .25s ease; }
+.hero-link:hover, .hero-link:focus-visible { translate: 0 -1.2%; scale: 1.035; }
+@media (prefers-reduced-motion: reduce) { .hero-link:hover, .hero-link:focus-visible { translate: none; scale: none; } }
