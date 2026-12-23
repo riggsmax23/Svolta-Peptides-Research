@@ -1,6 +1,8 @@
 -- Gives one Supabase account access to the owner dashboard (/manage).
 -- 1. Create the account first: Authentication > Users > Add user > Create new user.
 -- 2. Replace you@example.com below with that account's email, then click Run.
+--    Run it once per owner account (maxwell@, herbert@, and the Gmail).
+-- The email must also be listed in svolta-web/src/server/owners.mjs.
 -- Only someone with access to your Supabase project can do this, so customers
 -- can never make themselves the owner.
 update auth.users
