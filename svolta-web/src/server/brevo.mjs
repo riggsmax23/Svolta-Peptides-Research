@@ -102,7 +102,7 @@ export const brevoDeps = {
 // For work that must never block or fail an order: Brevo trouble is logged
 // by kind only, never with customer details.
 export async function quietly(label, work) {
-  try { await work(); } catch (error) { console.error(`brevo ${label} failed`, error?.providerStatus ?? error?.message ?? 'error'); }
+  try { await work(); } catch (error) { console.error(`email ${label} failed`, error?.providerStatus ?? error?.message ?? 'error'); }
 }
 
 const usd = cents => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cents / 100);

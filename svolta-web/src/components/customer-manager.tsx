@@ -18,17 +18,17 @@ function CopyButton({ text, label, done = 'Copied' }: { text: string; label: str
   return <button type="button" className="button outline small" disabled={!text} onClick={async () => { try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { window.prompt('Copy:', text); } }}><Copy size={14} /> {copied ? done : label}</button>;
 }
 
-type BrevoStatus = { connected: boolean; emailEnabled: boolean; sender: string; listId: number | null; webhookUrl: string | null };
-// Brevo connection status and the address Brevo needs for opt-outs.
-function BrevoPanel({ auth }: { auth: OwnerAuth }) {
-  const [status, setStatus] = useState<BrevoStatus | null>(null);
-  useEffect(() => { void fetch('/api/manage/brevo', { headers: auth, cache: 'no-store' }).then(r => r.ok ? r.json() as Promise<BrevoStatus> : null).then(setStatus).catch(() => setStatus(null)); }, [auth.Authorization]); // eslint-disable-line react-hooks/exhaustive-deps
+type EmailStatus = { connected: boolean; missing: string[]; emailEnabled: boolean; sender: string; domain: string; brevoSync: boolean; listId: number | null; webhookUrl: string | null };
+// Email (Mailgun) status, plus Brevo syncing when it is turned on.
+function EmailPanel({ auth }: { auth: OwnerAuth }) {
+  const [status, setStatus] = useState<EmailStatus | null>(null);
+  useEffect(() => { void fetch('/api/manage/brevo', { headers: auth, cache: 'no-store' }).then(r => r.ok ? r.json() as Promise<EmailStatus> : null).then(setStatus).catch(() => setStatus(null)); }, [auth.Authorization]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!status) return null;
-  return <details className="brevo-panel"><summary>Brevo email {status.connected && status.emailEnabled ? '· connected' : '· not connected'}</summary>
+  return <details className="brevo-panel"><summary>Email (Mailgun) {status.connected && status.emailEnabled ? '· connected' : '· not connected'}</summary>
     <ul>
-      <li>{status.connected ? 'BREVO_API_KEY is set.' : 'Add BREVO_API_KEY in Vercel, then redeploy.'}</li>
-      <li>Emails are sent from <b>{status.sender}</b>. Verify it in Brevo → Senders, domains & dedicated IPs.</li>
-      <li>{status.listId ? `Customers who opt in are added to Brevo list #${status.listId}.` : 'No marketing list is set yet, so contacts are saved in Brevo without a list. Tell Claude the list ID to use.'}</li>
+      <li>{status.connected ? 'MAILGUN_API_KEY is set.' : `Missing: ${status.missing.join(', ')}. Add it, then redeploy.`}</li>
+      <li>Emails are sent from <b>{status.sender}</b> through the Mailgun domain <b>{status.domain || '(none)'}</b>. That domain must show as verified in Mailgun → Send → Domains.</li>
+      {status.brevoSync && <li>{status.listId ? `Customers who opt in are added to Brevo list #${status.listId}.` : 'Contacts are saved in Brevo without a list.'}</li>}
     </ul>
     {status.webhookUrl && <div><p>So that unsubscribes in Brevo update this list: in Brevo click Settings (bottom left) → Campaigns → Webhooks → Add a new webhook, paste this address, tick “Unsubscribed”, and Save. Keep the address private.</p><CopyButton text={status.webhookUrl} label="Copy webhook address" done="Copied" /></div>}
   </details>;
@@ -68,7 +68,7 @@ function Customers({ auth, onDenied }: { auth: OwnerAuth; onDenied: (message: st
   }
   return <>
     <div className="manage-heading"><div><h1>Customers.</h1><p>Everyone with an account, their details and every order. Updated automatically on each order.</p></div><button className="button outline" disabled={busy} onClick={() => void load()}><RefreshCw size={16} /> Refresh</button></div>
-    <BrevoPanel auth={auth} />
+    <EmailPanel auth={auth} />
     <div className="crm-tools">
       <label className="crm-search"><Search size={16} /><input type="search" placeholder="Search name, email or phone" value={query} onChange={e => setQuery(e.target.value)} aria-label="Search customers" /></label>
       <label className="check"><input type="checkbox" checked={marketingOnly} onChange={e => setMarketingOnly(e.target.checked)} /><span>Marketing opt-ins only</span></label>

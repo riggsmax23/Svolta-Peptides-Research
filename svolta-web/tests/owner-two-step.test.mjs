@@ -22,7 +22,7 @@ async function postgres() {
 }
 const engines = { sqlite: async () => sqlite(), postgres };
 
-const env = { BREVO_API_KEY: 'xkeysib-test', SUPABASE_SECRET_KEY: 'sb_secret_'.padEnd(48, 'x') };
+const env = { MAILGUN_API_KEY: 'mailgun-test-key', SUPABASE_SECRET_KEY: 'sb_secret_'.padEnd(48, 'x') };
 const site = JSON.parse(readFileSync(new URL('../src/data/checkout.json', import.meta.url)));
 const settings = { ...site, ownerCodeEmail: '' }; // codes go to the owner account's email
 const owner = { id: 'owner-1', email: 'max@example.com', app_metadata: { svolta_role: 'owner' }, user_metadata: {} };
@@ -71,7 +71,7 @@ for (const [name, open] of Object.entries(engines)) {
     for (let i = 1; i <= 4; i++) await assert.rejects(verifyTwoStepCode(store, env, settings, owner, token, '111111', T0, f.deps), new RegExp(`${5 - i} tr`));
     await assert.rejects(verifyTwoStepCode(store, env, settings, owner, token, '111111', T0, f.deps), e => e.status === 423);
     assert.match(f.emails.at(-1).subject, /locked/);
-    assert.equal((await twoStepStatus(store, env, owner, T0 + 1000)).locked, true);
+    assert.equal((await twoStepStatus(store, env, settings, owner, T0 + 1000)).locked, true);
     await assert.rejects(sendTwoStepCode(store, env, settings, owner, token, T0 + 30 * 60000, f.deps), e => e.status === 423 && /30 minutes/.test(e.message));
     await sendTwoStepCode(store, env, settings, owner, token, T0 + 61 * 60000, f.deps);
     assert.ok(await verifyTwoStepCode(store, env, settings, owner, token, f.code(), T0 + 61 * 60000, f.deps));
@@ -90,15 +90,16 @@ for (const [name, open] of Object.entries(engines)) {
   test(`${name}: without Brevo the dashboard stays locked instead of falling back to password only`, async () => {
     const { store, close } = await open(); const f = fakes();
     await assert.rejects(sendTwoStepCode(store, { SUPABASE_SECRET_KEY: env.SUPABASE_SECRET_KEY }, settings, owner, jwt('s'), T0, f.deps), e => e.status === 503);
-    assert.deepEqual((await twoStepStatus(store, { SUPABASE_SECRET_KEY: env.SUPABASE_SECRET_KEY }, owner, T0)).missing, ['BREVO_API_KEY']);
+    assert.deepEqual((await twoStepStatus(store, { SUPABASE_SECRET_KEY: env.SUPABASE_SECRET_KEY }, settings, owner, T0)).missing, ['MAILGUN_API_KEY']);
     assert.equal(f.emails.length, 0);
     close();
   });
 }
 
 test('two-step settings, sign-in ids and where it applies', () => {
-  assert.deepEqual(missingTwoStepSettings(env), []);
-  assert.deepEqual(missingTwoStepSettings({}), ['BREVO_API_KEY', 'SUPABASE_SECRET_KEY']);
+  assert.deepEqual(missingTwoStepSettings(env, settings), []);
+  assert.deepEqual(missingTwoStepSettings({}, settings), ['MAILGUN_API_KEY', 'SUPABASE_SECRET_KEY']);
+  assert.deepEqual(missingTwoStepSettings(env, { ...settings, mailgun: {} }), ['checkout.json mailgun.domain']);
   assert.equal(sessionIdOf(jwt('abc')), 'abc'); assert.equal(sessionIdOf('nonsense'), '');
   assert.equal(twoStepRequired({}), true); assert.equal(twoStepRequired({ DB: { prepare() {} } }), false);
   assert.match(passCookie('v'), /HttpOnly; Secure; SameSite=Strict/); assert.match(passCookie(''), /Max-Age=0/);

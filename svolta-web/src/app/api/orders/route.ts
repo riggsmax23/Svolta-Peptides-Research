@@ -4,7 +4,8 @@ import { signedInUser } from '@/server/auth.mjs';
 import { customerForUser, updateCustomerFromOrder } from '@/server/customers.mjs';
 import { orderEnvironment } from '@/server/environment.mjs';
 import { orderStore } from '@/server/store.mjs';
-import { brevoConfigured, brevoDeps, orderConfirmationEmail, quietly } from '@/server/brevo.mjs';
+import { orderConfirmationEmail, quietly } from '@/server/brevo.mjs';
+import { emailConfigured, emailDeps } from '@/server/email.mjs';
 import settings from '@/data/checkout.json';
 export const dynamic = 'force-dynamic';
 export async function POST(request: Request) {
@@ -31,14 +32,14 @@ export async function POST(request: Request) {
         if (customer) await updateCustomerFromOrder(store, customer.id, data.customer);
       },
     });
-    // Only a newly saved request (not a retry) is emailed and sent to Brevo.
-    // Brevo trouble never fails the order: it is already saved.
-    if (created && settings.emailEnabled && brevoConfigured(env)) {
+    // Only a newly saved request (not a retry) is emailed. Email trouble
+    // never fails the order: it is already saved.
+    if (created && settings.emailEnabled) {
       await Promise.all([
-        quietly('order confirmation', () => brevoDeps.sendEmail(env, settings, { to: order.customer.email, name: order.customer.fullName, ...orderConfirmationEmail(order, settings), tags: ['order-confirmation'] })),
+        emailConfigured(env, settings) && quietly('order confirmation', () => emailDeps.sendEmail(env, settings, { to: order.customer.email, name: order.customer.fullName, ...orderConfirmationEmail(order, settings), tags: ['order-confirmation'] })),
         quietly('order contact', async () => {
-          await brevoDeps.syncContact(env, settings, { email: order.customer.email, fullName: order.customer.fullName, marketingOptIn: Number(customer?.marketing_opt_in) === 1 });
-          await brevoDeps.syncOrder(env, settings, order);
+          await emailDeps.syncContact(env, settings, { email: order.customer.email, fullName: order.customer.fullName, marketingOptIn: Number(customer?.marketing_opt_in) === 1 });
+          await emailDeps.syncOrder(env, settings, order);
         }),
       ]);
     }

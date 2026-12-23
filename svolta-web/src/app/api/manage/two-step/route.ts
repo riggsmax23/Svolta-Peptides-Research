@@ -18,7 +18,7 @@ export async function GET(request: Request) {
     const { env, access, store } = await owner(request);
     if (!twoStepRequired(env) || access.method !== 'account' || !access.user) return privateJson({ required: false, passed: true });
     const passed = passValid(request, env, access.user, access.token);
-    return privateJson({ required: true, passed, ...(await twoStepStatus(store, env, access.user)) });
+    return privateJson({ required: true, passed, ...(await twoStepStatus(store, env, settings, access.user)) });
   } catch (error) { return errorResponse(error); }
 }
 export async function POST(request: Request) {

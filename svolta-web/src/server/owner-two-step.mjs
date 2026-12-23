@@ -1,13 +1,14 @@
 // Two-step sign-in for the owner dashboard.
 // After the owner signs in with their password, /manage asks for a six-digit
-// code emailed (through Brevo) to the owner account's address. Five wrong
+// code emailed (through Mailgun) to the owner account's address. Five wrong
 // tries lock owner sign-in for an hour and email the owner. A correct code
 // gives this browser an httpOnly cookie that is tied to that one Supabase
-// sign-in and expires after a set number of hours. If Brevo is not connected
+// sign-in and expires after a set number of hours. If email is not connected
 // the dashboard stays closed: it never falls back to password-only access.
 import { createHmac, randomInt, timingSafeEqual } from 'node:crypto';
 import { CheckoutError } from './checkout.mjs';
-import { brevoDeps, siteSecret } from './brevo.mjs';
+import { siteSecret } from './brevo.mjs';
+import { emailDeps, missingEmailSettings } from './email.mjs';
 
 export const twoStepPolicy = { codeMinutes: 10, maxWrongTries: 5, lockMinutes: 60, maxSends: 3, sendWindowMinutes: 15, passHours: 12 };
 export const PASS_COOKIE = 'svolta_owner_pass';
@@ -15,15 +16,15 @@ const minutes = n => n * 60000;
 const secret = env => siteSecret(env, 'owner-pass');
 
 // Lists the names of missing settings (never their values) for the owner page.
-export function missingTwoStepSettings(env) {
-  return [!env.BREVO_API_KEY && 'BREVO_API_KEY', !secret(env) && 'SUPABASE_SECRET_KEY'].filter(Boolean);
+export function missingTwoStepSettings(env, settings) {
+  return [...missingEmailSettings(env, settings), !secret(env) && 'SUPABASE_SECRET_KEY'].filter(Boolean);
 }
-export const twoStepConfigured = env => missingTwoStepSettings(env).length === 0;
+export const twoStepConfigured = (env, settings) => missingTwoStepSettings(env, settings).length === 0;
 // Sites authorizes the owner from trusted platform headers instead.
 export const twoStepRequired = env => !env.DB?.prepare;
 
-// Injectable for tests; production sends through Brevo.
-export const twoStepDeps = { sendEmail: (env, settings, email) => brevoDeps.sendEmail(env, settings, { ...email, tags: ['owner-sign-in'] }) };
+// Injectable for tests; production sends through Mailgun.
+export const twoStepDeps = { sendEmail: (env, settings, email) => emailDeps.sendEmail(env, settings, { ...email, tags: ['owner-sign-in'] }) };
 
 // The access token was already verified with Supabase; this only reads which
 // sign-in it belongs to, so a pass never outlives that sign-in.
@@ -74,14 +75,14 @@ function refuseIfLocked(row, now) {
   }
 }
 
-export async function twoStepStatus(store, env, user, now = Date.now()) {
+export async function twoStepStatus(store, env, settings, user, now = Date.now()) {
   const row = await loadRow(store, user.id);
   const locked = Boolean(row?.locked_until && row.locked_until > iso(now));
-  return { configured: twoStepConfigured(env), missing: missingTwoStepSettings(env), locked, codeSent: Boolean(row?.code_hash && row.expires_at > iso(now)) };
+  return { configured: twoStepConfigured(env, settings), missing: missingTwoStepSettings(env, settings), locked, codeSent: Boolean(row?.code_hash && row.expires_at > iso(now)) };
 }
 
 export async function sendTwoStepCode(store, env, settings, user, token, now = Date.now(), deps = twoStepDeps, policy = twoStepPolicy) {
-  if (!twoStepConfigured(env)) throw new CheckoutError(503, 'Email is not connected yet, so the dashboard stays locked.');
+  if (!twoStepConfigured(env, settings)) throw new CheckoutError(503, 'Email is not connected yet, so the dashboard stays locked.');
   const sid = sessionIdOf(token);
   if (!sid) throw new CheckoutError(401, 'Please sign in again.');
   refuseIfLocked(await loadRow(store, user.id), now);
@@ -102,7 +103,7 @@ export async function sendTwoStepCode(store, env, settings, user, token, now = D
 }
 
 export async function verifyTwoStepCode(store, env, settings, user, token, code, now = Date.now(), deps = twoStepDeps, policy = twoStepPolicy) {
-  if (!twoStepConfigured(env)) throw new CheckoutError(503, 'Email is not connected yet, so the dashboard stays locked.');
+  if (!twoStepConfigured(env, settings)) throw new CheckoutError(503, 'Email is not connected yet, so the dashboard stays locked.');
   const sid = sessionIdOf(token);
   if (!sid) throw new CheckoutError(401, 'Please sign in again.');
   const row = await loadRow(store, user.id);

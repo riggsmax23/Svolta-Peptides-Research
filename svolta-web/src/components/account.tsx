@@ -20,7 +20,7 @@ export async function loadAccount(): Promise<AccountData> {
 function ForgotPassword() {
   const { config } = useSession();
   const [open, setOpen] = useState(false); const [sent, setSent] = useState(false); const [error, setError] = useState(''); const [busy, setBusy] = useState(false);
-  // Reset emails are sent by Brevo (checkout.json → accounts.passwordResetEmails).
+  // Reset emails are sent by Mailgun (checkout.json → accounts.passwordResetEmails).
   if (!config?.passwordResetEmails) return <p className="request-fineprint">Forgot your password? Email <a href={`mailto:${settings.supportEmail}?subject=${encodeURIComponent('Password help')}`}>{settings.supportEmail}</a> and we’ll help you back in.</p>;
   if (!open) return <button type="button" className="text-button" onClick={() => setOpen(true)}>Forgot your password?</button>;
   return <form className="commerce-form auth-reset" onSubmit={async event => {

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { CheckoutError, publicOrder } from './checkout.mjs';
-import { brevoConfigured, brevoDeps, quietly } from './brevo.mjs';
+import { quietly } from './brevo.mjs';
+import { emailConfigured, emailDeps } from './email.mjs';
 
 const cents = z.number().int().min(0).max(10000000);
 const invoiceSchema = z.object({ shippingCents: cents, taxCents: cents, availabilityConfirmed: z.literal(true), chargesConfirmed: z.literal(true) }).strict();
@@ -37,13 +38,13 @@ export async function prepareInvoice(store, id, input, settings, now = Date.now(
   if (!updated.length) throw new CheckoutError(409, 'This invoice changed in another window. Reload it before continuing.');
   return publicOrder(updated[0]);
 }
-export async function sendInvoice(store, id, settings, env, fetcher = fetch, now = Date.now(), deps = brevoDeps) {
-  if (!settings.emailEnabled || !brevoConfigured(env)) throw new CheckoutError(503, 'Email sending is not connected. Copy the prepared invoice and send it from your business mailbox.');
+export async function sendInvoice(store, id, settings, env, fetcher = fetch, now = Date.now(), deps = emailDeps) {
+  if (!settings.emailEnabled || !emailConfigured(env, settings)) throw new CheckoutError(503, 'Email sending is not connected. Copy the prepared invoice and send it from your business mailbox.');
   const row = await orderRow(store, id);
   const order = publicOrder(row);
   if (!order.invoice) throw new CheckoutError(409, 'Prepare this invoice first.');
   if (['accepted', 'manual_sent'].includes(row.email_status)) return order;
-  if (!['prepared', 'failed'].includes(row.email_status)) throw new CheckoutError(409, 'Delivery is in progress or uncertain. Check Brevo → Transactional → Logs before sending again.');
+  if (!['prepared', 'failed'].includes(row.email_status)) throw new CheckoutError(409, 'Delivery is in progress or uncertain. Check Mailgun → Send → Logs before sending again.');
   const claimedAt = row.email_claimed_at ?? new Date(now).toISOString();
   const claimed = await store.query("UPDATE order_requests SET email_status = 'sending', email_claimed_at = ? WHERE id = ? AND invoice_json = ? AND email_status IN ('prepared', 'failed') RETURNING id", [claimedAt, id, row.invoice_json]);
   if (!claimed.length) throw new CheckoutError(409, 'Another send is already in progress. Reload this request.');
@@ -57,11 +58,11 @@ export async function sendInvoice(store, id, settings, env, fetcher = fetch, now
     const status = error?.providerStatus;
     const state = status >= 400 && status < 500 && ![408, 409].includes(status) ? 'failed' : 'unknown';
     await store.query('UPDATE order_requests SET email_status = ? WHERE id = ? AND email_status = ?', [state, id, 'sending']);
-    throw new CheckoutError(502, state === 'failed' ? 'Brevo rejected this invoice. Check that the sender address is verified in Brevo before retrying.' : 'Email delivery is uncertain. Check Brevo → Transactional → Logs before sending again.');
+    throw new CheckoutError(502, state === 'failed' ? `Mailgun rejected this invoice: ${error?.message ?? 'no reason given'} Fix that, then retry.` : 'Email delivery is uncertain. Check Mailgun → Send → Logs before sending again.');
   }
   if (!messageId) {
     await store.query("UPDATE order_requests SET email_status = 'unknown' WHERE id = ? AND email_status = 'sending'", [id]);
-    throw new CheckoutError(502, 'Email acceptance could not be confirmed. Check Brevo → Transactional → Logs before sending again.');
+    throw new CheckoutError(502, 'Email acceptance could not be confirmed. Check Mailgun → Send → Logs before sending again.');
   }
   await store.query("UPDATE order_requests SET email_status = 'accepted', email_provider_id = ?, status = 'awaiting_payment' WHERE id = ? AND email_status = 'sending'", [String(messageId), id]);
   const sent = publicOrder(await orderRow(store, id));

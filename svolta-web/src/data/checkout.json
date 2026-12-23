@@ -21,7 +21,11 @@
   },
   "brevo": {
     "marketingListId": null,
-    "syncContacts": true,
-    "syncOrders": true
+    "syncContacts": false,
+    "syncOrders": false
+  },
+  "mailgun": {
+    "domain": "mg.svoltapeptideresearch.com",
+    "region": "us"
   }
 }
