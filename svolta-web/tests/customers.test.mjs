@@ -162,7 +162,7 @@ test('signup requires a phone, terms, an 8+ character password and lowercases em
 test('owner access needs the owner role from Supabase; customers and forged tokens are refused', async () => {
   const jwt = 'aaa.bbb.ccc';
   const request = token => new Request('https://svolta.example/api/manage/orders', { headers: token ? { Authorization: `Bearer ${token}` } : {} });
-  const deps = role => ({ getUser: async (_env, token) => token === jwt ? user('u1', 'max@example.com', { app_metadata: role ? { svolta_role: role } : {} }) : null });
+  const deps = (role, email = 'maxwell@svoltapeptideresearch.com') => ({ getUser: async (_env, token) => token === jwt ? user('u1', email, { app_metadata: role ? { svolta_role: role } : {} }) : null });
   // Before the two-step codes, a correct owner password only reaches the code step.
   await assert.rejects(requireOwner(request(jwt), {}, deps('owner')), e => e.status === 403 && e.code === 'two_step_required');
   assert.equal((await requireOwner(request(jwt), {}, deps('owner'), { beforeTwoStep: true })).method, 'account');
@@ -170,6 +170,9 @@ test('owner access needs the owner role from Supabase; customers and forged toke
   await assert.rejects(requireOwner(request(jwt), {}, deps('customer')), e => e.status === 403);
   await assert.rejects(requireOwner(request('xxx.yyy.zzz'), {}, deps('owner')), e => e.status === 403);
   await assert.rejects(requireOwner(request(''), {}, deps('owner')), e => e.status === 403);
+  // Only the three listed owner emails can open the dashboard, whatever the role says.
+  for (const email of ['maxwell@svoltapeptideresearch.com', 'RiggsMax23@gmail.com', 'herbert@svoltapeptideresearch.com']) assert.equal((await requireOwner(request(jwt), {}, deps('owner', email), { beforeTwoStep: true })).method, 'account');
+  await assert.rejects(requireOwner(request(jwt), {}, deps('owner', 'someone@example.com'), { beforeTwoStep: true }), e => e.status === 403 && !e.code);
   // user_metadata is editable by the user, so it must never grant owner access.
   assert.equal(isOwnerUser(user('u', 'e@x.com', { user_metadata: { svolta_role: 'owner' } })), false);
   const key = 'a-secure-management-key-with-32-plus-characters';

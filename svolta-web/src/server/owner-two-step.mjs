@@ -34,8 +34,8 @@ export function sessionIdOf(token) {
 const sign = (key, value) => createHmac('sha256', key).update(value).digest('base64url');
 const sameText = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && timingSafeEqual(x, y); };
 const codeHash = (key, userId, sid, code) => sign(key, `code:${userId}:${sid}:${code}`);
-// Where the code goes: checkout.json → ownerCodeEmail, else the owner account's email.
-const codeEmail = (settings, user) => (typeof settings?.ownerCodeEmail === 'string' && settings.ownerCodeEmail.includes('@') ? settings.ownerCodeEmail : user.email);
+// The code always goes to the email of the account that is signing in.
+const codeEmail = (_settings, user) => user.email;
 const maskEmail = email => { const [name, domain] = email.split('@'); return `${name.slice(0, 2)}${'•'.repeat(Math.max(1, name.length - 2))}@${domain}`; };
 
 export function createPass(env, user, token, now = Date.now(), policy = twoStepPolicy) {

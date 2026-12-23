@@ -6,6 +6,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { CheckoutError, ownerAuthorized } from './checkout.mjs';
 import { passValid, twoStepRequired } from './owner-two-step.mjs';
+import { ownerEmails } from './owners.mjs';
 
 export function supabaseSettings(env) {
   return {
@@ -66,19 +67,21 @@ export async function signedInUser(request, env, deps = supabaseDeps) {
 }
 // The owner role lives in Supabase app_metadata, which only the database
 // owner can set (see supabase/make-owner.sql). Customers cannot give it to
-// themselves, even with an unconfirmed email address.
-export const isOwnerUser = user => user?.app_metadata?.svolta_role === 'owner';
+// themselves, even with an unconfirmed email address. The email must also be
+// on the list in owners.mjs.
+export const isOwnerUser = (user, allowed = ownerEmails) => user?.app_metadata?.svolta_role === 'owner'
+  && typeof user.email === 'string' && allowed.map(e => e.toLowerCase()).includes(user.email.toLowerCase());
 
 // On Vercel the owner needs the password AND the two-step codes (see
 // owner-two-step.mjs); the management key is refused there. `beforeTwoStep`
 // is only for the routes that send and check those codes.
-export async function requireOwner(request, env, deps = supabaseDeps, { beforeTwoStep = false, now = Date.now() } = {}) {
+export async function requireOwner(request, env, deps = supabaseDeps, { beforeTwoStep = false, now = Date.now(), allowed = ownerEmails } = {}) {
   const twoStep = twoStepRequired(env);
   if (!twoStep && ownerAuthorized(request, env)) return { method: 'key' };
   const user = await signedInUser(request, env, deps);
-  if (!user || !isOwnerUser(user)) throw new CheckoutError(403, 'Owner access required. Sign in with the owner account.');
+  if (!user || !isOwnerUser(user, allowed)) throw new CheckoutError(403, 'Owner access required. Sign in with the owner account.');
   if (twoStep && !beforeTwoStep && !passValid(request, env, user, bearerToken(request), now)) {
-    throw new CheckoutError(403, 'Enter your email and text codes to open the dashboard.', 'two_step_required');
+    throw new CheckoutError(403, 'Enter the code we emailed you to open the dashboard.', 'two_step_required');
   }
   return { method: 'account', user, token: bearerToken(request) };
 }
