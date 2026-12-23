@@ -20,12 +20,12 @@ function database(path = ':memory:', initialize = true) {
   return { db, binding, store: orderStore({ DB: binding }) };
 }
 function input(overrides = {}) {
-  return { idempotencyKey: randomUUID(), customer: { fullName: 'Research Test', email: 'test@example.invalid', address1: '100 Example Street', address2: '', city: 'Example City', region: 'UT', postalCode: '00000', country: 'United States' }, items: [{ productId: 'bpc-157', quantity: 2 }], ageConfirmed: true, researchConfirmed: true, invoiceConfirmed: true, website: '', ...overrides };
+  return { idempotencyKey: randomUUID(), customer: { fullName: 'Research Test', email: 'test@example.invalid', phone: '(801) 555-0100', address1: '100 Example Street', address2: '', city: 'Example City', region: 'UT', postalCode: '00000', country: 'United States' }, items: [{ productId: 'bpc-157', quantity: 2 }], ageConfirmed: true, researchConfirmed: true, invoiceConfirmed: true, termsConfirmed: true, website: '', ...overrides };
 }
 const owner = hash('test owner'); const ip = hash('test ip');
 test('server computes cents from catalog and rejects price tampering and invalid declarations', () => {
   assert.equal(normalizeRequest(input(), catalog).estimatedSubtotalCents, 9998);
-  for (const payload of [input({ items: [{ productId: 'bpc-157', quantity: 2, priceCents: 1 }] }), input({ ageConfirmed: false }), input({ researchConfirmed: false }), input({ invoiceConfirmed: false }), input({ website: 'spam' }), input({ items: [{ productId: 'unknown', quantity: 1 }] }), input({ items: [{ productId: 'bpc-157', quantity: 21 }] }), input({ items: [{ productId: 'bpc-157', quantity: 1.5 }] })]) assert.throws(() => normalizeRequest(payload, catalog), e => e.status === 400);
+  for (const payload of [input({ items: [{ productId: 'bpc-157', quantity: 2, priceCents: 1 }] }), input({ ageConfirmed: false }), input({ researchConfirmed: false }), input({ invoiceConfirmed: false }), input({ termsConfirmed: false }), input({ customer: { ...input().customer, phone: '' } }), input({ customer: { ...input().customer, phone: '12345' } }), input({ website: 'spam' }), input({ items: [{ productId: 'unknown', quantity: 1 }] }), input({ items: [{ productId: 'bpc-157', quantity: 21 }] }), input({ items: [{ productId: 'bpc-157', quantity: 1.5 }] })]) assert.throws(() => normalizeRequest(payload, catalog), e => e.status === 400);
   assert.throws(() => normalizeRequest(input({ items: [{ productId: 'bpc-157', quantity: 15 }, { productId: 'bpc-157', quantity: 15 }] }), catalog), e => e.status === 400);
 });
 test('catalog shows a price range, a single price, or pending pricing', () => {

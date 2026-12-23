@@ -2,10 +2,10 @@ import { pageMetadata } from '@/lib/site-content';
 import { ProductDocumentation } from "@/components/report-card";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { products, researchArticle } from "@/lib/db";
+import { products, researchArticle, reports } from "@/lib/db";
 import { money, priceLabel, sizeLabel } from "@/lib/catalog";
 import { ProductGallery } from "@/components/product-gallery";
-import { ProductPurchase } from "@/components/cart-provider";
+import { ProductPurchase, VialSelectionProvider } from "@/components/cart-provider";
 import { ResearchOverview } from "@/components/references";
 import { Vial } from "@/components/vial";
 export const dynamicParams = false;
@@ -38,6 +38,7 @@ export default async function ProductPage({
         <a href="/">HOME</a> / <a href="/compounds/">COMPOUNDS</a> /{" "}
         {product.name.toUpperCase()}
       </div>
+      <VialSelectionProvider key={product.id} initialId={product.variants[0]?.id} options={product.variants}>
       <div className="product-detail">
         <ProductGallery key={product.id} product={product} />
         <div className="product-information">
@@ -68,18 +69,19 @@ export default async function ProductPage({
             </dl>
           ) : <p className="detail-price">Pricing pending</p>}
           <p className="product-description">{product.description}</p>
-          <ProductPurchase key={product.id} name={product.name} options={product.variants} />
-          <ResearchOverview article={article} slug={slug} />
+          <ProductPurchase key={product.id} name={product.name} options={product.variants} reports={reports().filter(report => report.productId === product.id)} />
+          <ResearchOverview article={article} slug={slug} overview={product.researchOverview} />
           <div className="research-disclosure">
             FOR LABORATORY RESEARCH ONLY
             <br />
             <span>Not for human or veterinary use.</span>
           </div>
           <a href="#documentation" className="documentation-jump">
-            Batch documentation <span>Pending ↗</span>
+            Batch documentation <span>By strength ↗</span>
           </a>
         </div>
       </div>
+      </VialSelectionProvider>
       <section className="scientific-details">
         <div>
           <span className="eyebrow">COMPOUND PROFILE / 01</span>
@@ -98,7 +100,7 @@ export default async function ProductPage({
               Scientific overview <span>+</span>
             </summary>
             <p>
-              {article?.overview ||
+              {product.researchOverview || article?.overview ||
                 "Research content is in editorial draft. No scientific overview is published."}
             </p>
             {article && (

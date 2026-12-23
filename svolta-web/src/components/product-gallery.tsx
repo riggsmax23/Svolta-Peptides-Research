@@ -2,8 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Maximize2, X } from "lucide-react";
 import { Vial } from "./vial";
+import { useVialSelection } from "./cart-provider";
 import type { Product } from "@/lib/catalog";
 export function ProductGallery({ product }: { product: Product }) {
+  const selection = useVialSelection();
+  const strength = product.variants.find(option => option.id === selection?.id)?.massMg;
   const [view, setView] = useState(0);
   const [zoom, setZoom] = useState(false);
   const modal = useRef<HTMLDialogElement>(null);
@@ -26,14 +29,14 @@ export function ProductGallery({ product }: { product: Product }) {
       className={`detail-scene ${illustrated && view === 1 ? "label-view" : ""}`}
     >
       {illustrated ? (
-        <Vial product={product} large />
+        <Vial product={product} strength={strength} large />
       ) : (
         <img
-          className="detail-photo"
+          className={`detail-photo${product.imageFit === "cutout" && images[view]?.src === product.image ? " cutout" : ""}`}
           src={images[view]?.src || images[0].src}
           alt={images[view]?.alt || images[0].alt}
-          width={600}
-          height={800}
+          width={1200}
+          height={1200}
           decoding="async"
         />
       )}
@@ -41,7 +44,7 @@ export function ProductGallery({ product }: { product: Product }) {
   );
   return (
     <div className="product-gallery">
-      <div className="gallery-stage">
+      <div className={`gallery-stage${product.imageFit === "cutout" && product.image ? " cutout-stage" : ""}`}>
         <span className="stage-id">SV / {product.id.toUpperCase()}</span>
         {scene}
         <button

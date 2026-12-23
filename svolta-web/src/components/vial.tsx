@@ -2,27 +2,32 @@ import type { Product } from "@/lib/catalog";
 export function Vial({
   product,
   large = false,
+  strength = product.variants[0]?.massMg,
 }: {
   product: Product;
   large?: boolean;
+  strength?: number;
 }) {
-  if (product.image)
+  const mass = strength === undefined ? undefined : `${strength} mg${product.category === "Research blend" ? " total" : ""}`;
+  const photo = product.cardImage || product.image;
+  const cutout = Boolean(product.cardImage) || product.imageFit === "cutout";
+  if (photo)
     return (
       <img
-        className="product-photo"
-        src={product.image}
+        className={`product-photo${cutout ? " cutout" : ""}`}
+        src={photo}
         alt={`${product.name} supplied catalog image`}
         loading={large ? 'eager' : 'lazy'}
         decoding="async"
-        width={600}
-        height={800}
+        width={1200}
+        height={1200}
       />
     );
   return (
     <div
       className={`vial-scene ${large ? "large" : ""}`}
       role="img"
-      aria-label={`Illustrated ${product.name} vial. Design placeholder, not manufactured inventory.`}
+      aria-label={`Illustrated ${product.name}${mass ? `, ${mass}` : ""} vial. Design placeholder, not manufactured inventory.`}
     >
       <div className="vial-shadow" />
       <div className="vial">
@@ -30,15 +35,13 @@ export function Vial({
         <div className="neck" />
         <div className="glass">
           <div className="vial-label">
-            <b className="mini-brand">
-              SVOLT<span>Λ</span>
-            </b>
-            <small>PEPTIDE RESEARCH</small>
-            <div className="label-rule" />
+            <span className="brand-lockup" aria-hidden="true">
+              <img src="/brand/wordmark.png" alt="" width={468} height={210} decoding="async" />
+            </span>
             <strong>{product.name}</strong>
-            <span className="vial-mass">{product.variants.length === 1 ? product.variants[0].massMg + " mg" : product.category}</span>
-            <div className="mountains" />
-            <em>LABORATORY RESEARCH ONLY</em>
+            {mass && <span className="vial-mass">{mass}</span>}
+            <div className="mountains" aria-hidden="true" />
+            <em>RESEARCH USE ONLY</em>
           </div>
         </div>
       </div>

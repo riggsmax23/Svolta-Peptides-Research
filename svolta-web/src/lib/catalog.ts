@@ -19,6 +19,7 @@ export const productSchema = z.object({
     .max(60)
     .regex(/^[A-Za-z0-9][A-Za-z0-9 &()-]+$/),
   description: z.string().max(2000),
+  researchOverview: z.string().min(1).max(1000).optional(),
   available: z.boolean(),
   composition: z.array(
     z.object({
@@ -34,6 +35,12 @@ export const productSchema = z.object({
     .string()
     .regex(/^\/brand\/[a-zA-Z0-9/_-]+\.(png|jpg|webp)$/)
     .or(z.literal("")),
+  cardImage: z
+    .string()
+    .regex(/^\/brand\/[a-zA-Z0-9/_-]+\.(png|jpg|webp)$/)
+    .or(z.literal(""))
+    .default(""),
+  imageFit: z.enum(["photo", "cutout"]).default("photo"),
 });
 export type Product = z.infer<typeof productSchema>;
 export type VialOption = z.infer<typeof vialOptionSchema>;
@@ -63,6 +70,8 @@ export const seedProducts: SeedProduct[] = entries.map(
       "Provisional laboratory research catalog entry. Supplier specifications and supporting documentation are pending review. Not for human or veterinary use.",
     available: false,
     image: "",
+    cardImage: "",
+    imageFit: "photo" as const,
     gallery: [],
     composition:
       i === 5
@@ -134,8 +143,10 @@ export function shopVariants(products: Product[]): ShopProduct[] {
 }
 export type Order = {
   id: string; createdAt: string; status: string; emailStatus: string;
-  customer: { fullName: string; email: string; address1: string; address2: string; city: string; region: string; postalCode: string; country: string };
+  customer: { fullName: string; email: string; phone?: string; address1: string; address2: string; city: string; region: string; postalCode: string; country: string };
   items: { productId: string; name: string; massMg: number; quantity: number; unitPriceCents: number; availabilityConfirmed: boolean }[];
   estimatedSubtotalCents: number;
+  estimatedShippingCents: number | null;
+  customerId: string | null;
   invoice: null | { number: string; shippingCents: number; taxCents: number; totalCents: number; payment: { handle: string; recipientName: string }; senderEmail: string; supportEmail: string };
 };

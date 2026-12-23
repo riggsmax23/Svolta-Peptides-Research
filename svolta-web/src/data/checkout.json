@@ -1,10 +1,27 @@
 {
   "senderName": "Svolta Peptide Research",
-  "senderEmail": "herbert@svoltapeptideresearch.com",
-  "supportEmail": "herbert@svoltapeptideresearch.com",
+  "senderEmail": "maxwell@svoltapeptideresearch.com",
+  "ownerCodeEmail": "maxwell@svoltapeptideresearch.com",
+  "supportEmail": "maxwell@svoltapeptideresearch.com",
   "venmoHandle": "Riggsmax23",
   "venmoRecipientName": "Max Riggs",
-  "emailEnabled": false,
+  "emailEnabled": true,
   "requestNotice": "Submitting an order request does not collect payment or reserve stock. Availability and final charges are confirmed in your invoice.",
-  "invoiceNotice": "Please wait for your invoice before paying. Verify the amount, @Riggsmax23, and the displayed recipient name Max Riggs before sending a business purchase payment."
+  "invoiceNotice": "Please wait for your invoice before paying. Verify the amount, @Riggsmax23, and the displayed recipient name Max Riggs before sending a business purchase payment.",
+  "accounts": {
+    "requireAccountToCheckout": true,
+    "emailConfirmation": false,
+    "passwordResetEmails": true,
+    "marketingDefaultChecked": false,
+    "termsVersion": "2026-12-19"
+  },
+  "shipping": {
+    "flatRateCents": null,
+    "freeOverCents": null
+  },
+  "brevo": {
+    "marketingListId": null,
+    "syncContacts": true,
+    "syncOrders": true
+  }
 }

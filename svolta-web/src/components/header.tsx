@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Menu, X, ArrowUpRight, ShoppingBag } from "lucide-react";
+import { Menu, X, ArrowUpRight, ShoppingBag, UserRound } from "lucide-react";
 import { useCart } from './cart-provider';
 export function Header({
   announcement,
@@ -24,7 +24,7 @@ export function Header({
           aria-label="Svolta Peptides Research home"
           className="brand"
         >
-          <img src="/brand/wordmark.png" alt="Svolta Peptide Research" width={468} height={210} fetchPriority="high" decoding="async" />
+          <span className="brand-lockup"><img src="/brand/wordmark.png" alt="Svolta Peptide Research" width={468} height={210} fetchPriority="high" decoding="async" /></span>
         </a>
         <nav id="primary-navigation" className={open ? "nav expanded" : "nav"} aria-label="Primary">
           {navigation.map((n) => (
@@ -53,7 +53,7 @@ export function Header({
                 Research Library <ArrowUpRight size={14} />
               </a>
               <a
-                href="/coa-library/"
+                href="/coa/"
                 onClick={(event) => {
                   setOpen(false);
                   event.currentTarget
@@ -67,6 +67,7 @@ export function Header({
           </details>
         </nav>
         <div className="nav-tools">
+          <a href="/account/" className="header-account" aria-label="Your account"><UserRound size={19} /></a>
           <a href="/cart/" className="header-cart" aria-label={`Cart, ${count} items`}><ShoppingBag size={19} /><span className="cart-count">{count}</span></a>
           <a href="/contact/" className="header-contact">Get in touch <ArrowUpRight size={16} /></a>
           <button

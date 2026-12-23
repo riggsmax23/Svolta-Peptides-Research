@@ -2,6 +2,8 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { ArrowUpRight, Check, Plus } from 'lucide-react';
 import { money, type CartItem, type ShopProduct, type VialOption } from '@/lib/catalog';
+import { StrengthReports } from './coa-directory';
+import type { CoaReport } from '@/lib/coa';
 const CART_KEY = 'svolta-request-cart-v1';
 const MAX_CART_QUANTITY = 20;
 type Cart = { items: CartItem[]; products: ShopProduct[]; ready: boolean; count: number; add: (id: string, quantity?: number) => void; setQuantity: (id: string, quantity: number) => void; clear: () => void };
@@ -38,10 +40,27 @@ export function useCart() {
   return cart;
 }
 
-export function ProductPurchase({ name, options }: { name: string; options: VialOption[] }) {
+const VialSelection = createContext<{ id: string | undefined; select: (id: string) => void } | null>(null);
+
+export function VialSelectionProvider({ initialId, options, children }: { initialId?: string; options?: { id: string; massMg: number }[]; children: React.ReactNode }) {
+  const [id, select] = useState(initialId);
+  useEffect(() => {
+    const mg = Number(new URLSearchParams(window.location.search).get('mg'));
+    const match = Number.isFinite(mg) && mg > 0 ? options?.find(option => option.massMg === mg) : undefined;
+    if (match) select(match.id);
+  }, [options]);
+  return <VialSelection.Provider value={{ id, select }}>{children}</VialSelection.Provider>;
+}
+
+export function useVialSelection() {
+  return useContext(VialSelection);
+}
+
+export function ProductPurchase({ name, options, reports }: { name: string; options: VialOption[]; reports?: CoaReport[] }) {
   const cart = useCart();
   const [selectedId, setSelectedId] = useState(options[0]?.id);
-  const selected = options.find(option => option.id === selectedId) ?? options[0];
+  const selection = useVialSelection();
+  const selected = options.find(option => option.id === (selection?.id ?? selectedId)) ?? options[0];
   if (!selected) return null;
   const productId = selected.id;
   const quantity = cart.items.find(item => item.productId === productId)?.quantity ?? 0;
@@ -49,7 +68,7 @@ export function ProductPurchase({ name, options }: { name: string; options: Vial
   return <div className="purchase-preview catalog-inquiry">
     {options.length > 1 && <label className="vial-option">
       Vial size
-      <select aria-label={`${name} vial size`} value={productId} onChange={event => setSelectedId(event.target.value)}>
+      <select aria-label={`${name} vial size`} value={productId} onChange={event => (selection?.select ?? setSelectedId)(event.target.value)}>
         {options.map(option => <option key={option.id} value={option.id}>{option.massMg} mg · {money(option.priceCents)}</option>)}
       </select>
     </label>}
@@ -62,5 +81,6 @@ export function ProductPurchase({ name, options }: { name: string; options: Vial
       {quantity > 0 && <a href="/cart/">View cart <ArrowUpRight size={14} aria-hidden="true" /></a>}
     </div>
     <p>Availability and specifications are pending review. Request an invoice; no payment is collected here.</p>
+    {reports && <StrengthReports reports={reports} name={name} strength={selected.massMg}/> }
   </div>;
 }

@@ -11,5 +11,5 @@ export const researchArticle = (id: string) => {
   return article ? { article } : null;
 };
 
-// Original application has no published reports. Never synthesize COAs.
-export const reports = (): never[] => [];
+// Supplied report metadata; authenticity and inventory applicability are not independently verified.
+export const reports = () => snapshot.reports.map(({pdf: _pdf, preview: _preview, sourceFilename: _source, ...report}) => report);
