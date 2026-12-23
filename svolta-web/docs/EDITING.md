@@ -50,7 +50,7 @@ Email (Brevo, free plan): every Svolta email goes through Brevo with one Vercel 
 
 ## Customer accounts
 
-Checkout requires an account when `src/data/checkout.json` → `accounts.requireAccountToCheckout` is true (browsing, cart and totals do not). Accounts are created only through `/api/account/signup`, which requires name, email (the username), phone and password, records terms acceptance (`accounts.termsVersion`) and the marketing choice with timestamps. The marketing box starts checked (`accounts.marketingDefaultChecked`); customers change it on `/account`. Each order updates the customer's latest name, phone and address, and stores its own address snapshot. Keep Supabase's public "Allow new users to sign up" off.
+Checkout requires an account when `src/data/checkout.json` → `accounts.requireAccountToCheckout` is true (browsing, cart and totals do not). Accounts are created only through `/api/account/signup`, which requires name, email (the username), phone and password, records terms acceptance (`accounts.termsVersion`) and the marketing choice with timestamps. The marketing box starts unchecked (`accounts.marketingDefaultChecked` is false; customers must tick it themselves); customers change it on `/account`. Each order updates the customer's latest name, phone and address, and stores its own address snapshot. Keep Supabase's public "Allow new users to sign up" off.
 
 Deferred until automatic email exists: `accounts.emailConfirmation` (confirm a new account's email) and `accounts.passwordResetEmails` (customer reset emails; until then customers are told to email support). The owner's "Forgot your password?" uses Supabase's built-in email, which only reaches members of the Supabase project.
 
