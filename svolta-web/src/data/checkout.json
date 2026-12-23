@@ -12,7 +12,7 @@
     "requireAccountToCheckout": true,
     "emailConfirmation": false,
     "passwordResetEmails": true,
-    "marketingDefaultChecked": true,
+    "marketingDefaultChecked": false,
     "termsVersion": "2026-12-19"
   },
   "shipping": {

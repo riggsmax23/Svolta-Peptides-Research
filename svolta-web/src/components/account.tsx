@@ -69,7 +69,7 @@ export function AuthPanel({ initial = 'signin', owner = false, onDone, intro }: 
       <label>Password<small>At least 8 characters.</small><input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={72} required /></label>
       <label>Confirm password<input name="confirm" type="password" autoComplete="new-password" minLength={8} maxLength={72} required /></label>
       <label className="check"><input type="checkbox" name="terms" required /><span>I am 21 or older and I agree to the <a href="/terms/" target="_blank">Terms of use</a> and <a href="/privacy/" target="_blank">Privacy policy</a>.</span></label>
-      <label className="check"><input type="checkbox" name="marketing" defaultChecked={config?.marketingDefaultChecked ?? true} /><span>Email me about new compounds, restocks and offers. You can unsubscribe any time in your account.</span></label>
+      <label className="check"><input type="checkbox" name="marketing" defaultChecked={config?.marketingDefaultChecked ?? false} /><span>Email me about new compounds, restocks and offers. You can unsubscribe any time in your account.</span></label>
       <div className="request-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <button className="button full">{busy ? 'Creating your account…' : 'Create account'}<ArrowRight size={17} /></button>
     </fieldset></form>}
