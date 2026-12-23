@@ -38,7 +38,7 @@ function TwoStep({ auth, status, onPassed, onRefresh }: { auth: OwnerAuth; statu
   }
   const digits = (value: string) => value.replace(/\D/g, '').slice(0, 6);
   if (status.configured === false) return <div className="manager-auth"><h1>Two-step sign-in isn’t set up yet.</h1>
-    <p>The dashboard stays locked until Brevo email is connected, because the sign-in code is sent by email. These settings are missing in Vercel:</p>
+    <p>The dashboard stays locked until Mailgun email is connected, because the sign-in code is sent by email. These settings are missing:</p>
     <ul className="two-step-missing">{status.missing?.map(name => <li key={name}><code>{name}</code></li>)}</ul></div>;
   if (status.locked) return <div className="manager-auth"><h1>Owner sign-in is locked.</h1>
     <div className="request-error" role="alert"><p>Too many wrong codes were entered, so owner sign-in is locked for up to an hour. We emailed you about it. If that wasn’t you, reset your password with “Forgot your password?”.</p></div>
@@ -57,7 +57,7 @@ function TwoStep({ auth, status, onPassed, onRefresh }: { auth: OwnerAuth; statu
   </div>;
 }
 
-export function OwnerGate({ active, children }: { active: 'orders' | 'customers'; children: (auth: OwnerAuth, onDenied: (message: string) => void) => React.ReactNode }) {
+export function OwnerGate({ active, children }: { active: 'orders' | 'customers' | 'email'; children: (auth: OwnerAuth, onDenied: (message: string) => void) => React.ReactNode }) {
   const { session, ready, error: sessionError } = useSession();
   const [denied, setDenied] = useState('');
   const [status, setStatus] = useState<Status | null>(null);
@@ -75,7 +75,7 @@ export function OwnerGate({ active, children }: { active: 'orders' | 'customers'
   const leave = () => { setDenied(''); setStatus(null); void signOutEverywhere(); };
   const open = Boolean(session && status?.passed && !denied);
   return <div className="request-page order-management">
-    <div className="owner-bar"><span className="eyebrow">PRIVATE / OWNER DASHBOARD</span>{session && <nav aria-label="Owner dashboard">{open && <><a href="/manage/orders/" aria-current={active === 'orders' ? 'page' : undefined}>Orders</a><a href="/manage/customers/" aria-current={active === 'customers' ? 'page' : undefined}>Customers</a></>}<button className="text-button" onClick={leave}><LogOut size={14} /> Sign out</button></nav>}</div>
+    <div className="owner-bar"><span className="eyebrow">PRIVATE / OWNER DASHBOARD</span>{session && <nav aria-label="Owner dashboard">{open && <><a href="/manage/orders/" aria-current={active === 'orders' ? 'page' : undefined}>Orders</a><a href="/manage/customers/" aria-current={active === 'customers' ? 'page' : undefined}>Customers</a><a href="/manage/email/" aria-current={active === 'email' ? 'page' : undefined}>Email log</a></>}<button className="text-button" onClick={leave}><LogOut size={14} /> Sign out</button></nav>}</div>
     {!ready ? <p role="status">Loading…</p> : sessionError ? <p className="request-error" role="alert">{sessionError}</p> : !session ? <div className="manager-auth">
       <h1>Owner sign in.</h1><p>Sign in with your owner email and password. Next, you’ll confirm with a code sent to your email.</p>
       <AuthPanel owner />

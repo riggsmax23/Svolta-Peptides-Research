@@ -5,12 +5,13 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { orderStore } from '../src/server/store.mjs';
 import { brevoDeps, brevoSettings, explainBrevoError, textToHtml, orderConfirmationEmail, passwordResetEmail, siteSecret } from '../src/server/brevo.mjs';
 import { requireBrevoWebhook, handleBrevoEvents, webhookUrl } from '../src/server/brevo-webhook.mjs';
-import { saveRequest, hash, getOwnedOrder } from '../src/server/checkout.mjs';
-import { prepareInvoice, sendInvoice } from '../src/server/invoice.mjs';
+import { saveRequest, hash } from '../src/server/checkout.mjs';
 import { saveAccountCustomer } from '../src/server/customers.mjs';
 import { productSchema, shopVariants } from '../src/lib/catalog.ts';
 
-const settings = JSON.parse(readFileSync(new URL('../src/data/checkout.json', import.meta.url)));
+const site = JSON.parse(readFileSync(new URL('../src/data/checkout.json', import.meta.url)));
+// Brevo syncing is off on the live site; these tests turn it on.
+const settings = { ...site, brevo: { ...site.brevo, syncContacts: true, syncOrders: true } };
 const withList = { ...settings, brevo: { ...settings.brevo, marketingListId: 7 } };
 const catalog = shopVariants(JSON.parse(readFileSync(new URL('../src/data/catalog.json', import.meta.url))).products.map(p => productSchema.parse(p)));
 const env = { BREVO_API_KEY: 'xkeysib-test', SUPABASE_SECRET_KEY: 'sb_secret_'.padEnd(48, 'x') };
@@ -56,7 +57,7 @@ test('contacts: opted-in customers join the marketing list, opted-out ones leave
   assert.equal(noList.calls.length, 1); assert.equal(noList.calls[0].body.listIds, undefined);
 });
 
-test('orders go to Brevo eCommerce, and the invoice is emailed through Brevo once', async () => {
+test('orders go to Brevo eCommerce', async () => {
   const { db, store } = sqlite(); const owner = hash('o');
   const order = await saveRequest(store, input(), catalog, owner, hash('ip'));
   const b = fakeBrevo();
@@ -69,25 +70,7 @@ test('orders go to Brevo eCommerce, and the invoice is emailed through Brevo onc
   const confirmation = orderConfirmationEmail(order, settings);
   assert.match(confirmation.subject, new RegExp(order.id)); assert.match(confirmation.text, /No payment has been collected/); assert.match(confirmation.text, /Shipping: on your invoice/);
 
-  await prepareInvoice(store, order.id, { shippingCents: 500, taxCents: 0, availabilityConfirmed: true, chargesConfirmed: true }, settings);
-  const send = fakeBrevo(url => url.endsWith('/smtp/email') ? { status: 201, body: { messageId: '<inv@brevo>' } } : { status: 204 });
-  const sent = await sendInvoice(store, order.id, settings, env, send.fetcher);
-  assert.equal(sent.emailStatus, 'accepted'); assert.equal(sent.status, 'awaiting_payment');
-  assert.match(send.calls[0].body.subject, /invoice/); assert.equal(send.calls[1].body.status, 'awaiting_payment'); assert.equal(send.calls[1].body.amount, sent.invoice.totalCents / 100);
-  await sendInvoice(store, order.id, settings, env, send.fetcher);
-  assert.equal(send.calls.filter(c => c.url.endsWith('/smtp/email')).length, 1, 'never emailed twice');
   db.close();
-});
-
-test('an invoice send that may have gone through is never retried; a definite rejection can be', async () => {
-  for (const [answer, state] of [[{ status: 500 }, 'unknown'], [{ status: 400, body: { code: 'invalid_parameter' } }, 'failed']]) {
-    const { db, store } = sqlite(); const owner = hash('o');
-    const order = await saveRequest(store, input(), catalog, owner, hash('ip'));
-    await prepareInvoice(store, order.id, { shippingCents: 0, taxCents: 0, availabilityConfirmed: true, chargesConfirmed: true }, settings);
-    await assert.rejects(sendInvoice(store, order.id, settings, env, fakeBrevo(() => answer).fetcher), e => e.status === 502);
-    assert.equal((await getOwnedOrder(store, order.id, owner)).emailStatus, state);
-    db.close();
-  }
 });
 
 test('Brevo opt-outs flow back only with the right webhook password', async () => {

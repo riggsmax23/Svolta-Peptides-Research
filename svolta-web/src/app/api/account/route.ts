@@ -3,7 +3,8 @@ import { requireCustomer, isOwnerUser } from '@/server/auth.mjs';
 import { customerForUser, publicCustomer, updateProfile } from '@/server/customers.mjs';
 import { orderEnvironment } from '@/server/environment.mjs';
 import { orderStore } from '@/server/store.mjs';
-import { brevoConfigured, brevoDeps, quietly } from '@/server/brevo.mjs';
+import { quietly } from '@/server/brevo.mjs';
+import { emailDeps } from '@/server/email.mjs';
 import settings from '@/data/checkout.json';
 export const dynamic = 'force-dynamic';
 export async function GET(request: Request) {
@@ -24,7 +25,7 @@ export async function PATCH(request: Request) {
     const store = orderStore(env);
     const customer = await customerForUser(store, user);
     const updated = await updateProfile(store, customer.id, await readJson(request));
-    if (settings.emailEnabled && brevoConfigured(env)) await quietly('profile contact', () => brevoDeps.syncContact(env, settings, { email: updated.email, fullName: updated.full_name, marketingOptIn: Number(updated.marketing_opt_in) === 1 }));
+    if (settings.emailEnabled) await quietly('profile contact', () => emailDeps.syncContact(env, settings, { email: updated.email, fullName: updated.full_name, marketingOptIn: Number(updated.marketing_opt_in) === 1 }));
     return privateJson({ profile: publicCustomer(updated) });
   } catch (error) { return errorResponse(error); }
 }
