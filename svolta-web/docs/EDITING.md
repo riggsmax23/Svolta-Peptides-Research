@@ -18,7 +18,7 @@ Page navigation uses standard `<a href>` links. The current Sites/Vinext product
 | `src/server/` | Durable storage, validation, ownership, invoice calculation |
 | `public/brand/` | Brand and product assets |
 
-FAQ ordering, shipping and return answers come from the owner (free shipping over $150, orders ship the day payment is confirmed, returns reported within 7 days of delivery). Update the Terms page in `src/app/[section]/page.tsx` when they change. Keep other supplier-dependent claims supported by genuine supplier documents.
+FAQ ordering, shipping and return answers come from the owner (free shipping over $150, orders paid by 2 PM ET Monday to Saturday ship the same day, returns reported within 7 days of delivery). Update the Terms page in `src/app/[section]/page.tsx` when they change. Keep other supplier-dependent claims supported by genuine supplier documents.
 
 The Compounds page's filter buttons use `researchCategories` in `src/data/site-content.json`. Edit each category's title and product ID/label pairs there; IDs match `src/data/catalog.json`. The homepage's featured selection does not display these controls.
 

@@ -34,7 +34,7 @@
   "researchCategories": [
     {
       "id": "weight-metabolic",
-      "title": "Weight & Metabolic",
+      "title": "Weight & Metabolic Research",
       "products": [
         {
           "id": "glp-3-rt",
@@ -47,12 +47,16 @@
         {
           "id": "mots-c",
           "label": "MOTS-c"
+        },
+        {
+          "id": "cjc-ipamorelin",
+          "label": "CJC-1295 + Ipamorelin"
         }
       ]
     },
     {
       "id": "recovery-repair",
-      "title": "Recovery & Repair",
+      "title": "Recovery & Repair Research",
       "products": [
         {
           "id": "bpc-157",
@@ -66,7 +70,7 @@
     },
     {
       "id": "cosmetic",
-      "title": "Cosmetic",
+      "title": "Cosmetic Research",
       "products": [
         {
           "id": "ghk-cu",
@@ -85,6 +89,20 @@
         {
           "id": "cjc-ipamorelin",
           "label": "CJC-1295 + Ipamorelin"
+        }
+      ]
+    },
+    {
+      "id": "cellular-energy",
+      "title": "Cellular Energy Research",
+      "products": [
+        {
+          "id": "mots-c",
+          "label": "MOTS-c"
+        },
+        {
+          "id": "nad-plus",
+          "label": "NAD+"
         }
       ]
     }
@@ -184,7 +202,7 @@
           {
             "id": "shipping-time",
             "question": "When will my order ship?",
-            "answer": "Orders ship the same day payment is confirmed."
+            "answer": "Orders with payment confirmed by 2 PM ET, Monday to Saturday, ship the same day. Later payments, and Sunday payments, ship the next shipping day."
           },
           {
             "id": "returns",
