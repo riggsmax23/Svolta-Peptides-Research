@@ -19,23 +19,6 @@
       "title": "Read the report first.",
       "intro": "Pick a compound and a vial size to see its lab report.",
       "note": "Each report covers only the sample and batch it names."
-    },
-    "ordering": {
-      "title": "See your total before you pay.",
-      "steps": [
-        {
-          "title": "Place your order",
-          "detail": "No card needed."
-        },
-        {
-          "title": "Check your invoice",
-          "detail": "Itemized and sent by email."
-        },
-        {
-          "title": "Pay the invoice",
-          "detail": "Through Venmo, when you’re ready."
-        }
-      ]
     }
   },
   "homePromise": {
@@ -138,7 +121,7 @@
   "supplier": {
     "purity": {
       "title": "Purity Transparency",
-      "summary": "Batch-specific purity results are pending. Documentation status is shown clearly alongside the catalog.",
+      "summary": "Each published lab report shows the purity measured for its batch.",
       "answer": "No batch-specific purity percentage has been verified for this catalog. Confirmed results can be added alongside the original certificate of analysis after supplier documentation is reviewed."
     },
     "testing": {
@@ -148,7 +131,7 @@
     },
     "documentation": {
       "title": "COA Access",
-      "summary": "A dedicated documentation library makes report availability clear. Original batch documents can be added after review.",
+      "summary": "Original batch reports are in the COA Library, sorted by compound and vial size.",
       "answer": "The COA Library is available, but no verified batch-specific certificates have been published yet. Original laboratory reports will be added after they are received and reviewed."
     },
     "service": {

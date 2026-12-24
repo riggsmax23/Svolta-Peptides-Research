@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { Collection } from "@/components/collection";
 import { HomeReports } from "@/components/home-reports";
 import { RidgeDivider } from "@/components/ridge";
+import { WhyChoose } from "@/components/why-choose";
 import { products, reports, settings } from "@/lib/db";
 import { marketingContent } from "@/lib/marketing-content";
 import type { SiteContent } from "@/lib/site-content";
@@ -9,7 +10,7 @@ import type { SiteContent } from "@/lib/site-content";
 export function HomeContent({ content }: { content: SiteContent }) {
   const catalog = products();
   const published = reports();
-  const { offers, ordering, reports: reportCopy, heroText } = marketingContent.home;
+  const { offers, reports: reportCopy, heroText } = marketingContent.home;
   return (
     <div className={`home site-content font-${content.font} spacing-${content.spacing}`}>
       <section className="hero">
@@ -73,21 +74,7 @@ export function HomeContent({ content }: { content: SiteContent }) {
         <RidgeDivider />
       </section>
 
-      <section className="home-ordering">
-        <img className="home-ordering-range" src="/brand/mountains-night.webp" alt="" width={2400} height={549} loading="lazy" decoding="async" />
-        <div className="home-ordering-heading">
-          <h2>{ordering.title}</h2>
-          <a className="button light" href="/compounds/">Shop compounds</a>
-        </div>
-        <ol role="list">
-          {ordering.steps.map((step) => (
-            <li key={step.title}>
-              <h3>{step.title}</h3>
-              <p>{step.detail}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <WhyChoose />
 
       <section className="home-disclaimer" id="research-disclaimer" aria-labelledby="research-disclaimer-title">
         <div className="home-disclaimer-inner">
