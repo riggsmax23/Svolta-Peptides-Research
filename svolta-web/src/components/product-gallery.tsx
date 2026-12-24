@@ -45,7 +45,6 @@ export function ProductGallery({ product }: { product: Product }) {
   return (
     <div className="product-gallery">
       <div className={`gallery-stage${product.imageFit === "cutout" && product.image ? " cutout-stage" : ""}`}>
-        <span className="stage-id">SV / {product.id.toUpperCase()}</span>
         {scene}
         <button
           className="zoom-button"
@@ -55,7 +54,7 @@ export function ProductGallery({ product }: { product: Product }) {
           <Maximize2 size={17} />
         </button>
       </div>
-      <div
+      {tabs.length > 1 && <div
         className="gallery-tabs"
         role="group"
         aria-label="Product image views"
@@ -66,14 +65,12 @@ export function ProductGallery({ product }: { product: Product }) {
             aria-pressed={view === i}
             onClick={() => setView(i)}
           >
-            {String(i + 1).padStart(2, "0")} / {tab}
+            {tab}
           </button>
         ))}
-      </div>
+      </div>}
       <p className="image-caption">
-        {illustrated
-          ? "Original design illustration. Not a photograph of manufactured inventory. Final approved photography is pending."
-          : "Owner-supplied catalog imagery. Verify that images match the actual product before publication."}
+        Illustration shown.
       </p>
       <dialog
         ref={modal}
@@ -92,7 +89,7 @@ export function ProductGallery({ product }: { product: Product }) {
         {scene}
         <p>
           {illustrated
-            ? "Design illustration · Not manufactured inventory"
+            ? "Illustration"
             : images[view]?.alt}
         </p>
       </dialog>

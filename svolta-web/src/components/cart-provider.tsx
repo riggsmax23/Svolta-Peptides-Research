@@ -66,6 +66,7 @@ export function ProductPurchase({ name, options, reports }: { name: string; opti
   const quantity = cart.items.find(item => item.productId === productId)?.quantity ?? 0;
   const atLimit = quantity >= MAX_CART_QUANTITY;
   return <div className="purchase-preview catalog-inquiry">
+    <p className="purchase-price">{money(selected.priceCents)}<span>{selected.massMg} mg vial</span></p>
     {options.length > 1 && <label className="vial-option">
       Vial size
       <select aria-label={`${name} vial size`} value={productId} onChange={event => (selection?.select ?? setSelectedId)(event.target.value)}>
@@ -74,13 +75,13 @@ export function ProductPurchase({ name, options, reports }: { name: string; opti
     </label>}
     <button type="button" className="button full" disabled={!cart.ready || atLimit} data-cart-limit={atLimit} onClick={() => cart.add(productId)}>
       {!atLimit && <Plus size={17} aria-hidden="true" />}
-      {!cart.ready ? 'Loading cart…' : atLimit ? 'Cart limit reached' : quantity ? 'Add another' : 'Add to request'}
+      {!cart.ready ? 'Loading cart…' : atLimit ? 'Cart limit reached' : quantity ? 'Add another' : 'Add to cart'}
     </button>
     <div className="cart-feedback" data-filled={quantity > 0}>
       <span role="status" aria-atomic="true">{quantity > 0 && <><Check size={17} aria-hidden="true" /> {quantity} in cart</>}</span>
       {quantity > 0 && <a href="/cart/">View cart <ArrowUpRight size={14} aria-hidden="true" /></a>}
     </div>
-    <p>Availability and specifications are pending review. Request an invoice; no payment is collected here.</p>
+    <p className="purchase-note">Free shipping over $150. No hidden fees. You pay later, by invoice.</p>
     {reports && <StrengthReports reports={reports} name={name} strength={selected.massMg}/> }
   </div>;
 }

@@ -18,9 +18,9 @@ Page navigation uses standard `<a href>` links. The current Sites/Vinext product
 | `src/server/` | Durable storage, validation, ownership, invoice calculation |
 | `public/brand/` | Brand and product assets |
 
-The FAQ's `shipping` category remains `enabled: false`. Add confirmed questions/answers and enable it when ready. Supplier-dependent claims remain provisional until supported by genuine supplier documents.
+FAQ ordering, shipping and return answers come from the owner (free shipping over $150, orders ship the day payment is confirmed, returns reported within 7 days of delivery). Update the Terms page in `src/app/[section]/page.tsx` when they change. Keep other supplier-dependent claims supported by genuine supplier documents.
 
-The Compounds page's “What are you researching?” cards use `researchCategories` in `src/data/site-content.json`. Edit each category's title and product ID/label pairs there; IDs match `src/data/catalog.json`. Category selection resets the text/type filters and retains the selected sort. The homepage's featured selection does not display these controls.
+The Compounds page's filter buttons use `researchCategories` in `src/data/site-content.json`. Edit each category's title and product ID/label pairs there; IDs match `src/data/catalog.json`. The homepage's featured selection does not display these controls.
 
 Each catalog product contains a `variants` list. A variant's `id` identifies a specific vial size in the cart and existing order records. Keep the same ID when changing a price, and use a new ID for a new size. An empty list displays “Pricing pending” and keeps the item out of the cart. The catalog uses a 30 mg cap except for GHK-Cu and KLOW Stack, whose vial sizes match Aurum's listings, and the owner's MOTS-c 40 mg option.
 
@@ -92,6 +92,8 @@ The source package contains 99 files, including the images, migration metadata, 
 Run `npm run typecheck`, `npm test`, and the build for your intended host after edits. Keep local environment files, databases, and customer records out of GitHub.
 
 ## Homepage design
+
+Shared colors, type, header, footer and buttons live in `src/app/site.css`; inner pages use `src/app/pages.css` and the `PageHead` component (title over the mountains, `night` for the navy version). About and Contact wording is in `src/data/catalog.json` → `documents`.
 
 Homepage styling lives in `src/app/home.css`, scoped to `.home`, so other pages keep
 `globals.css`. Its copy is the `home` block of `src/data/site-content.json`. The product

@@ -52,15 +52,11 @@ export function AgeGate() {
       }}
       onCancel={(e) => e.preventDefault()}
     >
-      <span className="eyebrow">SVOLTA / RESEARCH ACCESS</span>
-      <h2 id="age-title">
-        AGE &amp; RESEARCH
-        <br />
-        USE VERIFICATION
+            <h2 id="age-title">
+        Confirm your age and research use
       </h2>
       <p>
-        This collection is intended for laboratory research. Please confirm
-        before you continue.
+        This catalog is for laboratory research only.
       </p>
       <label className="check">
         <input
@@ -94,14 +90,14 @@ export function AgeGate() {
           setOpen(false);
         }}
       >
-        ENTER SITE <span>↗</span>
+        Enter site
       </button>
       <a className="exit" href="/access-denied/">
         I am under 21 / Exit site
       </a>
       <small>
-        Acknowledgment is remembered for 30 days on this browser. It does not
-        establish product legality or purchaser eligibility.
+        Remembered on this browser for 30 days. It does not establish product
+        legality or purchaser eligibility.
       </small>
     </dialog>
   );
@@ -123,16 +119,6 @@ export function ResetAcknowledgment() {
 }
 
 const CONSENT_KEY = 'svolta-privacy-choice-v1';
-export function SharePage() {
-  const path = usePathname();
-  const [message, setMessage] = useState('');
-  if (/^\/(cart|checkout|manage|api|access-denied)(\/|$)/.test(path)) return null;
-  return <div className="share-page"><button type="button" onClick={async () => {
-    const url = new URL(path === '/' ? '/' : `${path.replace(/\/+$/, '')}/`, marketingContent.website.origin).href;
-    try { await navigator.clipboard.writeText(url); setMessage('Page link copied.'); }
-    catch { setMessage(`Copy this page link: ${url}`); }
-  }}>Copy page link</button><span role="status">{message}</span></div>;
-}
 type PrivacyChoice = { analytics: boolean; expires: number };
 export function CookiePreferences() {
   const [choice, setChoice] = useState<PrivacyChoice | null>(null);
@@ -183,7 +169,7 @@ export function CookiePreferences() {
   return <>
     <div className="cookie-settings-link"><button type="button" onClick={() => setOpen(value => !value)} aria-expanded={open} aria-controls="privacy-preferences">Cookie preferences</button></div>
     <section id="privacy-preferences" className="cookie-panel" hidden={!ready || !open} aria-labelledby="privacy-preferences-title">
-      <div><h2 id="privacy-preferences-title">Your privacy choices.</h2><p>Essential storage supports your cart, research acknowledgment, saved requests and privacy preferences. Optional analytics counts page views and actions without visitor IDs or third-party tracking. It stays off unless you allow it.</p><a href="/cookies/">Cookie details</a> · <a href="/privacy/">Privacy policy</a></div>
+      <div><h2 id="privacy-preferences-title">Your privacy choices</h2><p>Essential storage keeps your cart and choices. Optional analytics counts page views without visitor IDs or third-party tracking, and stays off unless you allow it.</p><a href="/cookies/">Cookie details</a> · <a href="/privacy/">Privacy policy</a></div>
       <div className="cookie-actions"><button type="button" className="button outline" onClick={() => save(false)}>Essential only</button><button type="button" className="button outline" onClick={() => save(true)}>Allow analytics</button></div>
       {ready && globalOptOut() && <p className="cookie-gpc">Your browser’s global privacy signal keeps analytics disabled.</p>}
       {choice && <p className="cookie-current">Current choice: {choice.analytics ? 'analytics allowed' : 'essential only'}. You can change this at any time.</p>}

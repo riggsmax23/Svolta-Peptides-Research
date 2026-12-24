@@ -1,102 +1,5 @@
-/* Homepage redesign. Everything is scoped to .home, or to the header and footer
-   while .home is on the page, so other pages keep their current styling.
-   The product cards (.product-grid) are deliberately left alone. */
-@font-face {
-  font-family: "Mona Sans";
-  src: url("/fonts/mona-sans.woff2") format("woff2");
-  font-weight: 200 900;
-  font-stretch: 75% 125%;
-  font-display: swap;
-}
-
-body:has(.home) {
-  --abyss: #041a2d;
-  --deep: #0b3a5e;
-  --glacier: #1f6fa8;
-  --sky: #7dbfe2;
-  --ice: #cfe5f2;
-  --mist: #e9f3f9;
-  --snow: #f7fbfd;
-  --body: #3d5a6e;
-  --edge: 5%;
-}
-body:has(.home) :is(.home, header, footer, .announcement, .cookie-settings-link, .cookie-panel, .age-modal) {
-  font-family: "Mona Sans", Arial, Helvetica, sans-serif;
-}
-.home .product-grid { font-family: Arial, Helvetica, sans-serif; }
-
-/* Header */
-body:has(.home) .announcement {
-  height: 34px;
-  background: var(--navy);
-  color: var(--ice);
-  font-size: 0; /* hides the decorative stars around the message */
-  letter-spacing: 0.06em;
-}
-body:has(.home) .announcement span { font-size: 11px; }
-body:has(.home) header {
-  position: sticky;
-  top: 0;
-  height: 84px;
-  border: 0;
-  background: rgb(247 251 253 / 0.86);
-  backdrop-filter: blur(14px);
-  z-index: 40;
-}
-body:has(.home) .brand { width: 158px; height: 72px; }
-body:has(.home) .nav > a,
-body:has(.home) .nav summary { font-size: 14.5px; letter-spacing: 0; color: var(--navy); }
-body:has(.home) .nav > a:hover,
-body:has(.home) .nav summary:hover { color: var(--glacier); }
-body:has(.home) .dropdown { border: 0; border-radius: 10px; }
-body:has(.home) .dropdown a { font-size: 14px; border-radius: 6px; }
-.nav-tools > a.header-shop {
-  padding: 0 22px;
-  min-height: 44px;
-  border-radius: 8px;
-  background: var(--navy);
-  color: #fff;
-  font-size: 14.5px;
-  font-weight: 550;
-  transition: background 0.25s;
-}
-.nav-tools > a.header-shop:hover { background: var(--glacier); }
-
-/* Shared type and controls */
-.home h1,
-.home h2 {
-  font-stretch: 116%;
-  font-weight: 560;
-  letter-spacing: -0.035em;
-  color: var(--navy);
-  text-wrap: balance;
-}
-.home h2 { font-size: clamp(32px, 3.7vw, 54px); line-height: 1.06; margin: 0; }
-.home .button {
-  justify-content: center;
-  min-height: 54px;
-  padding: 0 30px;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 550;
-  letter-spacing: 0;
-}
-.home .button:hover:not(:disabled) { background: var(--glacier); border-color: var(--glacier); }
-.home .button.light { background: #fff; border-color: #fff; color: var(--navy); }
-.home .button.light:hover { background: var(--ice); border-color: var(--ice); }
-.home .text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  font-size: 16px;
-  font-weight: 550;
-  color: var(--navy);
-}
-.home .text-link svg { transition: translate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.home .text-link:hover { color: var(--glacier); }
-.home .text-link:hover svg { translate: 5px 0; }
-
+/* Homepage sections. Shared styles live in site.css. The product cards
+   (.product-grid) are deliberately left alone. */
 /* Hero */
 .home .hero {
   position: relative;
@@ -277,27 +180,6 @@ body:has(.home) .dropdown a { font-size: 14px; border-radius: 6px; }
 .home .home-disclaimer h2 { color: #fff; font-size: 27px; }
 .home .home-disclaimer p { max-width: 74ch; font-size: 14.5px; line-height: 1.65; color: #b4ccdc; }
 .home .home-disclaimer .home-disclaimer-age { color: #fff; }
-body:has(.home) footer { padding-top: 56px; border: 0; background: var(--abyss); color: #fff; position: relative; }
-body:has(.home) footer::before { content: ""; position: absolute; top: 0; left: var(--edge); right: var(--edge); height: 1px; background: #1b415c; }
-body:has(.home) .footer-top .eyebrow { font-size: 14px; letter-spacing: 0; font-weight: 600; text-transform: lowercase; color: #fff; }
-body:has(.home) .footer-top .eyebrow::first-letter { text-transform: uppercase; }
-body:has(.home) .footer-top p,
-body:has(.home) .footer-top > div > a { font-size: 14.5px; line-height: 1.6; color: #b4ccdc; }
-body:has(.home) .footer-top > div > a { margin-top: 10px; }
-body:has(.home) .footer-top > div > a:hover { color: #fff; }
-body:has(.home) .footer-bottom { border-color: #1b415c; font-size: 13px; color: #b4ccdc; }
-body:has(.home) .footer-bottom span { color: inherit; }
-body:has(.home) .footer-bottom button { color: inherit; font-size: 13px; }
-body:has(.home) :is(.dev-label, .share-page) { display: none; }
-body:has(.home) .cookie-settings-link { padding: 0 var(--edge) 24px; background: var(--abyss); color: #b4ccdc; font-size: 13px; }
-
-/* First-visit panels */
-body:has(.home) :is(.cookie-panel, .age-modal) { border: 0; border-radius: 14px; }
-body:has(.home) :is(.cookie-panel, .age-modal) h2 { font-stretch: 112%; font-weight: 560; letter-spacing: -0.03em; color: var(--navy); }
-body:has(.home) .age-modal h2 { font-size: 30px; }
-body:has(.home) .age-modal::backdrop { background: rgb(4 26 45 / 0.6); backdrop-filter: blur(10px); }
-body:has(.home) :is(.cookie-panel, .age-modal) .button { border-radius: 8px; font-size: 14.5px; letter-spacing: 0; }
-
 /* Slow drift between the ranges while scrolling, where the browser supports it */
 @media (prefers-reduced-motion: reduce) { .home-why li:hover { translate: none; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -323,12 +205,6 @@ body:has(.home) :is(.cookie-panel, .age-modal) .button { border-radius: 8px; fon
 }
 
 @media (max-width: 760px) {
-  body:has(.home) { --edge: 6%; }
-  body:has(.home) header { height: 70px; }
-  body:has(.home) .mobile-menu { display: grid; place-items: center; min-width: 44px; min-height: 44px; margin-right: -10px; padding: 0; }
-  body:has(.home) .nav-tools { gap: 12px; }
-  body:has(.home) .brand { width: 128px; height: 60px; }
-  .nav-tools > a.header-shop { padding: 0 16px; }
   .home .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; min-height: 0; }
   .home .hero-copy { padding: 34px var(--edge) 0; }
   .home .hero h1 { font-size: clamp(38px, 11vw, 52px); }

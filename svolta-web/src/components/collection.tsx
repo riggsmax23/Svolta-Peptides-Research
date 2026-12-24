@@ -1,10 +1,22 @@
 "use client";
-import { useMemo, useRef, useState } from "react";
-import { ArrowUpRight, Check, Search, SlidersHorizontal } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ArrowUpRight, Search } from "lucide-react";
 import type { Product } from "@/lib/catalog";
 import { money, priceLabel, startingPrice } from "@/lib/catalog";
 import { Vial } from "./vial";
 import { marketingContent } from "@/lib/marketing-content";
+
+type Group = { id: string; label: string; includes: (product: Product) => boolean };
+const groups: Group[] = [
+  { id: "all", label: "All", includes: () => true },
+  { id: "single", label: "Single compounds", includes: (p) => p.category === "Single compound" },
+  { id: "blend", label: "Blends", includes: (p) => p.category === "Research blend" },
+  ...marketingContent.researchCategories.map((area) => ({
+    id: area.id,
+    label: area.title,
+    includes: (p: Product) => area.products.some((item) => item.id === p.id),
+  })),
+];
 export function Collection({
   products,
   featured = false,
@@ -12,32 +24,15 @@ export function Collection({
   products: Product[];
   featured?: boolean;
 }) {
-  const [filter, setFilter] = useState("All compounds");
+  const [group, setGroup] = useState(groups[0]);
   const [sort, setSort] = useState(featured ? "Featured" : "Name: A–Z");
   const [query, setQuery] = useState("");
-  const [researchArea, setResearchArea] = useState("all");
-  const resultSummary = useRef<HTMLDivElement>(null);
-  const activeArea = marketingContent.researchCategories.find((area) => area.id === researchArea);
-  function selectArea(id: string) {
-    setResearchArea(id);
-    setFilter("All compounds");
-    setQuery("");
-  }
-  function showArea(id: string) {
-    selectArea(id);
-    // Let the updated results render before moving focus to their summary.
-    requestAnimationFrame(() => {
-      resultSummary.current?.focus({ preventScroll: true });
-      resultSummary.current?.scrollIntoView({ block: "start" });
-    });
-  }
   const filtered = useMemo(() => {
     // Homepage selections retain their editorial order and have no catalog controls.
     if (featured) return products;
     const list = products.filter(
       (p) =>
-        (!activeArea || activeArea.products.some((item) => item.id === p.id)) &&
-        (filter === "All compounds" || p.category === filter) &&
+        group.includes(p) &&
         `${p.name} ${p.identity}`.toLowerCase().includes(query.toLowerCase().trim()),
     );
     const byName = (a: Product, b: Product) =>
@@ -62,100 +57,48 @@ export function Collection({
       default:
         return list;
     }
-  }, [products, featured, activeArea, filter, sort, query]);
+  }, [products, featured, group, sort, query]);
   return (
     <>
       {!featured && (
-        <section className="research-picker" aria-labelledby="research-picker-title">
-          <div className="research-picker-heading">
-            <div>
-              <span className="eyebrow">EXPLORE THE COLLECTION</span>
-              <h2 id="research-picker-title" tabIndex={-1}>What are you researching?</h2>
-            </div>
-            {activeArea && <button type="button" className="research-picker-reset" onClick={() => showArea("all")}>View all compounds</button>}
-          </div>
-          <div className="research-picker-grid">
-            {marketingContent.researchCategories.map((area, index) => {
-              const members = area.products.filter((item) => products.some((p) => p.id === item.id));
-              return (
-                <button
-                  type="button"
-                  key={area.id}
-                  className={`research-picker-card${researchArea === area.id ? " selected" : ""}`}
-                  aria-pressed={researchArea === area.id}
-                  aria-controls="compound-results"
-                  onClick={() => showArea(area.id)}
-                >
-                  <span className="research-picker-top"><span>0{index + 1} / {members.length} compounds</span>{researchArea === area.id ? <span className="research-picker-selected"><Check size={14} aria-hidden="true" /> Selected</span> : <ArrowUpRight size={20} aria-hidden="true" />}</span>
-                  <span className="research-picker-name">{area.title}</span>
-                  <span className="research-picker-products">{members.map((item) => item.label).join(" · ")}</span>
-                  <span className="research-picker-action">{researchArea === area.id ? "View results" : "Browse compounds"} <span aria-hidden="true">↓</span></span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-      )}
-      {!featured && (
-        <div className="collection-results" ref={resultSummary} tabIndex={-1}>
-          <div role="status" aria-atomic="true">
-            <h2>{activeArea?.title ?? "All compounds"}</h2>
-            <p>{filtered.length === products.length
-              ? `Showing all ${products.length} compounds`
-              : `Showing ${filtered.length} of ${products.length} compounds`}</p>
-          </div>
-          {activeArea && <div className="collection-result-actions">
-            <a href="#research-picker-title">Change category ↑</a>
-            <button type="button" onClick={() => showArea("all")}>Clear category</button>
-          </div>}
-        </div>
-      )}
-      {!featured && (
-        <div className="collection-tools">
-          <div className="tabs" aria-label="Compound categories">
-            {["All compounds", "Single compound", "Research blend"].map((f) => (
+        <div className="collection-bar">
+          <div className="collection-groups" role="group" aria-label="Filter compounds">
+            {groups.map((g) => (
               <button
-                key={f}
+                key={g.id}
                 type="button"
-                className={filter === f ? "active" : ""}
-                aria-pressed={filter === f}
+                aria-pressed={group.id === g.id}
                 aria-controls="compound-results"
-                onClick={() => setFilter(f)}
+                onClick={() => setGroup(g)}
               >
-                {f === "Single compound"
-                  ? "Single compounds"
-                  : f === "Research blend"
-                    ? "Research blends"
-                    : f}
+                {g.label}
               </button>
             ))}
           </div>
-          <div className="search-sort">
-            <label className="search">
-              <Search size={16} />
-              <input
-                aria-label="Search compounds"
-                placeholder="Search compounds"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-            </label>
-            <label className="sort">
-              <SlidersHorizontal size={15} />
-              <span>Sort by</span>
-              <select
-                aria-label="Sort compounds"
-                value={sort}
-                onChange={(e) => setSort(e.target.value)}
-              >
-                <option>Featured</option>
-                <option>Name: A–Z</option>
-                <option>Name: Z–A</option>
-                <option>Price: low to high</option>
-                <option>Price: high to low</option>
-              </select>
-            </label>
-          </div>
+          <label className="collection-search">
+            <Search size={17} aria-hidden="true" />
+            <input
+              type="search"
+              aria-label="Search compounds"
+              placeholder="Search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
+          <select
+            className="collection-sort"
+            aria-label="Sort compounds"
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+          >
+            <option>Name: A–Z</option>
+            <option>Name: Z–A</option>
+            <option>Price: low to high</option>
+            <option>Price: high to low</option>
+          </select>
+          <p className="sr-only" role="status">
+            Showing {filtered.length} of {products.length} compounds
+          </p>
         </div>
       )}
       <div className="product-grid" id={featured ? undefined : "compound-results"}>
@@ -209,7 +152,7 @@ export function Collection({
       </div>
       {!filtered.length && (
         <p className="empty">
-          No compounds match your search. Try another name or category.
+          Nothing matches. Try another name or filter.
         </p>
       )}
     </>

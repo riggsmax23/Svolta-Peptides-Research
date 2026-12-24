@@ -34,7 +34,7 @@ const fs=require('node:fs');
    for(const report of expected)assert.ok((await section.textContent()).includes(report.reportNumber));
   }
  }
- await page.goto('http://localhost:3000/');assert.equal(await page.getByRole('link',{name:'View COAs',exact:true}).getAttribute('href'),'/coa/');
+ await page.goto('http://localhost:3000/');assert.equal(await page.getByRole('link',{name:'Open the full library',exact:true}).getAttribute('href'),'/coa/');
  await page.setViewportSize({width:390,height:844});await page.goto('http://localhost:3000/coa/');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.screenshot({path:'/workspace/coa-mobile.png',fullPage:true});
