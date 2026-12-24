@@ -1,56 +1,37 @@
-import { type SiteContent } from "@/lib/site-content";
-import { marketingContent } from "@/lib/marketing-content";
-import { reports } from "@/lib/db";
-import {
-  ArrowUpRight,
-  ArrowRight,
-  Clock,
-  Droplet,
-  FileText,
-  Truck,
-} from "lucide-react";
-import { products, settings } from "@/lib/db";
+import { ArrowRight } from "lucide-react";
 import { Collection } from "@/components/collection";
-import { Fragment } from "react";
-import { WhyChoose } from "./why-choose";
-const promiseIcons: Record<string, typeof FileText> = {
-  shipping: Truck,
-  "bac-water": Droplet,
-  delivery: Clock,
-};
+import { HomeReports } from "@/components/home-reports";
+import { RidgeDivider } from "@/components/ridge";
+import { products, reports, settings } from "@/lib/db";
+import { marketingContent } from "@/lib/marketing-content";
+import type { SiteContent } from "@/lib/site-content";
 
 export function HomeContent({ content }: { content: SiteContent }) {
-  const reportCount = reports().length;
-  const p = products();
-  const s = settings();
-  const sections = {
-    hero: (
+  const catalog = products();
+  const published = reports();
+  const { offers, ordering, reports: reportCopy, heroText } = marketingContent.home;
+  return (
+    <div className={`home site-content font-${content.font} spacing-${content.spacing}`}>
       <section className="hero">
+        <div className="hero-range" aria-hidden="true">
+          <img className="hero-range-far" src="/brand/mountains-day.webp" alt="" width={2400} height={549} />
+          <img className="hero-range-near" src="/brand/mountains-day.webp" alt="" width={2400} height={549} />
+        </div>
         <div className="hero-copy">
-          <div className="eyebrow">
-            <span className="line" /> SVOLTA PEPTIDES RESEARCH
-          </div>
-          <h1>{s.heroTitle}</h1>
-          <p>{s.heroText}</p>
+          <h1>{settings().heroTitle}</h1>
+          <p>{heroText}</p>
           <div className="hero-actions">
-            <a className="button" href="/compounds/">
-              Explore compounds <ArrowUpRight size={19} />
+            <a className="button" href="/compounds/">Shop compounds</a>
+            <a className="text-link" href="#lab-reports">
+              See lab reports <ArrowRight size={17} aria-hidden="true" />
             </a>
-            <a className="link-arrow" href="/research/">
-              Our approach <ArrowRight size={17} />
-            </a>
-            <a className="button" href="/coa/">View COAs <ArrowUpRight size={19}/></a>
-          </div>
-          <div className="hero-foot">
-            <span>01 / THE RESEARCH COLLECTION</span>
-            <span>LABORATORY USE ONLY</span>
           </div>
         </div>
         <div className="hero-art">
-          <a className="hero-link" href="/compounds/" aria-label="Explore the compound catalog">
+          <a className="hero-link" href="/compounds/" aria-label="Shop the compound catalog">
             <img
               className="hero-photo"
-              src="/brand/home-hero.webp"
+              src="/brand/hero-vials.webp"
               alt="Svolta BPC-157 and Retatrutide 10 mg research vials"
               width={1320}
               height={1200}
@@ -59,94 +40,62 @@ export function HomeContent({ content }: { content: SiteContent }) {
             />
           </a>
         </div>
+        <ul className="hero-offers" role="list">
+          {offers.map((offer) => (
+            <li key={offer.title}>
+              <strong>{offer.title}</strong>
+              <span>{offer.detail}</span>
+            </li>
+          ))}
+        </ul>
       </section>
-    ),
-    principles: (
-      <section className="svolta-promise" id="svolta-promise" aria-labelledby="svolta-promise-title">
-        <div className="svolta-promise-inner">
-          <h2 id="svolta-promise-title">The <span>Svolta</span> Promise</h2>
-          <p className="svolta-promise-intro">{marketingContent.homePromise.intro}</p>
-          <ul className="svolta-promise-grid" role="list">
-            {marketingContent.homePromise.cards.map((card) => {
-              const Icon = promiseIcons[card.id] ?? FileText;
-              return (
-                <li className="svolta-promise-card" key={card.id}>
-                  <span className="svolta-promise-label"><Icon size={15} aria-hidden="true" />{card.label}</span>
-                  <h3>{card.title}</h3>
-                  <div className="svolta-promise-value">
-                    {card.value && <s>{card.value}</s>}
-                    <strong>{card.offer}</strong>
-                  </div>
-                  <p>{card.description}</p>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-    ),
-    collection: (
-      <section className="section">
+
+      <section className="section home-collection">
         <div className="section-heading">
-          <div>
-            <span className="eyebrow">THE COLLECTION / 01</span>
-            <h2>{content.collectionTitle}</h2>
-          </div>
-          <a className="link-arrow" href="/compounds/">
-            View all compounds <ArrowUpRight size={18} />
+          <h2>{content.collectionTitle}</h2>
+          <a className="text-link" href="/compounds/">
+            View all {catalog.length} compounds <ArrowRight size={17} aria-hidden="true" />
           </a>
         </div>
-        <Collection products={p} featured />
-        <p className="catalog-caption">
-          Provisional catalog · Illustrations shown · Payment by invoice
-        </p>
+        <Collection products={catalog} featured />
+        <p className="catalog-caption">Illustrations shown. Payment by invoice.</p>
       </section>
-    ),
-    story: (
-      <section className="brand-story">
-        <span className="eyebrow">A NEW PERSPECTIVE ON RESEARCH</span>
-        <h2>{content.storyTitle}</h2>
-        <p>{content.storyText}</p>
-        <a href="/about/" className="link-arrow">
-          Discover Svolta <ArrowUpRight size={18} />
-        </a>
-        <div className="story-number">S / 01</div>
-      </section>
-    ),
-    transparency: (
-      <section className="transparency">
-        <div>
-          <span className="eyebrow">RESEARCH TRANSPARENCY</span>
-          <h2>{content.transparencyTitle}</h2>
-          <p>{content.transparencyText}</p>
-          <p className="status-note">
-            <i />{" "}
-            {reportCount
-              ? `${reportCount} published report(s). Inspect original batch documentation.`
-              : "Documentation pending. No verified reports available yet."}
-          </p>
+
+      <section className="home-reports" id="lab-reports">
+        <div className="home-reports-heading">
+          <h2>{reportCopy.title}</h2>
+          <p>{reportCopy.intro}</p>
         </div>
-        <a className="button outline" href="/coa/">
-          View COA Library <ArrowUpRight size={18} />
-        </a>
+        <HomeReports products={catalog} reports={published} initialId="bpc-157" />
+        <p className="reports-note">
+          {reportCopy.note} <a href="/coa/">Open the full library</a>
+        </p>
+        <RidgeDivider />
       </section>
-    ),
-  };
-  return (
-    <div
-      className={`site-content font-${content.font} spacing-${content.spacing}`}
-    >
-      {content.sections.map((id) => (
-        <Fragment key={id}>
-          <div>{sections[id]}</div>
-          {id === "collection" && <WhyChoose />}
-        </Fragment>
-      ))}
+
+      <section className="home-ordering">
+        <img className="home-ordering-range" src="/brand/mountains-night.webp" alt="" width={2400} height={549} loading="lazy" decoding="async" />
+        <div className="home-ordering-heading">
+          <h2>{ordering.title}</h2>
+          <a className="button light" href="/compounds/">Shop compounds</a>
+        </div>
+        <ol role="list">
+          {ordering.steps.map((step) => (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="home-disclaimer" id="research-disclaimer" aria-labelledby="research-disclaimer-title">
         <div className="home-disclaimer-inner">
-          <h2 id="research-disclaimer-title">Research Use Disclaimer</h2>
-          {marketingContent.homeDisclaimer.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          <p className="home-disclaimer-age"><strong>{marketingContent.homeDisclaimer.ageRequirement}</strong></p>
+          <h2 id="research-disclaimer-title">Research use only</h2>
+          <div>
+            {marketingContent.homeDisclaimer.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <p className="home-disclaimer-age"><strong>{marketingContent.homeDisclaimer.ageRequirement}</strong></p>
+          </div>
         </div>
       </section>
     </div>

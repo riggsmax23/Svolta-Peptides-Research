@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight, ShoppingBag, UserRound } from "lucide-react";
 import { useCart } from './cart-provider';
 export function Header({
@@ -11,6 +12,7 @@ export function Header({
 }) {
   const [open, setOpen] = useState(false);
   const { count } = useCart();
+  const isHome = usePathname() === '/';
   return (
     <>
       {announcement && (
@@ -69,7 +71,9 @@ export function Header({
         <div className="nav-tools">
           <a href="/account/" className="header-account" aria-label="Your account"><UserRound size={19} /></a>
           <a href="/cart/" className="header-cart" aria-label={`Cart, ${count} items`}><ShoppingBag size={19} /><span className="cart-count">{count}</span></a>
-          <a href="/contact/" className="header-contact">Get in touch <ArrowUpRight size={16} /></a>
+          {isHome
+            ? <a href="/compounds/" className="header-shop">Shop</a>
+            : <a href="/contact/" className="header-contact">Get in touch <ArrowUpRight size={16} /></a>}
           <button
             className="mobile-menu"
             aria-label={open ? "Close navigation" : "Open navigation"}

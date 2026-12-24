@@ -90,3 +90,12 @@ Order storage is chosen in order: Sites D1 binding, `POSTGRES_URL` (Supabase, TL
 The source package contains 99 files, including the images, migration metadata, documentation, and configuration. Downloaded dependencies and generated builds are omitted. Upload the source, including dotfiles, to your repository; the hosting platform installs dependencies from `package-lock.json`.
 
 Run `npm run typecheck`, `npm test`, and the build for your intended host after edits. Keep local environment files, databases, and customer records out of GitHub.
+
+## Homepage design
+
+Homepage styling lives in `src/app/home.css`, scoped to `.home`, so other pages keep
+`globals.css`. Its copy is the `home` block of `src/data/site-content.json`. The product
+cards (`.product-grid`) and the bobbing hero vials must stay as they are (owner request).
+The lab-report section reads the report manifest in `catalog.json`: a size without a
+report shows "Coming soon" until its COA is added (see `COA.md`).
+`mountains-*.webp` and `components/ridge.tsx` follow the skyline on the vial label.

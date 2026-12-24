@@ -6,6 +6,7 @@ import { CartProvider } from "@/components/cart-provider";
 import { siteDocument, pageMetadata, website } from "@/lib/site-content";
 import "./globals.css";
 import "./checkout.css";
+import "./home.css";
 export const metadata: Metadata = {
   ...pageMetadata('/', 'Svolta Peptide Research', 'Explore Svolta’s laboratory research catalog, scientific references and documentation. Submit an unpaid invoice request; payment happens separately.'),
   metadataBase: new URL(website.origin),

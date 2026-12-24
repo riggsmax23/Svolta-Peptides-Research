@@ -1,4 +1,43 @@
 {
+  "home": {
+    "heroText": "Research compounds with lab reports you can read before you order.",
+    "offers": [
+      {
+        "title": "Free shipping",
+        "detail": "On every order"
+      },
+      {
+        "title": "Free BAC water",
+        "detail": "With every order"
+      },
+      {
+        "title": "One-week delivery",
+        "detail": "From shipment, or a free replacement"
+      }
+    ],
+    "reports": {
+      "title": "Read the report first.",
+      "intro": "Pick a compound and a vial size to see its lab report.",
+      "note": "Each report covers only the sample and batch it names."
+    },
+    "ordering": {
+      "title": "See your total before you pay.",
+      "steps": [
+        {
+          "title": "Place your order",
+          "detail": "No card needed."
+        },
+        {
+          "title": "Check your invoice",
+          "detail": "Itemized and sent by email."
+        },
+        {
+          "title": "Pay the invoice",
+          "detail": "Through Venmo, when you’re ready."
+        }
+      ]
+    }
+  },
   "homePromise": {
     "intro": "Free shipping and free BAC water on every order, plus our one-week delivery promise.",
     "cards": [
