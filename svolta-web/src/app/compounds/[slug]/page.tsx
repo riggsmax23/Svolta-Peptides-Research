@@ -56,7 +56,7 @@ export default async function ProductPage({
             <div><dt>Identity</dt><dd>{product.identity}</dd></div>
             <div><dt>Vial sizes</dt><dd>{sizeLabel(product)}{product.category === "Research blend" && ", total blend"}</dd></div>
             {productReports.length > 0 && <div><dt>Form</dt><dd>Lyophilized powder</dd></div>}
-            <div><dt>Storage</dt><dd>Sealed, protected from light</dd></div>
+            <div><dt>Storage</dt><dd>Sealed, protected from light. Refrigerate once reconstituted.</dd></div>
             <div><dt>Use</dt><dd>Laboratory research only. Not for human or veterinary use.</dd></div>
           </dl>
         </div>
