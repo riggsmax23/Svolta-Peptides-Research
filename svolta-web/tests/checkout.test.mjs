@@ -8,6 +8,8 @@ import { randomUUID } from 'node:crypto';
 import { normalizeRequest, saveRequest, getOwnedOrder, ownerAuthorized, hash, requireSameOrigin, readJson, cookieToken, sessionCookie } from '../src/server/checkout.mjs';
 import { prepareInvoice, renderInvoice, sendInvoice, markManuallySent } from '../src/server/invoice.mjs';
 import { orderStore, recordAnalytics } from '../src/server/store.mjs';
+import { orderTotalCents } from '../src/lib/shipping.mjs';
+import { orderConfirmationEmail } from '../src/server/brevo.mjs';
 import { priceLabel, productSchema, shopVariants } from '../src/lib/catalog.ts';
 const products = JSON.parse(readFileSync(new URL('../src/data/catalog.json', import.meta.url))).products.map(product => productSchema.parse(product));
 const catalog = shopVariants(products);
@@ -150,4 +152,23 @@ test('analytics aggregates counts without visitor records and removes expired da
   const columns = db.prepare('PRAGMA table_info(analytics_daily)').all().map(row => row.name);
   assert.deepEqual(columns, ['day', 'path', 'event', 'count']);
   db.close();
+});
+
+test('checkout adds $14 shipping up to $150 and none above it, whatever the browser sends', async () => {
+  const { store } = database();
+  const options = { shipping: settings.shipping };
+  const place = items => saveRequest(store, input({ items }), catalog, owner, ip, Date.now(), options);
+  const small = await place([{ productId: 'bpc-157', quantity: 3 }]);
+  assert.deepEqual([small.estimatedSubtotalCents, small.estimatedShippingCents, orderTotalCents(small)], [14997, 1400, 16397]);
+  const large = await place([{ productId: 'bpc-157', quantity: 4 }]);
+  assert.deepEqual([large.estimatedSubtotalCents, large.estimatedShippingCents, orderTotalCents(large)], [19996, 0, 19996]);
+  assert.match(orderConfirmationEmail(small, settings).text, /Shipping: \$14\.00\nEstimated total: \$163\.97/);
+  assert.match(orderConfirmationEmail(large, settings).text, /Shipping: Free\nEstimated total: \$199\.96/);
+  await assert.rejects(saveRequest(store, input({ estimatedShippingCents: 0 }), catalog, owner, ip, Date.now(), options), e => e.status === 400);
+});
+test('advertised free-shipping threshold matches checkout and the rate stays out of site copy', () => {
+  const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
+  const offer = `over $${settings.shipping.freeOverCents / 100}`;
+  const copy = [read('../src/data/site-content.json'), read('../src/app/layout.tsx'), read('../src/app/[section]/page.tsx')];
+  for (const text of copy) { assert.ok(text.toLowerCase().includes(offer)); assert.ok(!text.includes(`$${settings.shipping.flatRateCents / 100}`)); }
 });

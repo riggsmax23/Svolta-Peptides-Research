@@ -69,7 +69,7 @@ export function Header({
         <div className="nav-tools">
           <a href="/account/" className="header-account" aria-label="Your account"><UserRound size={19} /></a>
           <a href="/cart/" className="header-cart" aria-label={`Cart, ${count} items`}><ShoppingBag size={19} /><span className="cart-count">{count}</span></a>
-          <a href="/contact/" className="header-contact">Get in touch <ArrowUpRight size={16} /></a>
+          <a href="/compounds/" className="header-shop">Shop</a>
           <button
             className="mobile-menu"
             aria-label={open ? "Close navigation" : "Open navigation"}

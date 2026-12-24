@@ -5,7 +5,7 @@
       "name": "Retatrutide",
       "identity": "Retatrutide (Reta, RT-3, GLP-3 RT)",
       "category": "Single compound",
-      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
+      "description": "Retatrutide for laboratory research. Not for human or veterinary use.",
       "available": false,
       "image": "/brand/retatrutide-10mg.webp",
       "cardImage": "/brand/retatrutide-10mg-float.webp",
@@ -33,7 +33,7 @@
       "name": "Tirzepatide",
       "identity": "Tirzepatide (GLP-2 TZ)",
       "category": "Single compound",
-      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
+      "description": "Tirzepatide for laboratory research. Not for human or veterinary use.",
       "available": false,
       "image": "/brand/tirzepatide-lab.webp",
       "cardImage": "/brand/tirzepatide-float.webp",
@@ -61,7 +61,7 @@
       "name": "BPC-157",
       "identity": "BPC-157",
       "category": "Single compound",
-      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
+      "description": "BPC-157 for laboratory research. Not for human or veterinary use.",
       "available": false,
       "image": "/brand/bpc-157-lab.webp",
       "cardImage": "/brand/bpc-157-10mg.webp",
@@ -84,7 +84,7 @@
       "name": "NAD+",
       "identity": "NAD+",
       "category": "Single compound",
-      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
+      "description": "NAD+ for laboratory research. Not for human or veterinary use.",
       "available": false,
       "image": "/brand/nad-plus-lab.webp",
       "cardImage": "/brand/nad-plus-float.webp",
@@ -95,14 +95,15 @@
           "massMg": 500,
           "priceCents": 5999
         }
-      ]
+      ],
+      "researchOverview": "NAD+ is nicotinamide adenine dinucleotide, a coenzyme found in living cells and studied for its part in redox reactions."
     },
     {
       "id": "wolverine-stack",
       "name": "Wolverine Stack",
       "identity": "BPC-157 + TB-500",
       "category": "Research blend",
-      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
+      "description": "Wolverine Stack for laboratory research. Not for human or veterinary use.",
       "available": false,
       "image": "/brand/wolverine-lab.webp",
       "cardImage": "/brand/wolverine-float.webp",
@@ -132,7 +133,7 @@
       "name": "GHK-Cu",
       "identity": "GHK-Cu (copper tripeptide)",
       "category": "Single compound",
-      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
+      "description": "GHK-Cu for laboratory research. Not for human or veterinary use.",
       "available": false,
       "image": "/brand/ghk-cu-lab.webp",
       "cardImage": "/brand/ghk-cu-float.webp",
@@ -155,7 +156,7 @@
       "name": "KLOW Stack",
       "identity": "GHK-Cu + KPV + TB-500 + BPC-157",
       "category": "Research blend",
-      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
+      "description": "KLOW Stack for laboratory research. Not for human or veterinary use.",
       "available": false,
       "image": "/brand/klow-lab.webp",
       "cardImage": "/brand/klow-float.webp",
@@ -186,7 +187,7 @@
       "name": "CJC-1295 + Ipamorelin",
       "identity": "CJC-1295 (No DAC) + Ipamorelin",
       "category": "Research blend",
-      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
+      "description": "CJC-1295 + Ipamorelin for laboratory research. Not for human or veterinary use.",
       "available": false,
       "image": "/brand/cjc-ipamorelin-lab.webp",
       "cardImage": "/brand/cjc-ipamorelin-float.webp",
@@ -205,14 +206,14 @@
           "priceCents": 5999
         }
       ],
-      "researchOverview": "This blend combines CJC-1295 without DAC, a 29-amino-acid GHRH analogue, with ipamorelin, a synthetic pentapeptide, in a single vial. Each 10 mg vial is labeled to contain 5 mg of CJC-1295 without DAC and 5 mg of ipamorelin.\n\nThe two components target different receptors. CJC-1295 without DAC, also known as modified GRF (1–29), acts as a GHRH-receptor agonist. Ipamorelin, Aib-His-D-2-Nal-D-Phe-Lys-NH₂, is a selective agonist at the ghrelin receptor, GHS-R1a. Pairing these receptor targets is a common approach in growth-hormone-axis research, while a pre-blended vial provides a defined formulation for studying both pathways.\n\nFor laboratory research use only. Not for human or veterinary use."
+      "researchOverview": "A blend of CJC-1295 without DAC, a 29-amino-acid GHRH analogue, and ipamorelin, a synthetic pentapeptide. Each 10 mg vial is labeled to contain 5 mg of each. The two act at different receptors: CJC-1295 without DAC at the GHRH receptor, and ipamorelin at the ghrelin receptor (GHS-R1a)."
     },
     {
       "id": "mots-c",
       "name": "MOTS-c",
       "identity": "MOTS-c",
       "category": "Single compound",
-      "description": "Laboratory research catalog entry. Supplier specifications and batch documentation are pending review. Not for human or veterinary use.",
+      "description": "MOTS-c for laboratory research. Not for human or veterinary use.",
       "available": false,
       "image": "/brand/mots-c-lab.webp",
       "cardImage": "/brand/mots-c-float.webp",
@@ -234,7 +235,7 @@
           "priceCents": 14999
         }
       ],
-      "researchOverview": "MOTS-c is a 16-amino-acid mitochondrial-derived peptide. Its naturally occurring sequence is encoded within mitochondrial DNA rather than the nuclear genome, placing it among a small group of mitochondrial-derived peptides studied in laboratory research.\n\nThe synthetic research compound is supplied as a lyophilized powder in 10 mg, 20 mg, and 40 mg vials. Three supplied batch Certificates of Analysis are available in full, covering these strengths. Each includes an HPLC chromatogram, laboratory report number, and verification code for checking with the issuing laboratory. The reports state purity above 99% for the tested batches; they do not independently verify Svolta inventory.\n\nStore sealed and protected from light. For laboratory research use only. Not for human or veterinary use."
+      "researchOverview": "MOTS-c is a 16-amino-acid peptide encoded in mitochondrial DNA rather than the nuclear genome. It belongs to a small group of mitochondrial-derived peptides studied in laboratory research."
     }
   ],
   "settings": {
@@ -248,7 +249,7 @@
   },
   "documents": {
     "about": {
-      "title": "Research fuels a brighter tomorrow.",
+      "title": "A turning point.",
       "intro": "",
       "sections": [
         "hero",
@@ -280,11 +281,12 @@
         }
       ],
       "paragraphs": [
-        "Svolta Peptides Research is developing a focused catalog of laboratory research compounds with an emphasis on clear scientific information and accessible documentation. Supplier relationships, product specifications and testing records remain under review. This private development site is an opportunity to refine that experience before any launch."
+        "In Italian, svolta means turning point. We started Svolta to be one for the research compound industry.",
+        "We supply amino acid compounds for laboratory research, making well-documented materials accessible to researchers, with responsible practices and fair pricing."
       ]
     },
     "contact": {
-      "title": "Start a conversation.",
+      "title": "Contact us.",
       "intro": "",
       "sections": [
         "hero",
@@ -316,7 +318,8 @@
         }
       ],
       "paragraphs": [
-        "Business contact: maxwell@svoltapeptideresearch.com. Please do not send sensitive information by email."
+        "Questions about a compound, a lab report or an order? Email maxwell@svoltapeptideresearch.com.",
+        "Please leave sensitive information out of your email."
       ]
     },
     "home": {
@@ -357,10 +360,10 @@
   "articles": [
     {
       "productId": "glp-2-tz",
-      "title": "GLP-2 (TZ): research reference",
-      "summary": "Tirzepatide research context, with a clear distinction between the commercial catalog name and the molecule described in the literature.",
-      "overview": "Tirzepatide is a synthetic 39-amino-acid peptide that activates both the GIP and GLP-1 receptors and carries a C20 fatty diacid side chain. It is supplied as a lyophilized powder in 10 mg, 20 mg, and 30 mg vials.\n\nIts dual-receptor activity distinguishes it from semaglutide, which targets the GLP-1 receptor alone, and retatrutide, which additionally activates the glucagon receptor. These differences provide distinct receptor profiles for comparative incretin research.\n\nThree supplied batch Certificates of Analysis are available in full, covering the 10 mg, 20 mg, and 30 mg fills. Each includes an HPLC chromatogram, laboratory report number, and verification code for checking with the issuing laboratory. The reports state purity above 99% for the tested batches; they do not independently verify Svolta inventory.\n\nStore sealed and protected from light. For laboratory research use only. Not for human or veterinary use.",
-      "identityText": "The intended scientific identity is tirzepatide, also reported as LY3298176. “GLP-2 (TZ)” is a Svolta catalog name; it should not be interpreted as a claim that the material is the naturally occurring GLP-2 hormone.",
+      "title": "GLP-2 (TZ)",
+      "summary": "Receptor studies, mouse experiments and early clinical work on the molecule reported as LY3298176.",
+      "overview": "Tirzepatide is a synthetic 39-amino-acid peptide that activates the GIP and GLP-1 receptors and carries a C20 fatty diacid side chain. It appears in the literature as LY3298176.",
+      "identityText": "The intended identity is tirzepatide, also reported as LY3298176. “GLP-2 (TZ)” is a catalog name and does not refer to the naturally occurring GLP-2 hormone.",
       "molecularNotes": "Supplier-specific sequence, molecular mass, salt/counterion, water content and analytical identity have not been verified. Numerical molecular values and storage or stability instructions are intentionally withheld until supported by appropriate records.",
       "evidenceLabel": "Preclinical and clinical literature",
       "status": "published",
@@ -371,7 +374,7 @@
       "sections": [
         {
           "id": "background",
-          "title": "Compound identification",
+          "title": "Background",
           "body": "Coskun and colleagues described LY3298176 as a modified peptide with activity at GIP and GLP-1 receptors.",
           "citationIds": [
             "coskun-2018"
@@ -379,23 +382,11 @@
         },
         {
           "id": "models",
-          "title": "Experimental context",
-          "body": "The 2018 study combined receptor assays, mouse experiments and early human investigation. These are different evidence settings and must be interpreted separately. Receptor activity is a research characteristic, not a guarantee about a catalog material.",
+          "title": "Reading the findings",
+          "body": "The 2018 study combined receptor assays, mouse experiments and early human investigation. These are different evidence settings and should be read separately.",
           "citationIds": [
             "coskun-2018"
           ]
-        },
-        {
-          "id": "limits",
-          "title": "Evidence and interpretation",
-          "body": "These references describe the materials and experimental conditions in the cited publications. They do not verify the identity, purity, stability or suitability of a Svolta catalog vial. Supplier specifications and authentic batch documentation remain pending. No human or veterinary use is intended.",
-          "citationIds": []
-        },
-        {
-          "id": "documentation",
-          "title": "Material verification",
-          "body": "A literature identifier is not a batch identity test. Before any publication of physical specifications, supplier records must establish sequence, composition, format and analytical identity. Literature concerning pharmaceutical preparations does not establish equivalence of this provisional catalog entry.",
-          "citationIds": []
         }
       ],
       "references": [
@@ -412,10 +403,10 @@
     },
     {
       "productId": "bpc-157",
-      "title": "BPC-157: research reference",
-      "summary": "A preclinical literature starting point for BPC-157, emphasizing what animal pharmacokinetic experiments can and cannot establish.",
-      "overview": "BPC-157 is a synthetic 15-amino-acid peptide whose sequence corresponds to a fragment of body protection compound, a protein originally described in gastric juice.\n\nIt is supplied as a lyophilized powder in 10 mg and 20 mg vials. The supplied Certificates of Analysis report purity above 99% for the tested batches; these reports do not independently verify Svolta inventory. Store sealed and protected from light.\n\nFor laboratory research use only. Not for human or veterinary use.",
-      "identityText": "BPC-157 is described as a synthetic peptide containing fifteen amino-acid residues. The provisional catalog identity and listed mass must still be checked against actual supplier documentation.",
+      "title": "BPC-157",
+      "summary": "What animal studies report about how BPC-157 is distributed and cleared.",
+      "overview": "BPC-157 is a synthetic 15-amino-acid peptide. Its sequence corresponds to a fragment of body protection compound, a protein originally described in gastric juice.",
+      "identityText": "BPC-157 is described in the literature as a synthetic peptide of fifteen amino-acid residues.",
       "molecularNotes": "Supplier-specific sequence, molecular mass, salt/counterion, water content and analytical identity have not been verified. Numerical molecular values and storage or stability instructions are intentionally withheld until supported by appropriate records.",
       "evidenceLabel": "Preclinical research",
       "status": "published",
@@ -426,7 +417,7 @@
       "sections": [
         {
           "id": "background",
-          "title": "Scientific background",
+          "title": "Background",
           "body": "The cited 2022 primary study examined the disposition of BPC157 in rats and dogs, including pharmacokinetics, distribution, metabolism and excretion.",
           "citationIds": [
             "bpc-adme-2022"
@@ -434,23 +425,11 @@
         },
         {
           "id": "models",
-          "title": "Preclinical findings in context",
-          "body": "The investigators reported species-specific pharmacokinetic observations. These findings describe their experimental material and models; they should not be translated into a human schedule, treatment recommendation or storage instruction.",
+          "title": "Reading the findings",
+          "body": "The investigators reported species-specific pharmacokinetic observations. The findings describe their own material and models, and do not translate into a human schedule or recommendation.",
           "citationIds": [
             "bpc-adme-2022"
           ]
-        },
-        {
-          "id": "limits",
-          "title": "Limitations of the evidence",
-          "body": "These references describe the materials and experimental conditions in the cited publications. They do not verify the identity, purity, stability or suitability of a Svolta catalog vial. Supplier specifications and authentic batch documentation remain pending. No human or veterinary use is intended.",
-          "citationIds": []
-        },
-        {
-          "id": "documentation",
-          "title": "Questions for supplier verification",
-          "body": "Sequence identity, counterion, content, physical format and batch evidence remain unverified for the Svolta entry. A catalog listing or literature citation does not verify the contents of a vial.",
-          "citationIds": []
         }
       ],
       "references": [
@@ -467,10 +446,10 @@
     },
     {
       "productId": "ghk-cu",
-      "title": "GHK-Cu: research reference",
-      "summary": "An introduction to a copper-associated tripeptide and primary animal-model work on extracellular matrix biology.",
-      "overview": "GHK-Cu is the copper(II) complex of the tripeptide Gly-His-Lys, also known as copper tripeptide-1. This synthetic copper-tripeptide complex is supplied as a lyophilized powder in 50 mg and 100 mg vials.\n\nTwo supplied batch Certificates of Analysis are available in full, covering the 50 mg and 100 mg fills. Each includes an HPLC chromatogram, laboratory report number, and verification code for checking with the issuing laboratory. The reports state purity above 99% for the tested batches; they do not independently verify Svolta inventory.\n\nStore sealed and protected from light. For laboratory research use only. Not for human or veterinary use.",
-      "identityText": "GHK denotes glycyl-L-histidyl-L-lysine; the Cu designation indicates a copper complex. Supplier-specific complex composition, counterions and content must be independently established.",
+      "title": "GHK-Cu",
+      "summary": "A rat wound-chamber study of GHK-Cu and connective tissue.",
+      "overview": "GHK-Cu is the copper(II) complex of the tripeptide Gly-His-Lys, also known as copper tripeptide-1.",
+      "identityText": "GHK denotes glycyl-L-histidyl-L-lysine. Cu indicates its copper complex.",
       "molecularNotes": "Supplier-specific sequence, molecular mass, salt/counterion, water content and analytical identity have not been verified. Numerical molecular values and storage or stability instructions are intentionally withheld until supported by appropriate records.",
       "evidenceLabel": "Preclinical research",
       "status": "published",
@@ -481,7 +460,7 @@
       "sections": [
         {
           "id": "background",
-          "title": "Compound background",
+          "title": "Background",
           "body": "Maquart and colleagues investigated GHK-Cu in experimental wound chambers in rats. Their analysis concerned connective tissue accumulation and related biochemical endpoints.",
           "citationIds": [
             "maquart-1993"
@@ -489,23 +468,11 @@
         },
         {
           "id": "models",
-          "title": "Experimental findings",
-          "body": "The study reported changes in extracellular matrix-associated measurements in that animal model. This is preclinical evidence; it does not demonstrate a human treatment outcome or show what an untested catalog vial contains.",
+          "title": "Reading the findings",
+          "body": "The study reported changes in extracellular matrix measurements in that animal model. This is preclinical evidence and does not demonstrate a human outcome.",
           "citationIds": [
             "maquart-1993"
           ]
-        },
-        {
-          "id": "limits",
-          "title": "Evidence limitations",
-          "body": "These references describe the materials and experimental conditions in the cited publications. They do not verify the identity, purity, stability or suitability of a Svolta catalog vial. Supplier specifications and authentic batch documentation remain pending. No human or veterinary use is intended.",
-          "citationIds": []
-        },
-        {
-          "id": "documentation",
-          "title": "Material-specific questions",
-          "body": "The catalog lists provisional 50 mg and 100 mg vial options. Copper content, complex stoichiometry, peptide content and supplier-specific molecular values need authentic documentation. No purity percentage is currently available.",
-          "citationIds": []
         }
       ],
       "references": [
@@ -522,10 +489,10 @@
     },
     {
       "productId": "glp-3-rt",
-      "title": "GLP-3 (RT): research reference",
-      "summary": "Retatrutide literature context, distinguishing triple-receptor research from the provisional GLP-3 (RT) catalog label.",
-      "overview": "Retatrutide is a synthetic peptide that activates three receptors: GIP, GLP-1, and glucagon. This triple-agonist profile distinguishes it from semaglutide, a single-receptor agonist, and tirzepatide, a dual-receptor agonist.\n\nDeveloped by Eli Lilly under the research code LY3437943, retatrutide features a fatty-acid side chain that supports albumin binding, similar to semaglutide and tirzepatide. Its additional activity at the glucagon receptor sets it apart from the other incretin peptides in this catalog.\n\nGLP-3 (RT), the catalog designation for retatrutide, is a synthetic 39-amino-acid peptide listed as a lyophilized powder in 10 mg, 20 mg, and 30 mg vials. The supplied Certificates of Analysis report purity above 99% for the tested batches; these reports do not independently verify Svolta inventory. Store sealed and protected from light. For laboratory research use only. Not for human or veterinary use.",
-      "identityText": "The intended identity is retatrutide. “GLP-3 (RT)” is a commercial catalog designation, not the name of a native GLP-3 hormone and not proof of identity or regulatory eligibility.",
+      "title": "GLP-3 (RT)",
+      "summary": "A phase 2 study of the triple receptor agonist reported as LY3437943.",
+      "overview": "Retatrutide is a synthetic 39-amino-acid peptide that activates the GIP, GLP-1 and glucagon receptors. It appears in the literature as LY3437943.",
+      "identityText": "The intended identity is retatrutide, also reported as LY3437943. “GLP-3 (RT)” is a catalog name. There is no native GLP-3 hormone.",
       "molecularNotes": "Supplier-specific sequence, molecular mass, salt/counterion, water content and analytical identity have not been verified. Numerical molecular values and storage or stability instructions are intentionally withheld until supported by appropriate records.",
       "evidenceLabel": "Clinical literature",
       "status": "published",
@@ -536,7 +503,7 @@
       "sections": [
         {
           "id": "background",
-          "title": "Research background",
+          "title": "Background",
           "body": "The cited 2023 phase 2 study examined retatrutide, described as a GIP, GLP-1 and glucagon receptor agonist, in a controlled clinical setting.",
           "citationIds": [
             "jastreboff-2023"
@@ -544,23 +511,11 @@
         },
         {
           "id": "models",
-          "title": "Reading clinical evidence",
-          "body": "That randomized trial evaluated defined trial material, participants and outcomes. Its results cannot be generalized to unverified supplier materials, other formulations or a research catalog entry. This page omits treatment schedules and administration instructions.",
+          "title": "Reading the findings",
+          "body": "The randomized trial evaluated defined trial material, participants and outcomes. Its results cannot be generalized to other materials or formulations.",
           "citationIds": [
             "jastreboff-2023"
           ]
-        },
-        {
-          "id": "limits",
-          "title": "Limitations and boundaries",
-          "body": "These references describe the materials and experimental conditions in the cited publications. They do not verify the identity, purity, stability or suitability of a Svolta catalog vial. Supplier specifications and authentic batch documentation remain pending. No human or veterinary use is intended.",
-          "citationIds": []
-        },
-        {
-          "id": "documentation",
-          "title": "Identity before specification",
-          "body": "Vial masses and physical format remain provisional. Batch identity, composition, stability and documentary evidence have not been established. Current legal and provider eligibility must be reviewed separately before any transaction activation.",
-          "citationIds": []
         }
       ],
       "references": [
@@ -632,10 +587,10 @@
     },
     {
       "productId": "wolverine-stack",
-      "title": "Wolverine Stack: research reference",
-      "summary": "Research context for the BPC-157 and TB-500 blend, based on literature about the individual ingredients.",
-      "overview": "Wolverine Stack is a co-formulated research blend of BPC-157 and TB-500, supplied as a lyophilized powder in 10 mg and 20 mg total-peptide vials. The 20 mg option is labeled to contain 10 mg of BPC-157 and 10 mg of TB-500.\n\nThe supplied batch Certificates of Analysis report purity above 99% for the tested batches; they do not independently verify Svolta inventory.\n\nStore sealed and protected from light. For laboratory research use only. Not for human or veterinary use.",
-      "identityText": "Wolverine combines BPC-157 and TB-500. Supplier documentation is needed to confirm the composition of each listed size.",
+      "title": "Wolverine Stack",
+      "summary": "Separate studies of BPC-157 and TB-500. None of them tested the blend.",
+      "overview": "A blend of BPC-157 and TB-500 in equal parts. The 10 mg vial is labeled to contain 5 mg of each, and the 20 mg vial 10 mg of each.",
+      "identityText": "A blend of BPC-157 and TB-500.",
       "molecularNotes": "Supplier-specific sequence, molecular mass, salt/counterion, water content and analytical identity have not been verified. Numerical molecular values and storage or stability instructions are intentionally withheld until supported by appropriate records.",
       "evidenceLabel": "Ingredient evidence only",
       "status": "published",
@@ -645,38 +600,20 @@
       "seoDescription": "Scientific background, evidence limitations and primary references for Wolverine Stack. Laboratory research only.",
       "sections": [
         {
-          "id": "formulation",
-          "title": "Confirmed catalog formulation",
-          "body": "The blend contains BPC-157 and TB-500. The catalog lists total vial contents. The amount of each ingredient is pending supplier confirmation.",
-          "citationIds": []
-        },
-        {
           "id": "ingredients",
-          "title": "Ingredient research context",
-          "body": "The cited BPC-157 work concerns rats and dogs. The TB-500 reference is an analytical investigation of a specific preparation. Their methods and findings do not test the combined Wolverine formulation.",
+          "title": "The ingredients",
+          "body": "The cited BPC-157 work concerns rats and dogs. The TB-500 reference is an analytical study of one preparation. Neither tested the two together.",
           "citationIds": [
             "bpc-adme-2022"
           ]
         },
         {
           "id": "tb-identity",
-          "title": "TB-500 identity requires care",
-          "body": "Ho and colleagues analyzed N-acetylated LKKTETQ in a preparation called TB-500. A catalog name alone does not establish that a supplier uses this same peptide species. It should not be silently equated with full-length thymosin β4.",
+          "title": "TB-500 identity",
+          "body": "Ho and colleagues analyzed N-acetylated LKKTETQ in a preparation called TB-500. A catalog name alone does not show that a supplier uses this same peptide, and it should not be equated with full-length thymosin β4.",
           "citationIds": [
             "ho-2012"
           ]
-        },
-        {
-          "id": "limits",
-          "title": "No combined-formulation claim",
-          "body": "Ingredient studies are not evidence that this exact combination has been studied, is compatible or has additive effects. No study of this exact Svolta formulation is cited here. Supplier documentation is pending for the exact formulation.",
-          "citationIds": []
-        },
-        {
-          "id": "documentation",
-          "title": "Outstanding documentation",
-          "body": "These references describe the materials and experimental conditions in the cited publications. They do not verify the identity, purity, stability or suitability of a Svolta catalog vial. Supplier specifications and authentic batch documentation remain pending. No human or veterinary use is intended.",
-          "citationIds": []
         }
       ],
       "references": [
@@ -702,10 +639,10 @@
     },
     {
       "productId": "klow-stack",
-      "title": "KLOW Stack: research reference",
-      "summary": "Research context for the four ingredients commonly listed in the KLOW blend.",
-      "overview": "KLOW is a multi-peptide research blend supplied as a lyophilized powder. Each vial is labeled to contain 80 mg total peptide: 50 mg GHK-Cu, 10 mg KPV, 10 mg TB-500, and 10 mg BPC-157.\n\nThe supplied batch Certificate of Analysis reports purity above 99% for the tested batch; it does not independently verify Svolta inventory. Store sealed and protected from light. For laboratory research use only. Not for human or veterinary use.",
-      "identityText": "The KLOW listing identifies the ingredients. Component amounts, composition and compatibility are pending supplier documentation.",
+      "title": "KLOW Stack",
+      "summary": "Separate studies of GHK-Cu, KPV, TB-500 and BPC-157. None of them tested the blend.",
+      "overview": "A four-peptide blend. Each vial is labeled to contain 80 mg in total: 50 mg GHK-Cu, 10 mg KPV, 10 mg TB-500 and 10 mg BPC-157.",
+      "identityText": "A blend of GHK-Cu, KPV, TB-500 and BPC-157.",
       "molecularNotes": "Supplier-specific sequence, molecular mass, salt/counterion, water content and analytical identity have not been verified. Numerical molecular values and storage or stability instructions are intentionally withheld until supported by appropriate records.",
       "evidenceLabel": "Ingredient evidence only",
       "status": "published",
@@ -715,15 +652,9 @@
       "seoDescription": "Scientific background, evidence limitations and primary references for KLOW Stack. Laboratory research only.",
       "sections": [
         {
-          "id": "formulation",
-          "title": "Confirmed catalog formulation",
-          "body": "The catalog lists a provisional 80 mg total blend per vial. Individual ingredient amounts are pending supplier confirmation.",
-          "citationIds": []
-        },
-        {
           "id": "ingredients",
-          "title": "Ingredient research context",
-          "body": "GHK-Cu has been studied in rat wound models; KPV has been examined in cell and mouse intestinal-inflammation models. BPC-157 has preclinical disposition literature. The references are ingredient-specific starting points, not a study of this mixture.",
+          "title": "The ingredients",
+          "body": "GHK-Cu has been studied in rat wound models, KPV in cell and mouse intestinal-inflammation models, and BPC-157 in preclinical disposition work. None tested this mixture.",
           "citationIds": [
             "maquart-1993",
             "dalmasso-2008",
@@ -732,23 +663,11 @@
         },
         {
           "id": "tb-identity",
-          "title": "TB-500 identity requires care",
-          "body": "Ho and colleagues analyzed N-acetylated LKKTETQ in a preparation called TB-500. A catalog name alone does not establish that a supplier uses this same peptide species. It should not be silently equated with full-length thymosin β4.",
+          "title": "TB-500 identity",
+          "body": "Ho and colleagues analyzed N-acetylated LKKTETQ in a preparation called TB-500. A catalog name alone does not show that a supplier uses this same peptide, and it should not be equated with full-length thymosin β4.",
           "citationIds": [
             "ho-2012"
           ]
-        },
-        {
-          "id": "limits",
-          "title": "No combined-formulation claim",
-          "body": "Ingredient studies are not evidence that this exact combination has been studied, is compatible or has additive effects. No study of this exact Svolta formulation is cited here. Supplier documentation is pending for the exact formulation.",
-          "citationIds": []
-        },
-        {
-          "id": "documentation",
-          "title": "Outstanding documentation",
-          "body": "These references describe the materials and experimental conditions in the cited publications. They do not verify the identity, purity, stability or suitability of a Svolta catalog vial. Supplier specifications and authentic batch documentation remain pending. No human or veterinary use is intended.",
-          "citationIds": []
         }
       ],
       "references": [

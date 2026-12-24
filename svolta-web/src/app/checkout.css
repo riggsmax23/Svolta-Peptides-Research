@@ -63,3 +63,5 @@
 .crm-notes .button{justify-self:start}
 .brevo-panel{border:1px solid #cfdee5;padding:14px 18px;margin:0 0 22px;font-size:.84rem;line-height:1.8;color:#3c5a6c}.brevo-panel summary{cursor:pointer;font-weight:600;color:var(--navy)}.brevo-panel ul{margin:10px 0;padding-left:18px}.brevo-panel p{margin:0 0 10px}
 .auth-panel>.text-button{justify-self:start}.auth-panel>.auth-reset{margin-top:0}
+
+.free-shipping-note { margin: 14px 0; padding: 12px 14px; border-radius: 8px; background: #e3f0f8; color: var(--navy); font-size: 14px; font-weight: 600; }

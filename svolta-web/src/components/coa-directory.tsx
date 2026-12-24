@@ -59,13 +59,12 @@ export function ReportButton({
         >
           <div className="coa-dialog-head">
             <div>
-              <span className="eyebrow">SUPPLIED LABORATORY REPORT</span>
               <h2>
                 {name} · {report.strengthMg} mg
               </h2>
             </div>
             <button autoFocus className="button outline" onClick={close}>
-              Close ×
+              Close
             </button>
           </div>
           <dl className="coa-details">
@@ -104,9 +103,9 @@ export function ReportButton({
             </div>
           )}
           <p className="coa-caveat">
-            Results describe the sample and batch in this report. Authenticity
-            and applicability to Svolta inventory have not been independently
-            confirmed.
+            Results describe the sample and batch in this report. We have not
+            independently confirmed the report or that it applies to every
+            Svolta vial.
           </p>
           <div className="coa-actions">
             <a
@@ -115,14 +114,14 @@ export function ReportButton({
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open original PDF ↗
+              Open original PDF
             </a>
             <a
               className="button outline"
               href={coaAsset(report.id, "pdf", true)}
               download
             >
-              Download PDF ↓
+              Download PDF
             </a>
           </div>
           <img
@@ -146,27 +145,32 @@ export function StrengthReports({
 }) {
   const matching = reportsForStrength(reports, strength);
   return (
-    <div className="strength-reports">
-      <h3>{strength} mg · Batch documentation</h3>
+    <div className="strength-reports" id="documentation">
+      <h2>{strength} mg lab report</h2>
       {matching.length ? (
-        matching.map((report) => (
-          <div className="coa-batch" key={report.id}>
-            <p>
-              {report.batch} · {report.reportNumber}
-              {report.current ? " · Current batch (designated)" : ""}
-            </p>
-            <ReportButton report={report} name={name} />
-          </div>
-        ))
+        <>
+          {matching.map((report) => (
+            <div className="coa-batch" key={report.id}>
+              <p>
+                {report.purity && <strong>{report.purity}%</strong>}
+                <span>
+                  {report.purity && "Purity reported by "}{report.lab}
+                  <br />
+                  {report.batch} · {report.reportNumber}
+                  {report.current ? " · Current batch" : ""}
+                </span>
+              </p>
+              <ReportButton report={report} name={name} />
+            </div>
+          ))}
+          <p className="coa-caveat">
+            Covers the batch it names. We have not independently confirmed that
+            it applies to every Svolta vial.
+          </p>
+        </>
       ) : (
-        <p role="status">
-          Documentation pending — no supplied report for {strength} mg.
-        </p>
+        <p role="status">Coming soon.</p>
       )}
-      <p className="muted">
-        Reports apply only to the identified sample, strength and batch; they do
-        not establish which batch will fulfill an order.
-      </p>
     </div>
   );
 }
@@ -210,7 +214,7 @@ export function CoaDirectory({
           Search reports
           <input
             type="search"
-            placeholder="Compound, strength, batch or report"
+            placeholder="Compound, size or batch number"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -231,18 +235,15 @@ export function CoaDirectory({
           </select>
         </label>
       </div>
-      <p role="status">
-        {rows.length} matching {rows.length === 1 ? "entry" : "entries"}
-      </p>
       <div className="coa-table-wrap">
         <table className="coa-table">
-          <caption>Certificates by compound, vial strength and batch</caption>
+          <caption>Lab reports by compound, vial size and batch</caption>
           <thead>
             <tr>
-              <th scope="col">Compound / strength</th>
-              <th scope="col">Batch / report</th>
-              <th scope="col">Reported content</th>
-              <th scope="col">Reported purity</th>
+              <th scope="col">Compound</th>
+              <th scope="col">Batch and report</th>
+              <th scope="col">Measured content</th>
+              <th scope="col">Purity</th>
               <th scope="col">Document</th>
             </tr>
           </thead>
@@ -255,7 +256,7 @@ export function CoaDirectory({
                     {variant.massMg} mg
                     {product.category === "Research blend" ? " total" : ""}
                   </span>
-                  <small>{report?.identity || product.identity}</small>
+                  {product.identity !== product.name && <small>{product.identity}</small>}
                 </td>
                 <td>
                   {report ? (
@@ -263,24 +264,24 @@ export function CoaDirectory({
                       {report.batch}
                       <span>{report.reportNumber}</span>
                       {report.current && (
-                        <small>Current batch (designated)</small>
+                        <small>Current batch</small>
                       )}
                     </>
                   ) : (
-                    "Pending"
+                    "Coming soon"
                   )}
                 </td>
                 <td>
                   {report?.netContentMg
                     ? `${report.netContentMg} mg`
-                    : "Not supplied"}
+                    : "–"}
                 </td>
-                <td>{report?.purity ? `${report.purity}%` : "Not supplied"}</td>
+                <td>{report?.purity ? `${report.purity}%` : "–"}</td>
                 <td>
                   {report ? (
                     <ReportButton report={report} name={product.name} />
                   ) : (
-                    <span>Documentation pending</span>
+                    <span className="coa-soon">Coming soon</span>
                   )}
                 </td>
               </tr>
@@ -289,7 +290,7 @@ export function CoaDirectory({
         </table>
       </div>
       {!rows.length && (
-        <p>No reports match. Try a different search or compound.</p>
+        <p role="status" className="empty">No reports match. Try another compound or batch number.</p>
       )}
     </>
   );

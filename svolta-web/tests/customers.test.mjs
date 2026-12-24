@@ -185,7 +185,8 @@ test('owner access needs the owner role from Supabase; customers and forged toke
 test('shipping estimate uses the flat rate, a free-shipping threshold, or the invoice', () => {
   assert.equal(shippingEstimate(5000, { flatRateCents: null, freeOverCents: null }), null);
   assert.equal(shippingEstimate(5000, { flatRateCents: 1000, freeOverCents: null }), 1000);
-  assert.equal(shippingEstimate(15000, { flatRateCents: 1000, freeOverCents: 15000 }), 0);
+  assert.equal(shippingEstimate(15000, { flatRateCents: 1000, freeOverCents: 15000 }), 1000);
+  assert.equal(shippingEstimate(15001, { flatRateCents: 1000, freeOverCents: 15000 }), 0);
   assert.equal(shippingEstimate(14999, { flatRateCents: 1000, freeOverCents: 15000 }), 1000);
 });
 

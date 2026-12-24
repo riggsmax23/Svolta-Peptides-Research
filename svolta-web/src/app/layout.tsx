@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/header";
-import { AgeGate, ResetAcknowledgment, CookiePreferences, SharePage } from "@/components/age-gate";
+import { RidgeDivider } from "@/components/ridge";
+import { AgeGate, ResetAcknowledgment, CookiePreferences } from "@/components/age-gate";
 import { shopProducts, settings } from "@/lib/db";
 import { CartProvider } from "@/components/cart-provider";
 import { siteDocument, pageMetadata, website } from "@/lib/site-content";
 import "./globals.css";
 import "./checkout.css";
+import "./site.css";
+import "./home.css";
+import "./pages.css";
 export const metadata: Metadata = {
   ...pageMetadata('/', 'Svolta Peptide Research', 'Explore Svolta’s laboratory research catalog, scientific references and documentation. Submit an unpaid invoice request; payment happens separately.'),
   metadataBase: new URL(website.origin),
@@ -30,16 +34,17 @@ export default function RootLayout({
       lang="en"
       style={{ "--navy": s.navy, "--cyan": s.cyan } as React.CSSProperties}
     >
-      <body>
+      <body className="site">
         <CartProvider products={shopProducts()}>
         <a className="skip" href="#main">
           Skip to content
         </a>
         <Header
           navigation={content.navigation}
-          announcement="FOR LABORATORY RESEARCH ONLY · PAYMENT BY INVOICE"
+          announcement="FREE SHIPPING OVER $150 · FOR LABORATORY RESEARCH ONLY"
         />
         <main id="main" tabIndex={-1}>{children}</main>
+        <div className="footer-ridge"><RidgeDivider /></div>
         <footer>
           <div className="footer-top">
             <div>
@@ -52,7 +57,7 @@ export default function RootLayout({
               <span className="eyebrow">EXPLORE</span>
               <a href="/compounds/">Compounds</a>
               <a href="/research/">Research Library</a>
-              <a href="/coa-library/">COA Library</a>
+              <a href="/coa/">COA Library</a>
             </div>
             <div>
               <span className="eyebrow">SVOLTA</span>
@@ -68,23 +73,18 @@ export default function RootLayout({
             <div className="footer-disclaimer">
               <span className="eyebrow">FOR LABORATORY RESEARCH ONLY</span>
               <p>
-                Not for human or veterinary use. Catalog specifications and
-                prices are provisional. Order requests are subject to review.
-                No payments are collected on this website.
+                Not for human or veterinary use. Orders are reviewed before
+                invoicing. No payments are collected on this website.
               </p>
             </div>
           </div>
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} Svolta Peptide Research</span>
             <ResetAcknowledgment />
-            <span className="dev-label">
-              <i /> PRIVATE CATALOG PREVIEW
-            </span>
           </div>
         </footer>
         <AgeGate />
         <CookiePreferences />
-        <SharePage />
         </CartProvider>
       </body>
     </html>

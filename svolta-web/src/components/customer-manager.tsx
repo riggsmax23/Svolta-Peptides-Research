@@ -1,4 +1,5 @@
 'use client';
+import { orderTotalCents } from '@/lib/shipping.mjs';
 import { useEffect, useMemo, useState } from 'react';
 import { Copy, Download, Mail, RefreshCw, Search } from 'lucide-react';
 import { money, type Order } from '@/lib/catalog';
@@ -106,6 +107,6 @@ function CustomerDetail({ id, auth, onClose, onNotes }: { id: string; auth: Owne
       try { const r = await fetch(`/api/manage/customers/${encodeURIComponent(id)}`, { method: 'PATCH', headers: { ...auth, 'Content-Type': 'application/json' }, body: JSON.stringify({ notes }) }); const body = await r.json() as { error?: string }; if (!r.ok) throw new Error(body.error); onNotes(id, notes); setSaved(true); }
       catch (e) { setError(e instanceof Error ? e.message : 'Unable to save notes.'); } finally { setSaving(false); }
     }}><label>Private notes<textarea name="notes" defaultValue={c.notes} rows={3} maxLength={5000} /></label><button className="button outline small" disabled={saving}>{saved ? 'Notes saved' : 'Save notes'}</button></form>
-    <h3>Orders</h3>{!orders.length ? <p>No orders yet.</p> : <div className="analytics-table"><table><thead><tr><th scope="col">Order</th><th scope="col">Date</th><th scope="col">Items</th><th scope="col">Shipped to</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead><tbody>{orders.map(o => <tr key={o.id}><td>{o.id}</td><td>{date(o.createdAt)}</td><td>{o.items.map(i => <span key={i.productId}>{i.name} {i.massMg} mg × {i.quantity}<br /></span>)}</td><td>{[o.customer.address1, o.customer.city, o.customer.region].filter(Boolean).join(', ')}</td><td>{money(o.invoice?.totalCents ?? o.estimatedSubtotalCents)}{o.invoice ? '' : ' est.'}</td><td>{o.status.replaceAll('_', ' ')}</td></tr>)}</tbody></table></div>}
+    <h3>Orders</h3>{!orders.length ? <p>No orders yet.</p> : <div className="analytics-table"><table><thead><tr><th scope="col">Order</th><th scope="col">Date</th><th scope="col">Items</th><th scope="col">Shipped to</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead><tbody>{orders.map(o => <tr key={o.id}><td>{o.id}</td><td>{date(o.createdAt)}</td><td>{o.items.map(i => <span key={i.productId}>{i.name} {i.massMg} mg × {i.quantity}<br /></span>)}</td><td>{[o.customer.address1, o.customer.city, o.customer.region].filter(Boolean).join(', ')}</td><td>{money(orderTotalCents(o))}{o.invoice ? '' : ' est.'}</td><td>{o.status.replaceAll('_', ' ')}</td></tr>)}</tbody></table></div>}
   </section>;
 }

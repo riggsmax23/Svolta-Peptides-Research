@@ -1,0 +1,131 @@
+/* Shared look of every public page: colors, type, header, footer, buttons and
+   first-visit panels. home.css and pages.css build on it. The product cards
+   (.product-grid) are deliberately left alone. */
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/fonts/mona-sans.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+body.site {
+  --abyss: #041a2d;
+  --deep: #0b3a5e;
+  --glacier: #1f6fa8;
+  --sky: #7dbfe2;
+  --ice: #cfe5f2;
+  --mist: #e9f3f9;
+  --snow: #f7fbfd;
+  --body: #3d5a6e;
+  --edge: 5%;
+}
+body.site :is(.home, .page, header, footer, .announcement, .cookie-settings-link, .cookie-panel, .age-modal) {
+  font-family: "Mona Sans", Arial, Helvetica, sans-serif;
+}
+:is(.home, .page) .product-grid { font-family: Arial, Helvetica, sans-serif; }
+
+/* Header */
+body.site .announcement {
+  height: 34px;
+  background: var(--navy);
+  color: var(--ice);
+  font-size: 0; /* hides the decorative stars around the message */
+  letter-spacing: 0.06em;
+}
+body.site .announcement span { font-size: 11px; }
+body.site header {
+  position: sticky;
+  top: 0;
+  height: 84px;
+  border: 0;
+  background: rgb(247 251 253 / 0.86);
+  backdrop-filter: blur(14px);
+  z-index: 40;
+}
+body.site .brand { width: 158px; height: 72px; }
+body.site .nav > a,
+body.site .nav summary { font-size: 14.5px; letter-spacing: 0; color: var(--navy); }
+body.site .nav > a:hover,
+body.site .nav summary:hover { color: var(--glacier); }
+body.site .dropdown { border: 0; border-radius: 10px; }
+body.site .dropdown a { font-size: 14px; border-radius: 6px; }
+.nav-tools > a.header-shop {
+  padding: 0 22px;
+  min-height: 44px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 550;
+  transition: background 0.25s;
+}
+.nav-tools > a.header-shop:hover { background: var(--glacier); }
+
+/* Shared type and controls */
+:is(.home, .page) h1,
+:is(.home, .page) h2 {
+  font-stretch: 116%;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  color: var(--navy);
+  text-wrap: balance;
+}
+:is(.home, .page) h2 { font-size: clamp(32px, 3.7vw, 54px); line-height: 1.06; margin: 0; }
+:is(.home, .page) .button {
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 30px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+:is(.home, .page) .button:hover:not(:disabled) { background: var(--glacier); border-color: var(--glacier); }
+:is(.home, .page) .button.light { background: #fff; border-color: #fff; color: var(--navy); }
+:is(.home, .page) .button.light:hover { background: var(--ice); border-color: var(--ice); }
+:is(.home, .page) .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 550;
+  color: var(--navy);
+}
+:is(.home, .page) .text-link svg { transition: translate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+:is(.home, .page) .text-link:hover { color: var(--glacier); }
+:is(.home, .page) .text-link:hover svg { translate: 5px 0; }
+
+/* Footer */
+body.site footer { padding-top: 56px; border: 0; background: var(--abyss); color: #fff; position: relative; }
+body.site footer::before { content: ""; position: absolute; top: 0; left: var(--edge); right: var(--edge); height: 1px; background: #1b415c; }
+body.site .footer-top .eyebrow { font-size: 14px; letter-spacing: 0; font-weight: 600; text-transform: lowercase; color: #fff; }
+body.site .footer-top .eyebrow::first-letter { text-transform: uppercase; }
+body.site .footer-top p,
+body.site .footer-top > div > a { font-size: 14.5px; line-height: 1.6; color: #b4ccdc; }
+body.site .footer-top > div > a { margin-top: 10px; }
+body.site .footer-top > div > a:hover { color: #fff; }
+body.site .footer-bottom { border-color: #1b415c; font-size: 13px; color: #b4ccdc; }
+body.site .footer-bottom span { color: inherit; }
+body.site .footer-bottom button { color: inherit; font-size: 13px; }
+body.site :is(.dev-label, .share-page) { display: none; }
+body.site .cookie-settings-link { padding: 0 var(--edge) 24px; background: var(--abyss); color: #b4ccdc; font-size: 13px; }
+
+/* First-visit panels */
+body.site :is(.cookie-panel, .age-modal) { border: 0; border-radius: 14px; }
+body.site :is(.cookie-panel, .age-modal) h2 { font-stretch: 112%; font-weight: 560; letter-spacing: -0.03em; color: var(--navy); }
+body.site .age-modal h2 { font-size: 30px; }
+body.site .age-modal :is(p, .check, .exit) { font-size: 15.5px; line-height: 1.5; color: var(--body); }
+body.site .age-modal small { font-size: 13px; line-height: 1.5; color: var(--body); }
+body.site .age-modal::backdrop { background: rgb(4 26 45 / 0.6); backdrop-filter: blur(10px); }
+body.site :is(.cookie-panel, .age-modal) .button { border-radius: 8px; font-size: 14.5px; letter-spacing: 0; }
+
+@media (max-width: 760px) {
+  body.site { --edge: 6%; }
+  body.site header { height: 70px; }
+  body.site .mobile-menu { display: grid; place-items: center; min-width: 44px; min-height: 44px; margin-right: -10px; padding: 0; }
+  body.site .nav-tools { gap: 12px; }
+  body.site .brand { width: 128px; height: 60px; }
+  .nav-tools > a.header-shop { padding: 0 16px; }
+}

@@ -1,60 +1,22 @@
 import type { ResearchArticle } from "@/lib/research";
-import { sizeLabel, type Product } from "@/lib/catalog";
+import type { Product } from "@/lib/catalog";
 import { CitationLinks, References } from "./references";
+import { PageHead } from "./page-head";
 export function ResearchArticleView({
   article,
   product,
-  draft = false,
 }: {
   article: ResearchArticle;
   product: Product;
-  draft?: boolean;
 }) {
   return (
-    <div className="research-article">
-      <div className="breadcrumb">
-        <a href="/research/">RESEARCH LIBRARY</a> /{" "}
-        {product.name.toUpperCase()}
-      </div>
-      {draft && (
-        <div className="notice">
-          ADMINISTRATOR PREVIEW · {article.status.toUpperCase()} · Saved content
-          only. Drafts are not visible in the storefront Research Library.
-        </div>
-      )}
-      <div className="article-heading">
-        <span className="eyebrow">
-          COMPOUND REFERENCE / {article.evidenceLabel.toUpperCase()}
-        </span>
-        <h1>{article.title}</h1>
-        <p>{article.summary}</p>
-        <div className="article-meta">
-          <span>
-            {article.references.length} primary{" "}
-            {article.references.length === 1 ? "source" : "sources"}
-          </span>
-          <span>Editorial source check: {article.reviewedAt}</span>
-          <span>Laboratory research only</span>
-        </div>
-      </div>
-      <div className="article-layout">
-        <aside className="article-sidebar">
-          <span className="eyebrow">ON THIS PAGE</span>
-          <a href="#identity">Compound identity</a>
-          {article.sections.map((s) => (
-            <a href={`#${s.id}`} key={s.id}>
-              {s.title}
-            </a>
-          ))}
-          <a href="#molecular">Molecular information</a>
-          <a href="#references">Primary references</a>
-          <div className="sidebar-product">
-            <span className="eyebrow">CATALOG ENTRY</span>
-            <b>{product.name}</b>
-            <p>{sizeLabel(product)}</p>
-            <a href={`/compounds/${product.id}/`}>View compound ↗</a>
-          </div>
-        </aside>
+    <div className="page">
+      <PageHead
+        title={product.name}
+        intro={article.summary}
+        back={{ href: "/research/", label: "Research library" }}
+      />
+      <div className="page-body article-layout">
         <div className="article-body">
           {article.image && (
             <figure className="article-image">
@@ -63,56 +25,41 @@ export function ResearchArticleView({
             </figure>
           )}
           <section id="identity">
-            <span className="eyebrow">IDENTITY / CONTEXT</span>
-            <h2>Understand the material.</h2>
-            <p>
-              {article.identityText}{" "}
-              {article.evidenceLabel !== "Ingredient evidence only" && (
-                <CitationLinks
-                  ids={[article.references[0].id]}
-                  references={article.references}
-                />
-              )}
-            </p>
+            <h2>Identity</h2>
+            <p>{article.identityText}</p>
           </section>
-          {article.sections.map((section, i) => (
-            <section key={section.id} id={section.id}>
-              <span className="eyebrow">
-                {String(i + 1).padStart(2, "0")} / RESEARCH NOTES
-              </span>
-              <h2>{section.title}</h2>
-              {section.body.split("\n\n").map((paragraph, index) => (
-                <p key={index}>
-                  {paragraph}
-                  {index === section.body.split("\n\n").length - 1 && (
-                    <CitationLinks
-                      ids={section.citationIds}
-                      references={article.references}
-                    />
-                  )}
-                </p>
-              ))}
-            </section>
-          ))}
-          <section id="molecular">
-            <span className="eyebrow">MATERIAL SPECIFICATIONS</span>
-            <h2>Molecular information.</h2>
-            <p>{article.molecularNotes}</p>
-          </section>
+          {article.sections.map((section) => {
+            const paragraphs = section.body.split("\n\n");
+            return (
+              <section key={section.id} id={section.id}>
+                <h2>{section.title}</h2>
+                {paragraphs.map((paragraph, index) => (
+                  <p key={index}>
+                    {paragraph}
+                    {index === paragraphs.length - 1 && (
+                      <CitationLinks
+                        ids={section.citationIds}
+                        references={article.references}
+                      />
+                    )}
+                  </p>
+                ))}
+              </section>
+            );
+          })}
           <References article={article} />
-          <div className="article-boundary">
-            <b>Research context, with boundaries.</b>
-            <p>
-              Not for human or veterinary use. No treatment, dosing or
-              administration recommendations are provided. This editorial page
-              is not a certificate of analysis, a scientific endorsement, or a
-              legal eligibility determination.
-            </p>
-          </div>
-          <a href={`/compounds/${product.id}/`} className="button">
-            Return to {product.name} ↗
-          </a>
+          <p className="page-note">
+            These papers describe the materials their authors tested. They do
+            not verify the identity, purity or suitability of any Svolta vial.
+            Not for human or veterinary use. No treatment, dosing or
+            administration guidance is provided. Sources checked{" "}
+            {article.reviewedAt}.
+          </p>
         </div>
+        <aside className="article-product">
+          <img src={product.image} alt="" width={1200} height={1200} loading="lazy" decoding="async" />
+          <a className="button" href={`/compounds/${product.id}/`}>View {product.name}</a>
+        </aside>
       </div>
     </div>
   );

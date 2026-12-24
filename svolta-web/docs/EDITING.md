@@ -18,9 +18,9 @@ Page navigation uses standard `<a href>` links. The current Sites/Vinext product
 | `src/server/` | Durable storage, validation, ownership, invoice calculation |
 | `public/brand/` | Brand and product assets |
 
-The FAQ's `shipping` category remains `enabled: false`. Add confirmed questions/answers and enable it when ready. Supplier-dependent claims remain provisional until supported by genuine supplier documents.
+FAQ ordering, shipping and return answers come from the owner (free shipping over $150, orders paid by 2 PM ET Monday to Saturday ship the same day, returns reported within 7 days of delivery). Update the Terms page in `src/app/[section]/page.tsx` when they change. Keep other supplier-dependent claims supported by genuine supplier documents.
 
-The Compounds page's “What are you researching?” cards use `researchCategories` in `src/data/site-content.json`. Edit each category's title and product ID/label pairs there; IDs match `src/data/catalog.json`. Category selection resets the text/type filters and retains the selected sort. The homepage's featured selection does not display these controls.
+The Compounds page's filter buttons use `researchCategories` in `src/data/site-content.json`. Edit each category's title and product ID/label pairs there; IDs match `src/data/catalog.json`. The homepage's featured selection does not display these controls.
 
 Each catalog product contains a `variants` list. A variant's `id` identifies a specific vial size in the cart and existing order records. Keep the same ID when changing a price, and use a new ID for a new size. An empty list displays “Pricing pending” and keeps the item out of the cart. The catalog uses a 30 mg cap except for GHK-Cu and KLOW Stack, whose vial sizes match Aurum's listings, and the owner's MOTS-c 40 mg option.
 
@@ -56,7 +56,7 @@ Checkout requires an account when `src/data/checkout.json` → `accounts.require
 
 Deferred until automatic email exists: `accounts.emailConfirmation` (confirm a new account's email) and `accounts.passwordResetEmails` (customer reset emails; until then customers are told to email support). The owner's "Forgot your password?" uses Supabase's built-in email, which only reaches members of the Supabase project.
 
-Shipping shown in the cart comes from `shipping.flatRateCents` and optional `shipping.freeOverCents` (cents). With no flat rate, shipping stays "On your invoice". The saved estimate pre-fills the invoice's shipping field.
+Shipping comes from `shipping.flatRateCents` and optional `shipping.freeOverCents` (cents); orders strictly over the second amount ship free. The rate is shown only in checkout and on the order itself, never in the cart or on marketing pages (owner request); those say "Free shipping on orders over $150" (homepage offer, announcement bar in `layout.tsx`, terms), so change them together. With no flat rate, shipping stays "On your invoice". The saved estimate pre-fills the invoice's shipping field.
 
 Review the customer's details and requested items, confirm availability and delivery eligibility, and enter final shipping and tax. Prepare an invoice preview. Copy the email, send it manually from the business mailbox, then record the manual send. The request remains unpaid. Actual payment verification and subsequent communication are manual; checkout cannot verify Venmo payment.
 
@@ -90,3 +90,14 @@ Order storage is chosen in order: Sites D1 binding, `POSTGRES_URL` (Supabase, TL
 The source package contains 99 files, including the images, migration metadata, documentation, and configuration. Downloaded dependencies and generated builds are omitted. Upload the source, including dotfiles, to your repository; the hosting platform installs dependencies from `package-lock.json`.
 
 Run `npm run typecheck`, `npm test`, and the build for your intended host after edits. Keep local environment files, databases, and customer records out of GitHub.
+
+## Homepage design
+
+Shared colors, type, header, footer and buttons live in `src/app/site.css`; inner pages use `src/app/pages.css` and the `PageHead` component (title over the mountains, `night` for the navy version). About and Contact wording is in `src/data/catalog.json` → `documents`.
+
+Homepage styling lives in `src/app/home.css`, scoped to `.home`, so other pages keep
+`globals.css`. Its copy is the `home` block of `src/data/site-content.json`. The product
+cards (`.product-grid`) and the bobbing hero vials must stay as they are (owner request).
+The lab-report section reads the report manifest in `catalog.json`: a size without a
+report shows "Coming soon" until its COA is added (see `COA.md`).
+`mountains-*.webp` and `components/ridge.tsx` follow the skyline on the vial label.
