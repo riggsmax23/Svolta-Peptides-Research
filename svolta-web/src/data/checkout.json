@@ -15,8 +15,8 @@
     "termsVersion": "2026-12-19"
   },
   "shipping": {
-    "flatRateCents": null,
-    "freeOverCents": null
+    "flatRateCents": 1400,
+    "freeOverCents": 15000
   },
   "brevo": {
     "marketingListId": null,

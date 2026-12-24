@@ -38,7 +38,7 @@ export default function RootLayout({
         </a>
         <Header
           navigation={content.navigation}
-          announcement="FOR LABORATORY RESEARCH ONLY · PAYMENT BY INVOICE"
+          announcement="FREE SHIPPING ON ORDERS OVER $150 · FOR LABORATORY RESEARCH ONLY"
         />
         <main id="main" tabIndex={-1}>{children}</main>
         <footer>

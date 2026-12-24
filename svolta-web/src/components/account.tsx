@@ -1,4 +1,5 @@
 'use client';
+import { orderTotalCents } from '@/lib/shipping.mjs';
 import { useEffect, useState } from 'react';
 import { ArrowRight, LogOut, ShieldCheck } from 'lucide-react';
 import { money, type Order } from '@/lib/catalog';
@@ -114,7 +115,7 @@ export function AccountPage() {
         {saved && <p role="status" className="request-fineprint">{saved}</p>}{error && <p className="request-error" role="alert">{error}</p>}
         <button className="text-button" onClick={() => void signOut()}><LogOut size={15} /> Sign out</button>
       </section>
-      {!data.owner && <section className="account-orders"><h2>Order requests</h2>{!data.orders.length ? <p>No order requests yet. <a href="/compounds/">Explore the catalog →</a></p> : data.orders.map(order => <article className="managed-order" key={order.id}><div className="managed-order-heading"><div><h3>{order.id}</h3><p>{new Date(order.createdAt).toLocaleString()} · {status(order)}</p></div><b>{money(order.invoice?.totalCents ?? order.estimatedSubtotalCents)}</b></div><ul>{order.items.map(item => <li key={item.productId}>{item.name} · {item.massMg} mg × {item.quantity}</li>)}</ul></article>)}</section>}
+      {!data.owner && <section className="account-orders"><h2>Order requests</h2>{!data.orders.length ? <p>No order requests yet. <a href="/compounds/">Explore the catalog →</a></p> : data.orders.map(order => <article className="managed-order" key={order.id}><div className="managed-order-heading"><div><h3>{order.id}</h3><p>{new Date(order.createdAt).toLocaleString()} · {status(order)}</p></div><b>{money(orderTotalCents(order))}</b></div><ul>{order.items.map(item => <li key={item.productId}>{item.name} · {item.massMg} mg × {item.quantity}</li>)}</ul></article>)}</section>}
     </div>}
   </div>;
 }

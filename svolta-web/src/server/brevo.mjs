@@ -3,6 +3,7 @@
 // owner's sign-in code, contacts with their marketing choice, and orders.
 // The only setting is BREVO_API_KEY in Vercel. Sender and list come from
 // src/data/checkout.json. Nothing here logs or returns customer details.
+import { orderTotalCents } from '../lib/shipping.mjs';
 import { createHmac } from 'node:crypto';
 import { CheckoutError } from './checkout.mjs';
 
@@ -90,7 +91,7 @@ export const brevoDeps = {
   },
   async syncOrder(env, settings, order, fetcher = fetch) {
     if (!brevoSettings(settings).syncOrders) return;
-    const total = order.invoice?.totalCents ?? order.estimatedSubtotalCents + (order.estimatedShippingCents ?? 0);
+    const total = orderTotalCents(order);
     await call(env, '/orders/status', {
       id: order.id, identifiers: { email_id: order.customer.email },
       createdAt: order.createdAt, updatedAt: new Date().toISOString(), status: order.status, amount: total / 100,
@@ -109,7 +110,7 @@ const usd = cents => new Intl.NumberFormat('en-US', { style: 'currency', currenc
 export function orderConfirmationEmail(order, settings) {
   return {
     subject: `We received your Svolta order request ${order.id}`,
-    text: `Hi ${order.customer.fullName},\n\nThank you. We received your order request ${order.id}. No payment has been collected.\n\n${order.items.map(item => `${item.name} · ${item.massMg} mg × ${item.quantity} — ${usd(item.unitPriceCents * item.quantity)}`).join('\n')}\n\nEstimated subtotal: ${usd(order.estimatedSubtotalCents)}\nShipping: ${order.estimatedShippingCents == null ? 'on your invoice' : usd(order.estimatedShippingCents)}\n\nWHAT HAPPENS NEXT\nWe will review availability and email you an invoice with the final total and payment instructions. Please wait for that invoice before paying.\n\nShipping to:\n${[order.customer.address1, order.customer.address2, `${order.customer.city}, ${order.customer.region} ${order.customer.postalCode}`, order.customer.country].filter(Boolean).join('\n')}\n\nIf anything is wrong, reply to this email or contact ${settings.supportEmail}.\n\nThank you,\n${settings.senderName}\n\nFor laboratory research only. Not for human or veterinary use.`,
+    text: `Hi ${order.customer.fullName},\n\nThank you. We received your order request ${order.id}. No payment has been collected.\n\n${order.items.map(item => `${item.name} · ${item.massMg} mg × ${item.quantity} — ${usd(item.unitPriceCents * item.quantity)}`).join('\n')}\n\nSubtotal: ${usd(order.estimatedSubtotalCents)}\nShipping: ${order.estimatedShippingCents == null ? 'on your invoice' : order.estimatedShippingCents === 0 ? 'Free' : usd(order.estimatedShippingCents)}\nEstimated total: ${usd(orderTotalCents(order))}, plus any tax\n\nWHAT HAPPENS NEXT\nWe will review availability and email you an invoice with the final total and payment instructions. Please wait for that invoice before paying.\n\nShipping to:\n${[order.customer.address1, order.customer.address2, `${order.customer.city}, ${order.customer.region} ${order.customer.postalCode}`, order.customer.country].filter(Boolean).join('\n')}\n\nIf anything is wrong, reply to this email or contact ${settings.supportEmail}.\n\nThank you,\n${settings.senderName}\n\nFor laboratory research only. Not for human or veterinary use.`,
   };
 }
 export function passwordResetEmail(link, settings) {

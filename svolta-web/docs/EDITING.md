@@ -56,7 +56,7 @@ Checkout requires an account when `src/data/checkout.json` → `accounts.require
 
 Deferred until automatic email exists: `accounts.emailConfirmation` (confirm a new account's email) and `accounts.passwordResetEmails` (customer reset emails; until then customers are told to email support). The owner's "Forgot your password?" uses Supabase's built-in email, which only reaches members of the Supabase project.
 
-Shipping shown in the cart comes from `shipping.flatRateCents` and optional `shipping.freeOverCents` (cents). With no flat rate, shipping stays "On your invoice". The saved estimate pre-fills the invoice's shipping field.
+Shipping comes from `shipping.flatRateCents` and optional `shipping.freeOverCents` (cents); orders strictly over the second amount ship free. The rate is shown only in checkout and on the order itself, never in the cart or on marketing pages (owner request); those say "Free shipping on orders over $150" (homepage offer, announcement bar in `layout.tsx`, terms), so change them together. With no flat rate, shipping stays "On your invoice". The saved estimate pre-fills the invoice's shipping field.
 
 Review the customer's details and requested items, confirm availability and delivery eligibility, and enter final shipping and tax. Prepare an invoice preview. Copy the email, send it manually from the business mailbox, then record the manual send. The request remains unpaid. Actual payment verification and subsequent communication are manual; checkout cannot verify Venmo payment.
 

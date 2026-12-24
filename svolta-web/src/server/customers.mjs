@@ -86,7 +86,7 @@ export async function updateProfile(store, customerId, input, now = new Date()) 
   return (await store.query('SELECT * FROM customers WHERE id = ?', [customerId]))[0];
 }
 
-const SUMMARY = `SELECT c.*, CAST(COUNT(o.id) AS INTEGER) AS order_count, CAST(COALESCE(SUM(o.subtotal_cents), 0) AS INTEGER) AS total_cents,
+const SUMMARY = `SELECT c.*, CAST(COUNT(o.id) AS INTEGER) AS order_count, CAST(COALESCE(SUM(o.subtotal_cents + COALESCE(o.estimated_shipping_cents, 0)), 0) AS INTEGER) AS total_cents,
   MIN(o.created_at) AS first_order_at, MAX(o.created_at) AS last_order_at
   FROM customers c LEFT JOIN order_requests o ON o.customer_id = c.id`;
 export async function listCustomers(store) {

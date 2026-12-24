@@ -6,7 +6,7 @@ import { useCart } from './cart-provider';
 import { money } from '@/lib/catalog';
 import settings from '@/data/checkout.json';
 import type { Order } from '@/lib/catalog';
-import { shippingEstimate } from '@/lib/shipping.mjs';
+import { orderTotalCents, shippingEstimate } from '@/lib/shipping.mjs';
 import { formatPhone, formatPhoneWhileTyping } from '@/lib/phone.mjs';
 import { authHeaders, useSession } from '@/lib/supabase-browser';
 import { AuthPanel, loadAccount, type Profile } from './account';
@@ -17,15 +17,19 @@ function Progress({ step }: { step: number }) {
 function EmptyCart() {
   return <div className="request-empty"><span className="eyebrow">A PLACE TO START</span><h2>Your cart is empty.</h2><p>Explore the catalog and add compounds to an order request.</p><a href="/compounds/" className="button">Explore compounds <ArrowRight size={17} /></a></div>;
 }
-function Summary({ action }: { action?: React.ReactNode }) {
+// The shipping rate appears only in checkout (owner request). The cart shows the
+// free-shipping offer instead, and a Shipping row once the order qualifies.
+function Summary({ action, inCheckout = false }: { action?: React.ReactNode; inCheckout?: boolean }) {
   const { items, products } = useCart();
   const lines = items.flatMap(item => { const product = products.find(p => p.id === item.productId); return product ? [{ ...item, product }] : []; });
   const subtotal = lines.reduce((n, i) => n + i.product.priceCents * i.quantity, 0);
   const shipping = shippingEstimate(subtotal, settings.shipping);
+  const { freeOverCents } = settings.shipping;
   return <aside className="order-summary request-summary"><span className="eyebrow">YOUR REQUEST</span><h2>Order summary</h2>
     {lines.map(({ product, quantity }) => <div className="summary-line" key={product.id}><div>{product.name}<small>{product.massMg} mg · Quantity {quantity}</small></div><b>{money(product.priceCents * quantity)}</b></div>)}
-    <dl>{shipping === null ? <><div className="summary-total"><dt>Estimated subtotal</dt><dd>{money(subtotal)}</dd></div><div><dt>Shipping &amp; tax</dt><dd>On your invoice</dd></div></> : <><div><dt>Subtotal</dt><dd>{money(subtotal)}</dd></div><div><dt>Shipping</dt><dd>{shipping === 0 ? 'Free' : money(shipping)}</dd></div><div className="summary-total"><dt>Estimated total</dt><dd>{money(subtotal + shipping)}</dd></div><div><dt>Tax</dt><dd>On your invoice, if any</dd></div></>}<div><dt>Payment collected today</dt><dd>{money(0)}</dd></div></dl>
-    <p className="request-fineprint">Catalog prices are provisional. Your invoice confirms availability, shipping, tax, and the final amount. No stock is reserved by this request.</p>{action}
+    <dl>{shipping === null ? <><div className="summary-total"><dt>Estimated subtotal</dt><dd>{money(subtotal)}</dd></div><div><dt>Shipping &amp; tax</dt><dd>On your invoice</dd></div></> : !inCheckout ? <><div className="summary-total"><dt>Subtotal</dt><dd>{money(subtotal)}</dd></div>{shipping === 0 && <div><dt>Shipping</dt><dd>Free</dd></div>}</> : <><div><dt>Subtotal</dt><dd>{money(subtotal)}</dd></div><div><dt>Shipping</dt><dd>{shipping === 0 ? 'Free' : money(shipping)}</dd></div><div className="summary-total"><dt>Estimated total</dt><dd>{money(subtotal + shipping)}</dd></div><div><dt>Tax</dt><dd>On your invoice, if any</dd></div></>}<div><dt>Payment collected today</dt><dd>{money(0)}</dd></div></dl>
+    {!inCheckout && shipping !== null && shipping > 0 && <p className="free-shipping-note">Add {money(freeOverCents - subtotal + 1)} for free shipping.</p>}
+    <p className="request-fineprint">Catalog prices are provisional. Your invoice confirms availability, tax, and the final amount. No stock is reserved by this request.</p>{action}
     <div className="payment-caption"><CreditCard size={17} /><span>Payment is handled separately.<br />No card details are requested.</span></div>
   </aside>;
 }
@@ -88,7 +92,7 @@ export function CheckoutPage() {
           <label>State / province / region<input name="region" defaultValue={profile?.address.region} autoComplete="address-level1" maxLength={160} /></label>
           <label>Postal code<input name="postalCode" defaultValue={profile?.address.postalCode} autoComplete="postal-code" maxLength={160} /></label>
           <label>Country<input name="country" defaultValue={profile?.address.country} autoComplete="country-name" maxLength={80} required /></label>
-        </div><p className="request-fineprint">We review availability and delivery eligibility before invoicing. Shipping charges are confirmed on the invoice.</p></fieldset>
+        </div><p className="request-fineprint">We review availability and delivery eligibility before invoicing. </p></fieldset>
         <fieldset className="request-agreements" disabled={saving}><legend><span>03</span> Review &amp; confirm</legend>
           <label className="check"><input type="checkbox" name="age" required /><span>I confirm that I am 21 years of age or older.</span></label>
           <label className="check"><input type="checkbox" name="research" required /><span>I acknowledge that these materials are for laboratory research only and are not for human or veterinary use.</span></label>
@@ -101,7 +105,7 @@ export function CheckoutPage() {
         <button className="button full complete-order" disabled={!ready || saving}>{saving ? 'Saving your request…' : !ready ? 'Connecting to checkout…' : 'Complete Order'}<ArrowRight size={18} /></button>
         <p className="complete-caption">No payment is collected when you complete this order request.</p>
       </form>}
-    </div><Summary /></div>}
+    </div><Summary inCheckout /></div>}
   </div>;
 }
 export function OrderComplete() {
@@ -120,7 +124,7 @@ export function OrderComplete() {
       <li><span className="step-number">02</span><div><CreditCard size={22} /><h3>Pay separately with Venmo</h3><p>Follow the instructions in your invoice. Verify <strong>@{order.invoice?.payment.handle ?? settings.venmoHandle}</strong> and the displayed name <strong>{order.invoice?.payment.recipientName ?? settings.venmoRecipientName}</strong> before making a business purchase payment. Include the invoice and order references in your payment note.</p></div></li>
       <li><span className="step-number">03</span><div><ShieldCheck size={22} /><h3>We verify your payment</h3><p>Your request stays unpaid until payment is verified. We’ll email you with confirmation and the next steps. If you have already paid, contact us instead of paying again.</p></div></li>
     </ol><div className="confirmation-help"><h3>A detail needs changing?</h3><p>Email us with your order reference before paying.</p><a href={`mailto:${settings.supportEmail}?subject=${encodeURIComponent(`Order request ${order.id}`)}`}>{settings.supportEmail} ↗</a></div></section>
-    <aside className="order-summary"><span className="eyebrow">SAVED ORDER REQUEST</span><h2>Your summary</h2>{order.items.map(item => <div className="summary-line" key={item.productId}><div>{item.name}<small>{item.massMg} mg × {item.quantity}</small></div><b>{money(item.unitPriceCents * item.quantity)}</b></div>)}<dl><div className="summary-total"><dt>Estimated subtotal</dt><dd>{money(order.estimatedSubtotalCents)}</dd></div><div><dt>Payment collected</dt><dd>{money(0)}</dd></div></dl><p className="request-fineprint">Final charges and availability are confirmed on your invoice.</p><div className="saved-details"><h3>Contact &amp; delivery</h3><address>{order.customer.fullName}<br />{order.customer.email}<br />{order.customer.address1}<br />{order.customer.address2 && <>{order.customer.address2}<br /></>}{[order.customer.city, order.customer.region, order.customer.postalCode].filter(Boolean).join(', ')}<br />{order.customer.country}</address></div><a className="button full" href="/compounds/">Back to the catalog <ArrowRight size={16} /></a></aside>
+    <aside className="order-summary"><span className="eyebrow">SAVED ORDER REQUEST</span><h2>Your summary</h2>{order.items.map(item => <div className="summary-line" key={item.productId}><div>{item.name}<small>{item.massMg} mg × {item.quantity}</small></div><b>{money(item.unitPriceCents * item.quantity)}</b></div>)}<dl><div><dt>Subtotal</dt><dd>{money(order.estimatedSubtotalCents)}</dd></div><div><dt>Shipping</dt><dd>{order.estimatedShippingCents === null ? 'On your invoice' : order.estimatedShippingCents === 0 ? 'Free' : money(order.estimatedShippingCents)}</dd></div><div className="summary-total"><dt>Estimated total</dt><dd>{money(orderTotalCents(order))}</dd></div><div><dt>Payment collected</dt><dd>{money(0)}</dd></div></dl><p className="request-fineprint">Final charges and availability are confirmed on your invoice.</p><div className="saved-details"><h3>Contact &amp; delivery</h3><address>{order.customer.fullName}<br />{order.customer.email}<br />{order.customer.address1}<br />{order.customer.address2 && <>{order.customer.address2}<br /></>}{[order.customer.city, order.customer.region, order.customer.postalCode].filter(Boolean).join(', ')}<br />{order.customer.country}</address></div><a className="button full" href="/compounds/">Back to the catalog <ArrowRight size={16} /></a></aside>
     </div></>}
   </div>;
 }
